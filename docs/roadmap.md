@@ -11,7 +11,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 1. **Release prep in the app.**
    - Privacy policy: have the wording checked before release.
    - Contact email: the personal Gmail for now (decided Nov 29, 2026). Later, create a Zoho Mail address on `gayanwitharana.com` (check that the free plan is still offered) and switch `site/privacy.html` and the Play listing to it.
-   - Check the "Privacy choices" row with a real consent message (needs the AdMob account; it only shows where a consent choice is required).
+   - Test the European consent message on the emulator, then the "Privacy choices" row (it only shows where a consent choice is required). The message was published Nov 29, 2026, but Google's consent service still answered "not required" that day: a newly published message can take a few hours to start showing. To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
 2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
 
 ## Needs you
@@ -23,7 +23,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
   | Account | Cost | Needed for |
   | --- | --- | --- |
   | Google Play developer | US$25 once | Publishing on Android |
-  | AdMob | Free | Created, with the Android app and banner unit. Still to do: the consent and tracking messages under "Privacy & messaging" |
+  | AdMob | Free | Created, with the Android app, banner unit and European consent message. The iOS tracking (IDFA) message waits for an iOS release |
   | Apple Developer Program | US$99 a year | Only for an iOS release |
 
 - **12 testers for the Play closed test** (see the deadline below).
@@ -48,8 +48,8 @@ Production builds (EAS `production` profile) show real Android ads; every other 
 
 1. Done: the AdMob app (Android, unpublished) and its banner ad unit.
 2. Done for Android: the real app ID in `app.json` and the banner unit in `src/ads/ad-units.ts`. iOS, if we ship there: its own AdMob app, banner unit and Google's `skAdNetworkItems` list.
-3. In "Privacy & messaging", set up the European consent message and the iOS tracking (IDFA) message.
-4. Put `app-ads.txt` at the root of the developer website (`gayanwitharana.com/app-ads.txt`), and list that website in the store listing. Required for new apps since January 2025.
+3. Done for Android: the European consent message in "Privacy & messaging". The iOS tracking (IDFA) message waits for an iOS release.
+4. Done: `app-ads.txt` is live at `https://gayanwitharana.com/app-ads.txt` (repo `gayancharith/gayanwitharana.com`), and the store listing names that website. AdMob only crawls it once the app is linked to its store listing (see below).
 5. In the Play Console, declare that the app contains ads and fill in the data safety form. The privacy policy must mention ads.
 
 **After the app is live**
