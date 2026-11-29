@@ -4,7 +4,7 @@ Goal: Lankadina in the Google Play store before Avurudu, Apr 14, 2027.
 
 ## Done
 
-Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, and the first Android run (all Maestro flows pass on the emulator).
+Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, the first Android run (all Maestro flows pass on the emulator), the EAS project with build profiles and a development build on a real Android phone, and the Play Store feature graphic and screenshot flow.
 
 ## Build next
 
@@ -13,7 +13,6 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
    - Check the "Privacy choices" row with a real consent message (needs the AdMob account; it only shows where a consent choice is required).
    - Real AdMob IDs (see "Real ads" below; needs the AdMob account).
 2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
-3. **A build on a real phone.** Run a development or preview build on EAS and install it on an Android phone.
 
 ## Needs you
 
@@ -28,7 +27,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
   | Apple Developer Program | US$99 a year | Only for an iOS release |
 
 - **12 testers for the Play closed test** (see the deadline below).
-- **Store listing:** description, screenshots, and the "contains ads" and data safety forms.
+- **Store listing:** description, and the "contains ads" and data safety forms. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`; retake them once the real holiday data is in, since they show the sample holidays.
 
 ## Play Store deadline
 
@@ -80,4 +79,3 @@ The app runs as its own development build, not in Expo Go.
 - **Build:** `npm run ios` builds locally and installs on the iOS simulator; free, no accounts. Rebuild only after native changes.
 - **Android:** `npm run android` builds for the emulator.
 - **EAS:** the project is `@gayan89/lankadina` on expo.dev. `eas.json` has three profiles: `development` (dev client, installable APK), `preview` (release APK for testers) and `production` (AAB for Play, build number managed by EAS). Build with `npx eas-cli@latest build --profile <profile> --platform android`.
-- **Not done yet:** a build on a real phone.

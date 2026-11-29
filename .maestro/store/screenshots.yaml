@@ -1,0 +1,60 @@
+appId: com.gayanwitharana.lankadina
+name: Screenshots for the Play Store listing (English, light)
+---
+- setAirplaneMode: enabled
+- runFlow:
+    file: ../subflows/open-route.yaml
+    env:
+      ROUTE: settings
+- extendedWaitUntil:
+    visible: Appearance
+    timeout: 30000
+- tapOn: Light
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://lagna"
+- tapOn: Simha
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
+- tapOn: Calendar
+- waitForAnimationToEnd
+- takeScreenshot: 1-calendar
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://day/2026-12-23"
+- waitForAnimationToEnd
+- takeScreenshot: 2-day-poya
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://nakath?view=avurudu"
+- waitForAnimationToEnd
+- takeScreenshot: 3-nakath-avurudu
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://nakath?view=today"
+- waitForAnimationToEnd
+- takeScreenshot: 4-nakath-today
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://upcoming"
+- waitForAnimationToEnd
+- takeScreenshot: 5-upcoming
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://reminders"
+- waitForAnimationToEnd
+- takeScreenshot: 6-reminders
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
+- tapOn: System
+- setAirplaneMode: disabled
