@@ -42,16 +42,15 @@ A new personal Play account must run a closed test with at least 12 testers, opt
 
 ## Real ads
 
-The app shows Google's test ads. Real ads need the steps below. Checked against Google's AdMob help pages on Nov 28, 2026.
+Production builds (EAS `production` profile) show real Android ads; every other build shows Google's test ads. Real ads need the steps below. Checked against Google's AdMob help pages on Nov 28, 2026.
 
 **Before the app is live**
 
-1. Create the AdMob account and add the app as unpublished ("useful to set up and test your app before you release").
-2. Create a banner ad unit for Android (and iOS if we ship there).
+1. Done: the AdMob app (Android, unpublished) and its banner ad unit.
+2. Done for Android: the real app ID in `app.json` and the banner unit in `src/ads/ad-units.ts`. iOS, if we ship there: its own AdMob app, banner unit and Google's `skAdNetworkItems` list.
 3. In "Privacy & messaging", set up the European consent message and the iOS tracking (IDFA) message.
-4. Put the real IDs in the code: the app IDs in `app.json` (needs a rebuild), the banner unit per platform in `src/ads/ad-units.ts` (real IDs in release builds, the test unit in development), and for iOS Google's `skAdNetworkItems` list.
-5. Put `app-ads.txt` at the root of the developer website (`gayanwitharana.com/app-ads.txt`), and list that website in the store listing. Required for new apps since January 2025.
-6. In the Play Console, declare that the app contains ads and fill in the data safety form. The privacy policy must mention ads.
+4. Put `app-ads.txt` at the root of the developer website (`gayanwitharana.com/app-ads.txt`), and list that website in the store listing. Required for new apps since January 2025.
+5. In the Play Console, declare that the app contains ads and fill in the data safety form. The privacy policy must mention ads.
 
 **After the app is live**
 
