@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { lagnas } from '@/constants/lagnas';
 import type { DataFile } from '@/data/data-files';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -81,17 +82,36 @@ const traditionalFile = z.object({
   maru: weekdays(z.string().nullable()),
 });
 
+const ayaWayaFile = z.object({
+  ...header,
+  dataset: z.literal('aya-waya'),
+  year: z.number().int(),
+  items: z
+    .array(
+      z.object({
+        lagna: z.enum(lagnas),
+        aya: z.number().int().nonnegative(),
+        waya: z.number().int().nonnegative(),
+      }),
+    )
+    .length(lagnas.length)
+    .refine((items) => new Set(items.map((item) => item.lagna)).size === lagnas.length, {
+      message: 'Each lagna must appear once',
+    }),
+});
+
 const dataFile: z.ZodType<DataFile> = z.discriminatedUnion('dataset', [
   holidayFile,
   nakathFile,
   traditionalFile,
+  ayaWayaFile,
 ]);
 
 const manifest = z.object({
   files: z.array(
     z.object({
       path: z.string().regex(/^[a-z0-9-]+\.json$/),
-      dataset: z.enum(['holidays', 'nakath', 'traditional']),
+      dataset: z.enum(['holidays', 'nakath', 'traditional', 'aya-waya']),
       year: z.number().int(),
       version: z.number().int().positive(),
     }),

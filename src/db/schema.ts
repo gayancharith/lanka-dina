@@ -64,7 +64,7 @@ export const ayaWaya = sqliteTable(
 export const dataSources = sqliteTable(
   'data_sources',
   {
-    dataset: text('dataset', { enum: ['holidays', 'nakath', 'traditional'] }).notNull(),
+    dataset: text('dataset', { enum: ['holidays', 'nakath', 'traditional', 'aya-waya'] }).notNull(),
     year: integer('year').notNull(),
     version: integer('version').notNull(),
     sourceEn: text('source_en').notNull(),

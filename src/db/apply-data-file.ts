@@ -1,8 +1,14 @@
 import { and, eq, inArray, like } from 'drizzle-orm';
 
-import type { DataFile, HolidayFile, NakathFile, TraditionalFile } from '@/data/data-files';
+import type {
+  AyaWayaFile,
+  DataFile,
+  HolidayFile,
+  NakathFile,
+  TraditionalFile,
+} from '@/data/data-files';
 import { db } from '@/db/client';
-import { dataSources, holidays, nakath, reminders, traditionalRules } from '@/db/schema';
+import { ayaWaya, dataSources, holidays, nakath, reminders, traditionalRules } from '@/db/schema';
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -27,7 +33,8 @@ export function applyDataFile(file: DataFile): boolean {
   db.transaction((tx) => {
     if (file.dataset === 'holidays') replaceHolidays(tx, file);
     else if (file.dataset === 'nakath') replaceNakath(tx, file);
-    else replaceTraditionalRules(tx, file);
+    else if (file.dataset === 'traditional') replaceTraditionalRules(tx, file);
+    else replaceAyaWaya(tx, file);
     saveDataSource(tx, file);
   });
   return true;
@@ -88,6 +95,13 @@ function replaceTraditionalRules(tx: Transaction, file: TraditionalFile): void {
     .values(row)
     .onConflictDoUpdate({ target: traditionalRules.id, set: row })
     .run();
+}
+
+function replaceAyaWaya(tx: Transaction, file: AyaWayaFile): void {
+  tx.delete(ayaWaya).where(eq(ayaWaya.year, file.year)).run();
+  for (const item of file.items) {
+    tx.insert(ayaWaya).values({ ...item, year: file.year }).run();
+  }
 }
 
 function saveDataSource(tx: Transaction, file: DataFile): void {

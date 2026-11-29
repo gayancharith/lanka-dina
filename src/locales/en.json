@@ -106,8 +106,7 @@
     "changeLagna": "Change lagna",
     "lagnaYear": "{{lagna}} lagna · {{year}}",
     "aya": "Income (aya)",
-    "waya": "Expenses (waya)",
-    "noAyaWaya": "Aya-waya for this year is not available yet"
+    "waya": "Expenses (waya)"
   },
   "lagnaPicker": {
     "title": "Your lagna",

@@ -1,9 +1,10 @@
 import { eq } from 'drizzle-orm';
 
-import type { HolidayFile, NakathFile } from '@/data/data-files';
+import { lagnas } from '@/constants/lagnas';
+import type { AyaWayaFile, HolidayFile, NakathFile } from '@/data/data-files';
 import { getDataSource, getDataSources } from '@/data/data-sources';
 import { getHolidaysFrom } from '@/data/holidays';
-import { getCountdownNakath, getLatestAvurudu, setNakathReminder } from '@/data/nakath';
+import { getAyaWaya, getCountdownNakath, getLatestAvurudu, setNakathReminder } from '@/data/nakath';
 import { applyDataFile } from '@/db/apply-data-file';
 import { db } from '@/db/client';
 import { reminders } from '@/db/schema';
@@ -144,6 +145,25 @@ describe('applyDataFile for nakath', () => {
     expect(db.select().from(reminders).all()).toMatchObject([
       { nakathId: '2031-dawn', date: '2031-04-14', time: '09:30' },
     ]);
+  });
+});
+
+describe('applyDataFile for aya-waya', () => {
+  const ayaWayaFile = (version: number, aya: number): AyaWayaFile => ({
+    dataset: 'aya-waya',
+    year: 2033,
+    version,
+    source: { en: 'Almanac 2033' },
+    retrievedAt: '2032-12-01',
+    items: lagnas.map((lagna) => ({ lagna, aya, waya: 5 })),
+  });
+
+  it("replaces the year's income and expenses", () => {
+    applyDataFile(ayaWayaFile(1, 8));
+    applyDataFile(ayaWayaFile(2, 11));
+
+    expect(getAyaWaya(2033, 'simha')).toEqual({ aya: 11, waya: 5 });
+    expect(getAyaWaya(2027, 'simha')).not.toBeNull();
   });
 });
 

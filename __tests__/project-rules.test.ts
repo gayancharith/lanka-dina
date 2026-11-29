@@ -33,7 +33,6 @@ const tamilKeysAwaitingSourcedTerms = [
   'nakath.maruDirection',
   'nakath.kalaHorawaNow',
   'nakath.yourYear',
-  'nakath.noAyaWaya',
 ];
 
 describe('translations', () => {
