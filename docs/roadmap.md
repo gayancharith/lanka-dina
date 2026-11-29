@@ -16,7 +16,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 
 ## Needs you
 
-- **Sinhala and Tamil holiday names.** Save CBSL's Sinhala and Tamil "Bank Holidays" pages for 2026 and 2027 in a browser (the site blocks automated downloads). See "Remaining data sources" below.
+- **Sinhala and Tamil holiday names.** Review the draft names in `docs/glossary.md` ("Holiday names"), or save CBSL's Sinhala and Tamil "Bank Holidays" pages in a browser so they can be checked (the site blocks automated downloads).
 - **Tamil review.** A native speaker reviews the Tamil terms in `docs/glossary.md` and the app screenshots (`npm run screenshots:ta`). Add sourced Tamil terms for Maru direction, kala horawa and aya-waya.
 - **Accounts:**
 
@@ -66,7 +66,7 @@ Production builds (EAS `production` profile) show real Android ads; every other 
 
 Each one is a data change in `data/`, published without an app release (see `docs/DATA_SOURCES.md`). All of them are needed before release.
 
-- **Holiday names in Sinhala and Tamil:** the 2026 and 2027 files (from CBSL) have English names only. Add `nameSi` and `nameTa` from CBSL's Sinhala and Tamil "Bank Holidays" pages and bump `version`.
+- **Holiday names in Sinhala and Tamil:** the 2026 and 2027 files have draft Sinhala and Tamil names (see "Holiday names" in `docs/glossary.md`). Review them, or check them against CBSL's Sinhala and Tamil "Bank Holidays" pages, and bump `version` for any correction.
 - **Nakath sheet link:** `nakath-2027.json` links to gazette.lk's copy of the Ministry's sheet. Replace it with the Ministry's own URL when one is published, and add Tamil names from the Tamil sheet.
 - **Traditional rules:** cite a reference for the Rahu kalaya parts and horawa order, and complete Maru for all 7 days (`sample-traditional.json`).
 - **Aya-waya:** `aya-waya-2027.json` still holds the unverified sample numbers. Replace them with a sourced table (bump `version`, set `source`). Years without a file hide the card.

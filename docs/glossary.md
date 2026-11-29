@@ -15,7 +15,7 @@ The words Lankadina uses for its domain terms in English, Sinhala and Tamil. `sr
 
 Not in this glossary:
 - Weekday and month names. They come from the phone's date formatting.
-- Holiday names and individual nakath names, for example "Il Full Moon Poya" or "Lighting the hearth". They come from the official data files and are translated there.
+- Individual nakath names, for example "Lighting the hearth". They come from the official data files and are translated there.
 
 ## Holidays
 
@@ -28,6 +28,39 @@ Not in this glossary:
 | Poya day | පෝය දිනය | போயா தினம் | Gazette | Reviewed | Draft |
 | Full moon | පුර පසළොස්වක | பூரணை | Gazette | Reviewed | Draft |
 | Long weekend | දිග සති අන්තය | நீண்ட வார இறுதி | Native review | Reviewed | Draft |
+
+## Holiday names
+
+Used in `data/holidays-*.json` (`nameSi`, `nameTa`). The English names are CBSL's. Correct a name here and in the data files, and bump the file's `version`.
+
+| English | Sinhala | Tamil | Source | Sinhala status | Tamil status |
+| --- | --- | --- | --- | --- | --- |
+| Duruthu Full Moon Poya Day | දුරුතු පුර පසළොස්වක පෝය දිනය | துருத்து பூரணை தினம் | Gazette | Draft | Draft |
+| Tamil Thai Pongal Day | දෙමළ තෛපොංගල් දිනය | தைப்பொங்கல் தினம் | Gazette | Draft | Draft |
+| Navam Full Moon Poya Day | නවම් පුර පසළොස්වක පෝය දිනය | நவம் பூரணை தினம் | Gazette | Draft | Draft |
+| Independence Day | නිදහස් දිනය | சுதந்திர தினம் | Gazette | Draft | Draft |
+| Mahasivarathri Day | මහා ශිවරාත්‍රි දිනය | மகா சிவராத்திரி தினம் | Gazette | Draft | Draft |
+| Medin Full Moon Poya Day | මැදින් පුර පසළොස්වක පෝය දිනය | மெதின் பூரணை தினம் | Gazette | Draft | Draft |
+| Id-Ul-Fitre (Ramazan Festival Day) | ඊද් උල්-ෆිතර් (රාමසාන් උත්සව දිනය) | ஈதுல் பித்ர் (ரமழான் பெருநாள் தினம்) | Gazette | Draft | Draft |
+| Bak Full Moon Poya Day | බක් පුර පසළොස්වක පෝය දිනය | பக் பூரணை தினம் | Gazette | Draft | Draft |
+| Good Friday | මහ සිකුරාදා | பெரிய வெள்ளி | Gazette | Draft | Draft |
+| Day prior to Sinhala & Tamil New Year Day | සිංහල හා දෙමළ අලුත් අවුරුදු දිනට පෙර දිනය | சிங்கள தமிழ் புத்தாண்டுக்கு முந்திய தினம் | Gazette | Draft | Draft |
+| Sinhala & Tamil New Year Day | සිංහල හා දෙමළ අලුත් අවුරුදු දිනය | சிங்கள தமிழ் புத்தாண்டு தினம் | Gazette | Draft | Draft |
+| Vesak Full Moon Poya Day | වෙසක් පුර පසළොස්වක පෝය දිනය | வெசாக் பூரணை தினம் | Gazette | Draft | Draft |
+| May Day (International Workers' Day) | මැයි දිනය (ජාත්‍යන්තර කම්කරු දිනය) | மே தினம் (சர்வதேச தொழிலாளர் தினம்) | Gazette | Draft | Draft |
+| Day following Vesak Full Moon Poya Day | වෙසක් පුර පසළොස්වක පෝය දිනට පසු දිනය | வெசாக் பூரணை தினத்திற்கு அடுத்த தினம் | Gazette | Draft | Draft |
+| Id-Ul-Allah (Hadji Festival Day) | ඊද් උල්-අල්හා (හජ්ජි උත්සව දිනය) | ஈதுல் அழ்ஹா (ஹஜ் பெருநாள் தினம்) | Gazette | Draft | Draft |
+| Adhi Poson Full Moon Poya Day | අධි පොසොන් පුර පසළොස්වක පෝය දිනය | அதி பொசன் பூரணை தினம் | Gazette | Draft | Draft |
+| Poson Full Moon Poya Day | පොසොන් පුර පසළොස්වක පෝය දිනය | பொசன் பூரணை தினம் | Gazette | Draft | Draft |
+| Esala Full Moon Poya Day | ඇසළ පුර පසළොස්වක පෝය දිනය | எசல பூரணை தினம் | Gazette | Draft | Draft |
+| Milad-Un-Nabi (Holy Prophet's Birthday) | මිලාද් උන්-නබි (නබි නායකතුමාගේ උපන් දිනය) | மீலாதுன் நபி (நபிகள் நாயகம் பிறந்த தினம்) | Gazette | Draft | Draft |
+| Nikini Full Moon Poya Day | නිකිණි පුර පසළොස්වක පෝය දිනය | நிக்கினி பூரணை தினம் | Gazette | Draft | Draft |
+| Binara Full Moon Poya Day | බිනර පුර පසළොස්වක පෝය දිනය | பினர பூரணை தினம் | Gazette | Draft | Draft |
+| Vap Full Moon Poya Day | වප් පුර පසළොස්වක පෝය දිනය | வப் பூரணை தினம் | Gazette | Draft | Draft |
+| Deepawali Festival Day | දීපවාලි උත්සව දිනය | தீபாவளி பண்டிகை தினம் | Gazette | Draft | Draft |
+| Ill Full Moon Poya Day | ඉල් පුර පසළොස්වක පෝය දිනය | இல் பூரணை தினம் | Gazette | Draft | Draft |
+| Unduwap Full Moon Poya Day | උඳුවප් පුර පසළොස්වක පෝය දිනය | உந்துவப் பூரணை தினம் | Gazette | Draft | Draft |
+| Christmas Day | නත්තල් දිනය | நத்தார் தினம் | Gazette | Draft | Draft |
 
 ## Avurudu and nakath
 

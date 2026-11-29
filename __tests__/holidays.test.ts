@@ -119,8 +119,6 @@ describe('holiday translations', () => {
           id: '2030-deepawali',
           date: '2030-10-26',
           nameEn: 'Deepawali Festival Day',
-          nameSi: 'දීපවාලි',
-          nameTa: 'தீபாவளி',
           type: 'public',
           isPublic: true,
           isBank: true,
@@ -130,13 +128,20 @@ describe('holiday translations', () => {
     });
   });
 
+  it('names every bundled holiday in Sinhala and Tamil', () => {
+    for (const holiday of bundledHolidays) {
+      expect(holiday.nameSi?.trim()).toBeTruthy();
+      expect(holiday.nameTa?.trim()).toBeTruthy();
+    }
+  });
+
   it('uses the Sinhala and Tamil names when they exist', () => {
-    expect(getHolidaysByDate('2030-10-26', 'si')[0].name).toBe('දීපවාලි');
-    expect(getHolidaysByDate('2030-10-26', 'ta')[0].name).toBe('தீபாவளி');
+    expect(getHolidaysByDate('2026-11-24', 'si')[0].name).toBe('ඉල් පුර පසළොස්වක පෝය දිනය');
+    expect(getHolidaysByDate('2026-11-24', 'ta')[0].name).toBe('இல் பூரணை தினம்');
   });
 
   it('falls back to English when a translation is missing', () => {
-    expect(getHolidaysByDate('2026-11-24', 'si')[0].name).toBe('Ill Full Moon Poya Day');
+    expect(getHolidaysByDate('2030-10-26', 'si')[0].name).toBe('Deepawali Festival Day');
     expect(getHolidaysByDate('2026-11-24', 'fr')[0].name).toBe('Ill Full Moon Poya Day');
   });
 });
