@@ -16,11 +16,24 @@ name: Nakath shares the Avurudu list as an image
 - scrollUntilVisible:
     element: Share image
 - tapOn: Share image
-- extendedWaitUntil:
-    visible: PNG Image.*
-    timeout: 15000
-- takeScreenshot: nakath-share-sheet
-- tapOn: Copy
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: PNG Image.*
+          timeout: 15000
+      - takeScreenshot: nakath-share-sheet
+      - tapOn: Copy
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: Sharing image
+          timeout: 15000
+      - takeScreenshot: nakath-share-sheet
+      - back
 - extendedWaitUntil:
     visible: Share as text
     timeout: 10000

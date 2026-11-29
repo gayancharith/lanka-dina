@@ -4,7 +4,7 @@ Goal: Lankadina in the Google Play store before Avurudu, Apr 14, 2027.
 
 ## Done
 
-Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), and a "Privacy choices" row to change ad consent.
+Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, and the first Android run (all Maestro flows pass on the emulator).
 
 ## Build next
 
@@ -12,9 +12,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
    - Privacy policy: have the wording checked before release, and decide whether to keep the personal contact email in `site/privacy.html` or switch to a dedicated one.
    - Check the "Privacy choices" row with a real consent message (needs the AdMob account; it only shows where a consent choice is required).
    - Real AdMob IDs (see "Real ads" below; needs the AdMob account).
-2. **First Android run.** The app is Android-first and hasn't run on Android yet.
-   - Declare the exact-alarm permission, so reminders fire on time. Android 14 and later deny it by default, so pick the permission approach and test it on a real phone.
-   - Check the share image, the fonts and the ad banner on Android.
+2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
 3. **Cloud and store builds.** `eas.json` with development, preview and production profiles. Needs the Expo account.
 
 ## Needs you
@@ -81,4 +79,5 @@ Each one is a data change in `data/`, published without an app release (see `doc
 The app runs as its own development build, not in Expo Go.
 
 - **Build:** `npm run ios` builds locally and installs on the iOS simulator; free, no accounts. Rebuild only after native changes.
-- **Not done yet:** Android, a build on a real phone, and `eas.json`.
+- **Android:** `npm run android` builds for the emulator.
+- **Not done yet:** a build on a real phone, and `eas.json`.

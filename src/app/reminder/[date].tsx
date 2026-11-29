@@ -1,9 +1,9 @@
-import { DateTimePicker } from '@expo/ui/community/datetime-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import { PickerField } from '@/components/reminders/picker-field';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
 import {
@@ -13,7 +13,6 @@ import {
   saveDayReminder,
 } from '@/data/day-reminders';
 import { getHolidaysByDate } from '@/data/holidays';
-import { useThemeColors } from '@/hooks/use-theme-colors';
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { isValidIsoDate, parseIsoDate, toIsoDate } from '@/utils/calendar';
 
@@ -53,7 +52,6 @@ export default function ReminderEditorScreen() {
 
 function ReminderEditor({ isoDate }: { isoDate: string | null }) {
   const { t, i18n } = useTranslation();
-  const colors = useThemeColors();
   const savedTime = isoDate ? getDayReminderTime(isoDate) : null;
   const [when, setWhen] = useState(() =>
     atClockTime(isoDate ? parseIsoDate(isoDate) : new Date(), savedTime ?? DEFAULT_REMINDER_TIME),
@@ -94,21 +92,21 @@ function ReminderEditor({ isoDate }: { isoDate: string | null }) {
 
       <View className="mx-5 rounded-card border border-border px-4">
         <PickerRow label={t('reminderEditor.date')}>
-          <DateTimePicker
+          <PickerField
             mode="date"
+            label={t('reminderEditor.date')}
             value={when}
             minimumDate={isoDate ? undefined : new Date()}
-            accentColor={colors.holiday}
-            onValueChange={(_, date) => setWhen(atClockTime(date, toClockTime(when)))}
+            onChange={(date) => setWhen(atClockTime(date, toClockTime(when)))}
           />
         </PickerRow>
         <View className="h-px bg-border" />
         <PickerRow label={t('reminderEditor.time')}>
-          <DateTimePicker
+          <PickerField
             mode="time"
+            label={t('reminderEditor.time')}
             value={when}
-            accentColor={colors.holiday}
-            onValueChange={(_, time) => setWhen(atClockTime(when, toClockTime(time)))}
+            onChange={(time) => setWhen(atClockTime(when, toClockTime(time)))}
           />
         </PickerRow>
       </View>

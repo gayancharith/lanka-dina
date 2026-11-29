@@ -14,6 +14,7 @@ export default function AppTabs() {
       backgroundColor={colors.background}
       tintColor={colors.holiday}
       iconColor={{ default: colors['text-secondary'], selected: colors.holiday }}
+      labelVisibilityMode="labeled"
       labelStyle={{
         default: { fontFamily, color: colors['text-secondary'] },
         selected: { fontFamily, color: colors.holiday },
