@@ -55,7 +55,7 @@ Lankadina is free and shows a small banner ad.
 
 **App category:** Productivity. **Tags:** Calendar.
 
-**Contact details:** email vgayancharith@gmail.com (switch to the Zoho address later, see the roadmap), website https://gayanwitharana.com, privacy policy https://gayancharithwitharana.github.io/lanka-dina/privacy.html.
+**Contact details:** email vgayancharith@gmail.com (switch to the Zoho address later, see the roadmap), website https://gayanwitharana.com, privacy policy https://lankadina.gayanwitharana.com/privacy.html.
 
 **Graphics:** `design/store/icon-512.png`, `design/store/feature-graphic.png`, and phone screenshots from `npm run screenshots:store`.
 

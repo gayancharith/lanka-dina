@@ -190,7 +190,7 @@ describe('Settings screen', () => {
     await user.press(screen.getByRole('link', { name: 'Privacy policy' }));
 
     expect(openURL).toHaveBeenCalledWith(
-      'https://gayancharithwitharana.github.io/lanka-dina/privacy.html',
+      'https://lankadina.gayanwitharana.com/privacy.html',
     );
   });
 
