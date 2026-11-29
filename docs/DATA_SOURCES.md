@@ -13,7 +13,6 @@ Where Lankadina's holiday, Poya and nakath data comes from, and how it reaches p
 - A later gazette can amend holidays mid-year (in 2026, the day after Vesak Poya was declared a holiday). Publish the amended year file; phones pick it up without an app release.
 - Poya days are dates only. The app doesn't show Poya begin and end times, because no official source publishes them.
 - Commercial aggregators (qppstudio, holidaydb, etc.) are sanity checks only, never the source.
-- Known fix for the sample data: Tamil Thai Pongal 2027 is **Friday 15 January** (CBSL), not 14 January.
 
 ## Avurudu nakath (Sinhala and Tamil New Year auspicious times)
 
@@ -40,7 +39,7 @@ No government body publishes these. They are traditional rules or yearly tables.
 - The data lives in `data/` in this (public) repository: one file per dataset per year, for example `holidays-2026.json`, `holidays-2027.json`, `nakath-2027.json`, `aya-waya-2027.json`, plus `traditional.json`.
 - Every file has `source` (`en`, with optional `si` and `ta`; Sinhala and Tamil fall back to English), `source_url` and `retrieved_at`. Provenance is stored per file, not per row.
 - Ids are stable and don't contain the date, for example `2027-thai-pongal`, so a date correction keeps the same row.
-- Until real data is entered, the app uses `sample-holidays` and `sample-nakath`. Replace them before release.
+- `holidays-2026.json` and `holidays-2027.json` come from the Central Bank's "Bank Holidays" pages (retrieved Nov 29, 2026), with English names only; Sinhala and Tamil names fall back to English until they're added from the CBSL Sinhala and Tamil pages. `sample-traditional.json` is still sample data.
 
 ## Updates without an app release
 

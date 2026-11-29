@@ -15,7 +15,7 @@ name: Calendar and day detail render
     env:
       ROUTE: day/2026-11-24
 - extendedWaitUntil:
-    visible: Il Full Moon Poya
+    visible: Ill Full Moon Poya Day
     timeout: 30000
 - assertVisible: Tuesday
 - takeScreenshot: day-detail

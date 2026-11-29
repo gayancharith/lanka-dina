@@ -1,0 +1,246 @@
+{
+  "dataset": "holidays",
+  "year": 2026,
+  "version": 2,
+  "source": {
+    "en": "Central Bank of Sri Lanka · Bank holidays 2026"
+  },
+  "sourceUrl": "https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026",
+  "retrievedAt": "2026-11-29",
+  "items": [
+    {
+      "id": "2026-duruthu-full-moon-poya-day",
+      "date": "2026-01-03",
+      "nameEn": "Duruthu Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-tamil-thai-pongal-day",
+      "date": "2026-01-15",
+      "nameEn": "Tamil Thai Pongal Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-navam-full-moon-poya-day",
+      "date": "2026-02-01",
+      "nameEn": "Navam Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-independence-day",
+      "date": "2026-02-04",
+      "nameEn": "Independence Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-mahasivarathri-day",
+      "date": "2026-02-15",
+      "nameEn": "Mahasivarathri Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-medin-full-moon-poya-day",
+      "date": "2026-03-02",
+      "nameEn": "Medin Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-id-ul-fitre",
+      "date": "2026-03-21",
+      "nameEn": "Id-Ul-Fitre (Ramazan Festival Day)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-bak-full-moon-poya-day",
+      "date": "2026-04-01",
+      "nameEn": "Bak Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-good-friday",
+      "date": "2026-04-03",
+      "nameEn": "Good Friday",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-day-prior-to-sinhala-tamil-new-year-day",
+      "date": "2026-04-13",
+      "nameEn": "Day prior to Sinhala & Tamil New Year Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-sinhala-tamil-new-year-day",
+      "date": "2026-04-14",
+      "nameEn": "Sinhala & Tamil New Year Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-vesak-full-moon-poya-day",
+      "date": "2026-05-01",
+      "nameEn": "Vesak Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-may-day",
+      "date": "2026-05-01",
+      "nameEn": "May Day (International Workers' Day)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-day-following-vesak-full-moon-poya-day",
+      "date": "2026-05-02",
+      "nameEn": "Day following Vesak Full Moon Poya Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-id-ul-allah",
+      "date": "2026-05-28",
+      "nameEn": "Id-Ul-Allah (Hadji Festival Day)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-adhi-poson-full-moon-poya-day",
+      "date": "2026-05-30",
+      "nameEn": "Adhi Poson Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-poson-full-moon-poya-day",
+      "date": "2026-06-29",
+      "nameEn": "Poson Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-esala-full-moon-poya-day",
+      "date": "2026-07-29",
+      "nameEn": "Esala Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-milad-un-nabi",
+      "date": "2026-08-26",
+      "nameEn": "Milad-Un-Nabi (Holy Prophet's Birthday)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2026-nikini-full-moon-poya-day",
+      "date": "2026-08-27",
+      "nameEn": "Nikini Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-binara-full-moon-poya-day",
+      "date": "2026-09-26",
+      "nameEn": "Binara Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-vap-full-moon-poya-day",
+      "date": "2026-10-25",
+      "nameEn": "Vap Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-deepawali-festival-day",
+      "date": "2026-11-08",
+      "nameEn": "Deepawali Festival Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-ill-full-moon-poya-day",
+      "date": "2026-11-24",
+      "nameEn": "Ill Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-unduwap-full-moon-poya-day",
+      "date": "2026-12-23",
+      "nameEn": "Unduwap Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2026-christmas-day",
+      "date": "2026-12-25",
+      "nameEn": "Christmas Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    }
+  ]
+}

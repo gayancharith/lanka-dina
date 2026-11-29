@@ -6,7 +6,7 @@ name: Day detail opened from a link goes back to the calendar
     env:
       ROUTE: day/2026-11-24
 - extendedWaitUntil:
-    visible: Il Full Moon Poya
+    visible: Ill Full Moon Poya Day
     timeout: 30000
 - tapOn: Back to calendar
 - extendedWaitUntil:

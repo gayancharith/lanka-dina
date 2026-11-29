@@ -16,7 +16,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 
 ## Needs you
 
-- **Official holiday data.** Download the 2026 and 2027 lists in a browser (the Central Bank's "Bank Holidays" page or the Holidays gazette on documents.gov.lk; both block automated downloads). See "Remaining data sources" below.
+- **Sinhala and Tamil holiday names.** Save CBSL's Sinhala and Tamil "Bank Holidays" pages for 2026 and 2027 in a browser (the site blocks automated downloads). See "Remaining data sources" below.
 - **Tamil review.** A native speaker reviews the Tamil terms in `docs/glossary.md` and the app screenshots (`npm run screenshots:ta`). Add sourced Tamil terms for Maru direction, kala horawa and aya-waya.
 - **Accounts:**
 
@@ -27,7 +27,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
   | Apple Developer Program | US$99 a year | Only for an iOS release |
 
 - **12 testers for the Play closed test** (see the deadline below).
-- **Store listing:** description, and the "contains ads" and data safety forms. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`; retake them once the real holiday data is in, since they show the sample holidays.
+- **Store listing:** description, and the "contains ads" and data safety forms. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`.
 
 ## Play Store deadline
 
@@ -67,7 +67,7 @@ The app shows Google's test ads. Real ads need the steps below. Checked against 
 
 Each one is a data change in `data/`, published without an app release (see `docs/DATA_SOURCES.md`). All of them are needed before release.
 
-- **Holidays 2026 and 2027:** still `sample-holidays`. Replace the sample files with `holidays-2026.json` and `holidays-2027.json` at version 2, from the official list.
+- **Holiday names in Sinhala and Tamil:** the 2026 and 2027 files (from CBSL) have English names only. Add `nameSi` and `nameTa` from CBSL's Sinhala and Tamil "Bank Holidays" pages and bump `version`.
 - **Nakath sheet link:** `nakath-2027.json` links to gazette.lk's copy of the Ministry's sheet. Replace it with the Ministry's own URL when one is published, and add Tamil names from the Tamil sheet.
 - **Traditional rules:** cite a reference for the Rahu kalaya parts and horawa order, and complete Maru for all 7 days (`sample-traditional.json`).
 - **Aya-waya:** `aya-waya-2027.json` still holds the unverified sample numbers. Replace them with a sourced table (bump `version`, set `source`). Years without a file hide the card.

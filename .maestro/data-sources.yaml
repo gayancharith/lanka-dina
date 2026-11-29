@@ -6,8 +6,8 @@ name: Settings and Nakath show where the data comes from
     env:
       ROUTE: settings
 - scrollUntilVisible:
-    element: 2027 · Sample data · not the official list.*
-- assertVisible: 2026 · Sample data · not the official list.*Updated Nov 22, 2026
+    element: 2027 · Central Bank of Sri Lanka · Bank holidays 2027.*
+- assertVisible: 2026 · Central Bank of Sri Lanka · Bank holidays 2026.*Updated Nov 29, 2026
 - takeScreenshot: settings-data-sources
 - runFlow:
     file: subflows/open-link.yaml
