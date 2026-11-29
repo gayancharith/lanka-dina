@@ -90,6 +90,10 @@ function toNakath(row: NakathRow, language: string): Nakath {
   };
 }
 
+export function hasAyaWaya(year: number): boolean {
+  return db.select().from(ayaWaya).where(eq(ayaWaya.year, year)).get() !== undefined;
+}
+
 export function getAyaWaya(year: number, lagna: Lagna): { aya: number; waya: number } | null {
   const row = db
     .select()

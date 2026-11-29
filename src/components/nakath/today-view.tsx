@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 
 import { useNakathFormat } from '@/components/nakath/use-nakath-format';
 import { Text } from '@/components/text';
-import { getAyaWaya, getLatestAvuruduYear } from '@/data/nakath';
+import { getAyaWaya, getLatestAvuruduYear, hasAyaWaya } from '@/data/nakath';
 import {
   getCalculationPlace,
   getKalaHorawa,
@@ -73,7 +73,9 @@ function AyaWayaCard() {
   const { t } = useTranslation();
   const { lagna } = useSettings();
   const year = getLatestAvuruduYear();
-  const ayaWaya = lagna && year !== null ? getAyaWaya(year, lagna) : null;
+  if (year === null || !hasAyaWaya(year)) return null;
+
+  const ayaWaya = lagna ? getAyaWaya(year, lagna) : null;
 
   return (
     <Card>
@@ -83,13 +85,11 @@ function AyaWayaCard() {
           <Text className="text-[15px] font-semibold text-text">
             {t('nakath.lagnaYear', { lagna: t(`lagnas.${lagna}`), year })}
           </Text>
-          {ayaWaya ? (
+          {ayaWaya && (
             <View className="flex-row gap-3">
               <Figure label={t('nakath.aya')} value={ayaWaya.aya} />
               <Figure label={t('nakath.waya')} value={ayaWaya.waya} />
             </View>
-          ) : (
-            <Text className="text-[15px] text-text-secondary">{t('nakath.noAyaWaya')}</Text>
           )}
           <Pressable
             accessibilityRole="button"

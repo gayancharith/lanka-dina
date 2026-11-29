@@ -33,7 +33,7 @@ No government body publishes these. They are traditional rules or yearly tables.
 
 - **Rahu kalaya and kala horawa** are calculated on the phone from Colombo sunrise and sunset: the day is split into 8 equal parts with one fixed part per weekday for Rahu kalaya, and planetary hours run from sunrise in a fixed planet order for kala horawa. The rule settings (weekday parts, planet order) live in `traditional.json` with their source, so a better reference only needs a data update. Label them "Calculated from sunrise and sunset · Colombo".
 - **Maru direction** uses a fixed direction per weekday from `traditional.json`. Hidden until all 7 days come from a cited reference.
-- **Aya-waya** comes from a yearly file per lagna, with its source. Hidden for any year without sourced data. Check whether the official nakath sheet includes it.
+- **Aya-waya** comes from a yearly file (`aya-waya-<year>.json`) with all 12 lagnas. The card is hidden for any year without a file. `aya-waya-2027.json` holds unverified sample numbers; replace them with a sourced table before release. Check whether the official nakath sheet includes it.
 
 ## Data files
 

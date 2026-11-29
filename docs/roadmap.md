@@ -71,7 +71,7 @@ Each one is a data change in `data/`, published without an app release (see `doc
 - **Holidays 2026 and 2027:** still `sample-holidays`. Replace the sample files with `holidays-2026.json` and `holidays-2027.json` at version 2, from the official list.
 - **Nakath sheet link:** `nakath-2027.json` links to gazette.lk's copy of the Ministry's sheet. Replace it with the Ministry's own URL when one is published, and add Tamil names from the Tamil sheet.
 - **Traditional rules:** cite a reference for the Rahu kalaya parts and horawa order, and complete Maru for all 7 days (`sample-traditional.json`).
-- **Aya-waya:** find a source per year, or hide the card for years without one (`src/data/sample-aya-waya.json` is placeholder).
+- **Aya-waya:** `aya-waya-2027.json` still holds the unverified sample numbers. Replace them with a sourced table (bump `version`, set `source`). Years without a file hide the card.
 
 ## Development build
 

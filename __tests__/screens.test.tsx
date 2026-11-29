@@ -386,3 +386,22 @@ describe('Reminders screen', () => {
     expect(screen.getByText('Reminder for Sat, Nov 7')).toBeOnTheScreen();
   });
 });
+
+describe('Nakath screen in a year without aya-waya', () => {
+  it('hides the aya-waya card', async () => {
+    applyDataFile({
+      dataset: 'nakath',
+      year: 2032,
+      version: 1,
+      source: { en: 'Ministry of Buddhasasana, Religious and Cultural Affairs' },
+      retrievedAt: '2032-03-01',
+      items: [
+        { id: '2032-dawn', key: 'dawn', sortOrder: 1, nameEn: 'Dawn', startsAt: '2032-04-14T09:00' },
+      ],
+    });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath?view=today' });
+
+    expect(screen.getByText('Rahu kalaya · Saturday')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Set lagna' })).not.toBeOnTheScreen();
+  });
+});
