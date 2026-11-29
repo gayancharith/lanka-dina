@@ -28,15 +28,15 @@ describe('Calendar screen', () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
 
     expect(screen.getByText('November')).toBeOnTheScreen();
-    expect(screen.getByText('Deepavali')).toBeOnTheScreen();
-    expect(screen.getByText('Il Full Moon Poya')).toBeOnTheScreen();
+    expect(screen.getByText('Deepawali Festival Day')).toBeOnTheScreen();
+    expect(screen.getByText('Ill Full Moon Poya Day')).toBeOnTheScreen();
   });
 
   it('opens day detail when a holiday card is pressed', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     const router = await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
 
-    await user.press(screen.getByText('Il Full Moon Poya'));
+    await user.press(screen.getByText('Ill Full Moon Poya Day'));
 
     expect(router.getPathname()).toBe('/day/2026-11-24');
     expect(screen.getByText('Tuesday')).toBeOnTheScreen();
@@ -108,10 +108,10 @@ describe('Day detail screen', () => {
   });
 
   it('lists every holiday on a shared date', async () => {
-    await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-12-23' });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-05-01' });
 
-    expect(screen.getByText('Unduvap Full Moon Poya')).toBeOnTheScreen();
-    expect(screen.getByText('Sample Bank Holiday')).toBeOnTheScreen();
+    expect(screen.getByText('Vesak Full Moon Poya Day')).toBeOnTheScreen();
+    expect(screen.getByText("May Day (International Workers' Day)")).toBeOnTheScreen();
   });
 
   it.each([['/day/foo'], ['/day/2026-13-45']])(
@@ -135,8 +135,8 @@ describe('Upcoming screen', () => {
 
     await user.press(screen.getByRole('radio', { name: 'Poya' }));
 
-    expect(screen.queryByText('Deepavali')).not.toBeOnTheScreen();
-    expect(screen.getByText('Il Full Moon Poya')).toBeOnTheScreen();
+    expect(screen.queryByText('Deepawali Festival Day')).not.toBeOnTheScreen();
+    expect(screen.getAllByText('Ill Full Moon Poya Day')).toHaveLength(2);
   });
 });
 
@@ -159,9 +159,9 @@ describe('Settings screen', () => {
   it('lists the source of each holiday year', async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/settings' });
 
-    expect(screen.getByText('2026 · Sample data · not the official list')).toBeOnTheScreen();
-    expect(screen.getByText('2027 · Sample data · not the official list')).toBeOnTheScreen();
-    expect(screen.getAllByText('Updated Nov 22, 2026')).toHaveLength(2);
+    expect(screen.getByText('2026 · Central Bank of Sri Lanka · Bank holidays 2026')).toBeOnTheScreen();
+    expect(screen.getByText('2027 · Central Bank of Sri Lanka · Bank holidays 2027')).toBeOnTheScreen();
+    expect(screen.getAllByText('Updated Nov 29, 2026')).toHaveLength(2);
   });
 
   it('shows a newly downloaded holiday year without reopening the screen', async () => {
@@ -370,7 +370,7 @@ describe('Reminders screen', () => {
     await user.press(screen.getByRole('button', { name: 'Save' }));
     await act(() => router.navigate('/reminders'));
 
-    expect(screen.getByText('Il Full Moon Poya')).toBeOnTheScreen();
+    expect(screen.getByText('Ill Full Moon Poya Day')).toBeOnTheScreen();
     expect(screen.getByText('Tue, Nov 24 · 8:00 AM')).toBeOnTheScreen();
     expect(screen.getByText('Lighting the hearth and cooking')).toBeOnTheScreen();
     expect(screen.getByText('Wed, Apr 14 · 6:18 PM')).toBeOnTheScreen();

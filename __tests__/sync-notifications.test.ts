@@ -30,10 +30,21 @@ describe('syncNotifications', () => {
 
     expect(mocked.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
     expect(scheduledIds()).toEqual([
-      'poya-sample-2026-il-full-moon-poya',
-      'poya-sample-2026-unduvap-full-moon-poya',
+      'poya-2026-ill-full-moon-poya-day',
+      'poya-2026-unduwap-full-moon-poya-day',
       'day-2026-12-25',
-      'poya-sample-2027-duruthu-full-moon-poya',
+      'poya-2027-duruthu-full-moon-poya-day',
+      'poya-2027-navam-full-moon-poya-day',
+      'poya-2027-medin-full-moon-poya-day',
+      'poya-2027-bak-full-moon-poya-day',
+      'poya-2027-vesak-full-moon-poya-day',
+      'poya-2027-poson-full-moon-poya-day',
+      'poya-2027-esala-full-moon-poya-day',
+      'poya-2027-nikini-full-moon-poya-day',
+      'poya-2027-binara-full-moon-poya-day',
+      'poya-2027-vap-full-moon-poya-day',
+      'poya-2027-ill-full-moon-poya-day',
+      'poya-2027-unduwap-full-moon-poya-day',
     ]);
   });
 
@@ -46,6 +57,13 @@ describe('syncNotifications', () => {
       'long-weekend-2026-12-25',
       'long-weekend-2027-01-15',
       'long-weekend-2027-01-22',
+      'long-weekend-2027-03-20',
+      'long-weekend-2027-03-26',
+      'long-weekend-2027-05-15',
+      'long-weekend-2027-06-18',
+      'long-weekend-2027-08-14',
+      'long-weekend-2027-10-15',
+      'long-weekend-2027-12-11',
     ]);
   });
 

@@ -58,7 +58,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 ## Testing
 
 - `npm run check` runs typecheck, lint and Jest; it must pass before any commit. CI runs the same on every PR
-- Tests live in `__tests__/` (never inside `src/app/`, where every file is a route). Jest config and mocks live in `jest/`; tests run against an in-memory better-sqlite3 database with the real migrations and sample holidays
+- Tests live in `__tests__/` (never inside `src/app/`, where every file is a route). Jest config and mocks live in `jest/`; tests run against an in-memory better-sqlite3 database with the real migrations and the bundled data files
 - Test behavior through what users see: query by role, label or text, not by styles or test IDs
 - Screen tests use `renderRouter` from `expo-router/testing-library` with the real `src/app` routes; the tabs layout is swapped for `<Slot />` because native tabs render every tab at once
 - `__tests__/project-rules.test.ts` enforces: no hardcoded colors or English UI text in `src/`, matching light/dark tokens, and Sinhala/Tamil keys that exist in English
@@ -74,7 +74,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 - Holiday data must come from the official gazette; never invent dates
 - Avurudu nakath must come from the Ministry of Buddhasasana, Religious and Cultural Affairs official list; never invent times, directions or colors. Show the source in the app
 - Do not copy content from third-party astrology sites
-- Until the sources are decided, the app uses sample data from files named `sample-holidays` (and `sample-nakath` for nakath). Replace them before release
+- Data files still awaiting a source are named `sample-*` (currently `sample-traditional.json`); `aya-waya-2027.json` holds unverified numbers. Replace them before release
 - Keep the app fully usable offline
 - App ID: `com.gayanwitharana.lankadina` for Android (`package`) and iOS (`bundleIdentifier`). Permanent after publishing; never change it
 

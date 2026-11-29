@@ -4,10 +4,10 @@ name: Day detail lists every holiday on a shared date
 - runFlow:
     file: subflows/open-route.yaml
     env:
-      ROUTE: day/2026-12-23
+      ROUTE: day/2026-05-01
 - extendedWaitUntil:
-    visible: Unduvap Full Moon Poya
+    visible: Vesak Full Moon Poya Day
     timeout: 30000
-- assertVisible: Sample Bank Holiday
+- assertVisible: May Day \(International Workers' Day\)
 - takeScreenshot: day-shared-date
 - runFlow: subflows/assert-no-errors.yaml

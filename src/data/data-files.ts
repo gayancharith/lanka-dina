@@ -1,6 +1,6 @@
 import ayaWaya2027 from '../../data/aya-waya-2027.json';
-import sampleHolidays2026 from '../../data/sample-holidays-2026.json';
-import sampleHolidays2027 from '../../data/sample-holidays-2027.json';
+import holidays2026 from '../../data/holidays-2026.json';
+import holidays2027 from '../../data/holidays-2027.json';
 import nakath2027 from '../../data/nakath-2027.json';
 import sampleTraditional from '../../data/sample-traditional.json';
 import type { Lagna } from '@/constants/lagnas';
@@ -40,8 +40,8 @@ export type AyaWayaFile = DataFileHeader & {
 export type DataFile = HolidayFile | NakathFile | TraditionalFile | AyaWayaFile;
 
 export const bundledDataFiles = [
-  sampleHolidays2026,
-  sampleHolidays2027,
+  holidays2026,
+  holidays2027,
   nakath2027,
   sampleTraditional,
   ayaWaya2027,

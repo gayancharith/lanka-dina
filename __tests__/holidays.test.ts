@@ -7,6 +7,7 @@ import {
   type HolidayType,
 } from '@/data/holidays';
 import { bundledDataFiles, type HolidayFile } from '@/data/data-files';
+import { applyDataFile } from '@/db/apply-data-file';
 import { parseIsoDate, toIsoDate } from '@/utils/calendar';
 
 const holidayTypes: HolidayType[] = ['public', 'poya'];
@@ -47,9 +48,10 @@ describe('holiday data file', () => {
     }
   });
 
-  it('marks sample data so it cannot be mistaken for gazette data', () => {
-    for (const holiday of bundledHolidays) {
-      expect(holiday.id).toMatch(/^sample-/);
+  it('cites the official source of every year', () => {
+    for (const file of holidayFiles) {
+      expect(file.source.en).toBe(`Central Bank of Sri Lanka · Bank holidays ${file.year}`);
+      expect(file.sourceUrl).toMatch(/^https:\/\/www\.cbsl\.gov\.lk\//);
     }
   });
 });
@@ -61,7 +63,7 @@ describe('getHolidaysInMonth', () => {
   });
 
   it('returns an empty list for a month without holidays', () => {
-    expect(getHolidaysInMonth({ year: 2026, monthIndex: 5 }, 'en')).toEqual([]);
+    expect(getHolidaysInMonth({ year: 2029, monthIndex: 5 }, 'en')).toEqual([]);
   });
 });
 
@@ -77,11 +79,11 @@ describe('getHolidaysFrom', () => {
 describe('single holiday lookups', () => {
   it('finds every holiday on a date', () => {
     expect(getHolidaysByDate('2026-11-24', 'en').map((holiday) => holiday.name)).toEqual([
-      'Il Full Moon Poya',
+      'Ill Full Moon Poya Day',
     ]);
-    expect(getHolidaysByDate('2026-12-23', 'en').map((holiday) => holiday.name)).toEqual([
-      'Unduvap Full Moon Poya',
-      'Sample Bank Holiday',
+    expect(getHolidaysByDate('2026-05-01', 'en').map((holiday) => holiday.name)).toEqual([
+      'Vesak Full Moon Poya Day',
+      "May Day (International Workers' Day)",
     ]);
     expect(getHolidaysByDate('2026-11-25', 'en')).toEqual([]);
   });
@@ -93,25 +95,48 @@ describe('single holiday lookups', () => {
 
 describe('getDotTypeByDay', () => {
   it('shows the Poya color when a Poya shares its date with another holiday', () => {
-    const dotTypes = getDotTypeByDay(getHolidaysInMonth({ year: 2026, monthIndex: 11 }, 'en'));
-    expect(dotTypes.get(23)).toBe('poya');
-    expect(dotTypes.get(25)).toBe('public');
+    const dotTypes = getDotTypeByDay(getHolidaysInMonth({ year: 2026, monthIndex: 4 }, 'en'));
+    expect(dotTypes.get(1)).toBe('poya');
+    expect(dotTypes.get(2)).toBe('public');
   });
 
   it('does the same whichever holiday comes first', () => {
-    const december = getHolidaysInMonth({ year: 2026, monthIndex: 11 }, 'en');
-    expect(getDotTypeByDay([...december].reverse()).get(23)).toBe('poya');
+    const may = getHolidaysInMonth({ year: 2026, monthIndex: 4 }, 'en');
+    expect(getDotTypeByDay([...may].reverse()).get(1)).toBe('poya');
   });
 });
 
 describe('holiday translations', () => {
+  beforeAll(() => {
+    applyDataFile({
+      dataset: 'holidays',
+      year: 2030,
+      version: 1,
+      source: { en: 'Holidays gazette 2030' },
+      retrievedAt: '2029-11-01',
+      items: [
+        {
+          id: '2030-deepawali',
+          date: '2030-10-26',
+          nameEn: 'Deepawali Festival Day',
+          nameSi: 'දීපවාලි',
+          nameTa: 'தீபாவளி',
+          type: 'public',
+          isPublic: true,
+          isBank: true,
+          isMercantile: false,
+        },
+      ],
+    });
+  });
+
   it('uses the Sinhala and Tamil names when they exist', () => {
-    expect(getHolidaysByDate('2026-11-08', 'si')[0].name).toBe('දීපවාලි');
-    expect(getHolidaysByDate('2026-11-08', 'ta')[0].name).toBe('தீபாவளி');
+    expect(getHolidaysByDate('2030-10-26', 'si')[0].name).toBe('දීපවාලි');
+    expect(getHolidaysByDate('2030-10-26', 'ta')[0].name).toBe('தீபாவளி');
   });
 
   it('falls back to English when a translation is missing', () => {
-    expect(getHolidaysByDate('2026-11-24', 'si')[0].name).toBe('Il Full Moon Poya');
-    expect(getHolidaysByDate('2026-11-24', 'fr')[0].name).toBe('Il Full Moon Poya');
+    expect(getHolidaysByDate('2026-11-24', 'si')[0].name).toBe('Ill Full Moon Poya Day');
+    expect(getHolidaysByDate('2026-11-24', 'fr')[0].name).toBe('Ill Full Moon Poya Day');
   });
 });

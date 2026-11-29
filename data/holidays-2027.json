@@ -1,0 +1,237 @@
+{
+  "dataset": "holidays",
+  "year": 2027,
+  "version": 2,
+  "source": {
+    "en": "Central Bank of Sri Lanka · Bank holidays 2027"
+  },
+  "sourceUrl": "https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027",
+  "retrievedAt": "2026-11-29",
+  "items": [
+    {
+      "id": "2027-tamil-thai-pongal-day",
+      "date": "2027-01-15",
+      "nameEn": "Tamil Thai Pongal Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-duruthu-full-moon-poya-day",
+      "date": "2027-01-22",
+      "nameEn": "Duruthu Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-independence-day",
+      "date": "2027-02-04",
+      "nameEn": "Independence Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-navam-full-moon-poya-day",
+      "date": "2027-02-20",
+      "nameEn": "Navam Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-mahasivarathri-day",
+      "date": "2027-03-06",
+      "nameEn": "Mahasivarathri Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-eid-ul-fitr",
+      "date": "2027-03-10",
+      "nameEn": "Eid-Ul-Fitr (Ramazan Festival Day)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-medin-full-moon-poya-day",
+      "date": "2027-03-22",
+      "nameEn": "Medin Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-good-friday",
+      "date": "2027-03-26",
+      "nameEn": "Good Friday",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-day-prior-to-sinhala-tamil-new-year-day",
+      "date": "2027-04-13",
+      "nameEn": "Day prior to Sinhala & Tamil New Year Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-sinhala-tamil-new-year-day",
+      "date": "2027-04-14",
+      "nameEn": "Sinhala & Tamil New Year Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-bak-full-moon-poya-day",
+      "date": "2027-04-20",
+      "nameEn": "Bak Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-may-day",
+      "date": "2027-05-01",
+      "nameEn": "May Day (International Workers' Day)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-eid-ul-allha",
+      "date": "2027-05-17",
+      "nameEn": "Eid-Ul-Allha (Hadji Festival Day)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-vesak-full-moon-poya-day",
+      "date": "2027-05-19",
+      "nameEn": "Vesak Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-day-following-vesak-full-moon-poya-day",
+      "date": "2027-05-20",
+      "nameEn": "Day following Vesak Full Moon Poya Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-poson-full-moon-poya-day",
+      "date": "2027-06-18",
+      "nameEn": "Poson Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-esala-full-moon-poya-day",
+      "date": "2027-07-18",
+      "nameEn": "Esala Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-milad-un-nabi",
+      "date": "2027-08-15",
+      "nameEn": "Milad-Un-Nabi (Holy Prophet's Birthday)",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    },
+    {
+      "id": "2027-nikini-full-moon-poya-day",
+      "date": "2027-08-16",
+      "nameEn": "Nikini Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-binara-full-moon-poya-day",
+      "date": "2027-09-15",
+      "nameEn": "Binara Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-vap-full-moon-poya-day",
+      "date": "2027-10-15",
+      "nameEn": "Vap Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-deepawali-festival-day",
+      "date": "2027-10-28",
+      "nameEn": "Deepawali Festival Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-ill-full-moon-poya-day",
+      "date": "2027-11-13",
+      "nameEn": "Ill Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-unduwap-full-moon-poya-day",
+      "date": "2027-12-13",
+      "nameEn": "Unduwap Full Moon Poya Day",
+      "type": "poya",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": false
+    },
+    {
+      "id": "2027-christmas-day",
+      "date": "2027-12-25",
+      "nameEn": "Christmas Day",
+      "type": "public",
+      "isPublic": true,
+      "isBank": true,
+      "isMercantile": true
+    }
+  ]
+}
