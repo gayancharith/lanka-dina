@@ -3,7 +3,7 @@ import Storage from 'expo-sqlite/kv-store';
 import { parseDataFile, parseManifest } from '@/data/data-file-schema';
 import { applyDataFile, getStoredVersion } from '@/db/apply-data-file';
 
-export const DATA_URL = 'https://gayancharithwitharana.github.io/lanka-dina/';
+export const DATA_URL = 'https://lankadina.gayanwitharana.com/';
 export const PRIVACY_POLICY_URL = `${DATA_URL}privacy.html`;
 
 const LAST_CHECK_KEY = 'remote-data-last-check';

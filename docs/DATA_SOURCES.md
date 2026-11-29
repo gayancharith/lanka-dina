@@ -43,7 +43,7 @@ No government body publishes these. They are traditional rules or yearly tables.
 
 ## Updates without an app release
 
-- GitHub Pages publishes `data/` together with `manifest.json`, which lists every file and its version, at https://gayancharithwitharana.github.io/lanka-dina/. The `Publish data` workflow runs on every push to `main` that changes `data/`: it validates every file, builds the site with `scripts/build-data-site.mjs` and deploys it. Repository settings → Pages → Source must be "GitHub Actions".
+- GitHub Pages publishes `data/` together with `manifest.json`, which lists every file and its version, at https://lankadina.gayanwitharana.com/. The `Publish data` workflow runs on every push to `main` that changes `data/`: it validates every file, builds the site with `scripts/build-data-site.mjs` and deploys it. Repository settings → Pages → Source must be "GitHub Actions", with the custom domain `lankadina.gayanwitharana.com` (DNS: a `lankadina` CNAME to `gayancharith.github.io` at Namecheap).
 - The app bundles the same files, each with its own version. On launch and when it returns to the foreground (at most once an hour), it fetches the manifest and downloads only files with a higher version than the phone has.
 - A downloaded file replaces its whole dataset-year in SQLite in one transaction, so removed holidays disappear. Offline or on any error, the app keeps what it has.
 - After an update, notifications are rescheduled. A custom reminder linked to a removed or moved holiday keeps its date and loses the link. A nakath bell reminder is deleted along with its nakath.
