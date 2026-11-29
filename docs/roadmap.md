@@ -13,7 +13,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
    - Check the "Privacy choices" row with a real consent message (needs the AdMob account; it only shows where a consent choice is required).
    - Real AdMob IDs (see "Real ads" below; needs the AdMob account).
 2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
-3. **Cloud and store builds.** `eas.json` with development, preview and production profiles. Needs the Expo account.
+3. **A build on a real phone.** Run a development or preview build on EAS and install it on an Android phone.
 
 ## Needs you
 
@@ -23,7 +23,6 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 
   | Account | Cost | Needed for |
   | --- | --- | --- |
-  | Expo | Free | Cloud builds, a build on a real phone, store builds (`eas login`) |
   | Google Play developer | US$25 once | Publishing on Android |
   | AdMob | Free | The real app and ad unit IDs. Set up the consent and tracking messages under "Privacy & messaging" |
   | Apple Developer Program | US$99 a year | Only for an iOS release |
@@ -80,4 +79,5 @@ The app runs as its own development build, not in Expo Go.
 
 - **Build:** `npm run ios` builds locally and installs on the iOS simulator; free, no accounts. Rebuild only after native changes.
 - **Android:** `npm run android` builds for the emulator.
-- **Not done yet:** a build on a real phone, and `eas.json`.
+- **EAS:** the project is `@gayan89/lankadina` on expo.dev. `eas.json` has three profiles: `development` (dev client, installable APK), `preview` (release APK for testers) and `production` (AAB for Play, build number managed by EAS). Build with `npx eas-cli@latest build --profile <profile> --platform android`.
+- **Not done yet:** a build on a real phone.
