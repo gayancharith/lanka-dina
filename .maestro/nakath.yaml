@@ -6,9 +6,14 @@ name: Nakath shows Avurudu times and today's Rahu kalaya
     env:
       ROUTE: nakath
 - extendedWaitUntil:
-    visible: Lighting the hearth and cooking
+    visible: Dawn of the New Year in
     timeout: 30000
+- scrollUntilVisible:
+    element: Lighting the hearth and cooking
 - takeScreenshot: nakath-avurudu
+- scrollUntilVisible:
+    element: Avurudu
+    direction: UP
 - tapOn: Today
 - assertVisible: Kala horawa now
 - takeScreenshot: nakath-today
