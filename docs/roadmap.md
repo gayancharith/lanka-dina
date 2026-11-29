@@ -4,14 +4,14 @@ Goal: Lankadina in the Google Play store before Avurudu, Apr 14, 2027.
 
 ## Done
 
-Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, the first Android run (all Maestro flows pass on the emulator), the EAS project with build profiles and a development build on a real Android phone, and the Play Store feature graphic and screenshot flow.
+Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, the first Android run (all Maestro flows pass on the emulator), the EAS project with build profiles and a development build on a real Android phone, the Play Store feature graphic and screenshot flow, and the real AdMob IDs in production builds.
 
 ## Build next
 
 1. **Release prep in the app.**
-   - Privacy policy: have the wording checked before release, and decide whether to keep the personal contact email in `site/privacy.html` or switch to a dedicated one.
+   - Privacy policy: have the wording checked before release.
+   - Contact email: the personal Gmail for now (decided Nov 29, 2026). Later, create a Zoho Mail address on `gayanwitharana.com` (check that the free plan is still offered) and switch `site/privacy.html` and the Play listing to it.
    - Check the "Privacy choices" row with a real consent message (needs the AdMob account; it only shows where a consent choice is required).
-   - Real AdMob IDs (see "Real ads" below; needs the AdMob account).
 2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
 
 ## Needs you
@@ -23,7 +23,7 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
   | Account | Cost | Needed for |
   | --- | --- | --- |
   | Google Play developer | US$25 once | Publishing on Android |
-  | AdMob | Free | The real app and ad unit IDs. Set up the consent and tracking messages under "Privacy & messaging" |
+  | AdMob | Free | Created, with the Android app and banner unit. Still to do: the consent and tracking messages under "Privacy & messaging" |
   | Apple Developer Program | US$99 a year | Only for an iOS release |
 
 - **12 testers for the Play closed test** (see the deadline below).
