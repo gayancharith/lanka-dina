@@ -11,7 +11,6 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 1. **Release prep in the app.**
    - Privacy policy: have the wording checked before release.
    - Contact email: the personal Gmail for now (decided Nov 29, 2026). Later, create a Zoho Mail address on `gayanwitharana.com` (check that the free plan is still offered) and switch `site/privacy.html` and the Play listing to it.
-   - Test the European consent message on the emulator, then the "Privacy choices" row (it only shows where a consent choice is required). The message was published Nov 29, 2026, but Google's consent service still answered "not required" that day: a newly published message can take a few hours to start showing. To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
 2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
 
 ## Needs you
@@ -56,6 +55,7 @@ Production builds (EAS `production` profile) show real Android ads; every other 
 
 1. Link the app in AdMob to its store listing. That starts AdMob's app readiness review, which typically takes 2-3 days. Until it's approved and `app-ads.txt` is verified (up to 24 hours), ad serving is limited.
 2. Add payment details. Identity and address verification start at US$10 of earnings; payouts start at US$100.
+3. Test the European consent message and the "Privacy choices" row on the emulator. Until the AdMob app is approved, Google's consent service answers "not required" even with the EEA forced (checked Nov 30, 2026). To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
 
 **Rules**
 
