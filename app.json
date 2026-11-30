@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "lankadina",
     "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android"],
     "ios": {
       "bundleIdentifier": "com.gayanwitharana.lankadina"
     },
@@ -18,11 +19,6 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "bundler": "metro",
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
