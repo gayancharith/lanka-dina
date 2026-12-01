@@ -45,6 +45,14 @@
           "delayAppMeasurementInit": true,
           "userTrackingUsageDescription": "This lets Lankadina show ads that are more relevant to you."
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }"
+          }
+        }
       ]
     ],
     "experiments": {
