@@ -80,4 +80,4 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 
 ## Remaining work
 
-See `docs/roadmap.md`.
+See `docs/roadmap.md`. Store releases and version numbers: `docs/releasing.md`.
