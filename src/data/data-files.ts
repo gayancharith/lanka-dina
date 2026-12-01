@@ -1,4 +1,3 @@
-import ayaWaya2027 from '../../data/aya-waya-2027.json';
 import holidays2026 from '../../data/holidays-2026.json';
 import holidays2027 from '../../data/holidays-2027.json';
 import nakath2027 from '../../data/nakath-2027.json';
@@ -44,5 +43,4 @@ export const bundledDataFiles = [
   holidays2027,
   nakath2027,
   sampleTraditional,
-  ayaWaya2027,
 ] as DataFile[];

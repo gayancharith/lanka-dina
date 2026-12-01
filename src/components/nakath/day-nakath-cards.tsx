@@ -24,10 +24,9 @@ export function DayNakathCards({ date }: { date: Date }) {
           rahuKalaya ? formatRange(rahuKalaya.start, rahuKalaya.end) : t('nakath.notAvailable')
         }
       />
-      <NakathCard
-        label={t('nakath.maruDirection')}
-        value={maruDirection ? formatDirection(maruDirection) : t('nakath.notAvailable')}
-      />
+      {maruDirection && (
+        <NakathCard label={t('nakath.maruDirection')} value={formatDirection(maruDirection)} />
+      )}
     </View>
   );
 }

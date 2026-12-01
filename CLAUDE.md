@@ -36,11 +36,11 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 ## Screens
 
 1. Calendar (month view): month/year header with prev/next; 7-column grid, week starts Sunday (setting); dots under holiday (accent) and Poya (amber) dates; legend; "This month" list of holiday cards. AdMob banner above tab bar.
-2. Day detail: large date, holiday name (Poya in amber), type pills (Public/Bank/Mercantile), Rahu kalaya + Maru direction cards for that weekday (tap opens Nakath), About text, My note. Buttons: Set reminder, Add note. No ad.
+2. Day detail: large date, holiday name (Poya in amber), type pills (Public/Bank/Mercantile), Rahu kalaya + Maru direction cards for that weekday (tap opens Nakath; Maru is hidden until all 7 weekdays have a direction), About text, My note. Buttons: Set reminder, Add note. No ad.
 3. Upcoming: filter chips (All / Poya / Holidays), list grouped by month with "In N days" countdown. AdMob banner above tab bar.
 4. Nakath: segmented control Avurudu / Today. AdMob banner above tab bar.
    - Avurudu: countdown card to the New Year dawn with a Share button and source line from the year's data (linked when it has a URL); timeline of that year's nakath, entirely from the data (the items and their count change between years). Each row: date, time, name, direction/color detail, and a bell toggle that schedules a reminder.
-   - Today: Rahu kalaya card with time range and "Now / Not now" status; Maru direction; current kala horawa; aya-waya card ("Set lagna" prompt, then the user's income/expense numbers for the year).
+   - Today: Rahu kalaya card with time range and "Now / Not now" status; Maru direction (hidden until all 7 weekdays have one); current kala horawa; aya-waya card ("Set lagna" prompt, then the user's income/expense numbers for the year; hidden for a year without an `aya-waya-<year>.json`).
 5. Reminders: automatic toggles (Every Poya day — evening before 7:00 PM; Long weekends — 2 weeks ahead), scheduled reminders list, + button to add. No ad.
 6. Settings: language segmented control (English / සිංහල / தமிழ்), week starts on (Sunday/Monday), Notifications, Remove ads (coming soon), Privacy policy (opens `site/privacy.html` on the GitHub Pages site; keep that page true to what the app does with data), Holiday data updated date. No ad.
 
@@ -74,7 +74,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 - Holiday data must come from the official gazette; never invent dates
 - Avurudu nakath must come from the Ministry of Buddhasasana, Religious and Cultural Affairs official list; never invent times, directions or colors. Show the source in the app
 - Do not copy content from third-party astrology sites
-- Data files still awaiting a source are named `sample-*` (currently `sample-traditional.json`); `aya-waya-2027.json` holds unverified numbers. Replace them before release
+- Data files still awaiting a source are named `sample-*` (currently `sample-traditional.json`); replace them before release. There is no aya-waya file until a sourced table exists
 - Keep the app fully usable offline
 - App ID: `com.gayanwitharana.lankadina` for Android (`package`) and iOS (`bundleIdentifier`). Permanent after publishing; never change it
 

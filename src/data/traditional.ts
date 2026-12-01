@@ -23,7 +23,9 @@ export function getKalaHorawa(now: Date): Planet | null {
 }
 
 export function getMaruDirection(weekday: number): string | null {
-  return getRules()?.maru[weekday] ?? null;
+  const maru = getRules()?.maru;
+  const coversEveryWeekday = maru?.every((direction) => direction !== null) ?? false;
+  return coversEveryWeekday ? maru![weekday] : null;
 }
 
 export function getCalculationPlace(language: string): string | null {

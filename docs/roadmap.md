@@ -64,12 +64,12 @@ Production builds (EAS `production` profile) show real Android ads; every other 
 
 ## Remaining data sources
 
-Each one is a data change in `data/`, published without an app release (see `docs/DATA_SOURCES.md`). All of them are needed before release.
+Each one is a data change in `data/`, published without an app release (see `docs/DATA_SOURCES.md`). All except aya-waya are needed before release.
 
 - **Holiday names in Sinhala and Tamil:** the 2026 and 2027 files have draft Sinhala and Tamil names (see "Holiday names" in `docs/glossary.md`). Review them, or check them against CBSL's Sinhala and Tamil "Bank Holidays" pages, and bump `version` for any correction.
 - **Nakath sheet link:** `nakath-2027.json` links to gazette.lk's copy of the Ministry's sheet. Replace it with the Ministry's own URL when one is published, and add Tamil names from the Tamil sheet.
-- **Traditional rules:** cite a reference for the Rahu kalaya parts and horawa order, and complete Maru for all 7 days (`sample-traditional.json`).
-- **Aya-waya:** `aya-waya-2027.json` still holds the unverified sample numbers. Replace them with a sourced table (bump `version`, set `source`). Years without a file hide the card.
+- **Traditional rules:** cite a reference for the Rahu kalaya parts and horawa order, and complete Maru for all 7 days (`sample-traditional.json`). Maru stays hidden in the app until then.
+- **Aya-waya (optional for launch):** the card is hidden, since the unverified 2027 sample file was removed. To show it, add `aya-waya-2027.json` from a sourced table, import it in `src/data/data-files.ts`, and publish.
 
 ## Development build
 

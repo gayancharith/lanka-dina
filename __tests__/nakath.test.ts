@@ -59,13 +59,8 @@ describe('getLatestAvurudu', () => {
 });
 
 describe('getAyaWaya', () => {
-  it('has income and expenses for every lagna in the sample year', () => {
-    for (const lagna of lagnas) {
-      expect(getAyaWaya(2027, lagna)).toEqual({
-        aya: expect.any(Number),
-        waya: expect.any(Number),
-      });
-    }
+  it('has no figures for 2027 until a sourced table is published', () => {
+    for (const lagna of lagnas) expect(getAyaWaya(2027, lagna)).toBeNull();
   });
 
   it('returns null for a year without data', () => {
