@@ -163,7 +163,6 @@ describe('applyDataFile for aya-waya', () => {
     applyDataFile(ayaWayaFile(2, 11));
 
     expect(getAyaWaya(2033, 'simha')).toEqual({ aya: 11, waya: 5 });
-    expect(getAyaWaya(2027, 'simha')).not.toBeNull();
   });
 });
 

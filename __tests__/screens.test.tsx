@@ -6,6 +6,7 @@ import * as Sharing from 'expo-sharing';
 import { Linking, Share } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
+import { lagnas } from '@/constants/lagnas';
 import { notifyDataUpdated } from '@/data/data-updates';
 import { applyDataFile } from '@/db/apply-data-file';
 
@@ -64,11 +65,11 @@ describe('Day detail screen', () => {
     expect(screen.getByText('This month')).toBeOnTheScreen();
   });
 
-  it("shows the Rahu kalaya from that day's sunrise and sunset, and the Maru direction", async () => {
+  it("shows the Rahu kalaya from that day's sunrise and sunset, without an incomplete Maru", async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-24' });
 
     expect(screen.getByText('2:53 PM – 4:22 PM')).toBeOnTheScreen();
-    expect(screen.getByText('West')).toBeOnTheScreen();
+    expect(screen.queryByText('Maru direction')).not.toBeOnTheScreen();
   });
 
   it("opens today's nakath from the Rahu kalaya card", async () => {
@@ -314,7 +315,7 @@ describe('Nakath share screen', () => {
     expect(share).toHaveBeenCalled();
   });
 
-  it("shows today's Rahu kalaya, Maru direction and kala horawa", async () => {
+  it("shows today's Rahu kalaya and kala horawa, without an incomplete Maru", async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 
@@ -324,11 +325,19 @@ describe('Nakath share screen', () => {
     expect(screen.getByText('8:56 AM – 10:25 AM')).toBeOnTheScreen();
     expect(screen.getByText('Now')).toBeOnTheScreen();
     expect(screen.getByText('Calculated from Colombo sunrise and sunset')).toBeOnTheScreen();
-    expect(screen.getByText('Not available')).toBeOnTheScreen();
+    expect(screen.queryByText('Maru direction')).not.toBeOnTheScreen();
     expect(screen.getByText('Sun')).toBeOnTheScreen();
   });
 
   it('shows aya-waya once a lagna is set', async () => {
+    applyDataFile({
+      dataset: 'aya-waya',
+      year: 2027,
+      version: 1,
+      source: { en: 'Almanac 2027' },
+      retrievedAt: '2026-12-01',
+      items: lagnas.map((lagna) => ({ lagna, aya: 8, waya: 5 })),
+    });
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath?view=today' });
 

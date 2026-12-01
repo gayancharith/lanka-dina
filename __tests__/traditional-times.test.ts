@@ -61,9 +61,12 @@ describe('getKalaHorawaAt', () => {
 describe('traditional data from the database', () => {
   it('reads the stored rules', () => {
     expect(getKalaHorawa(sunday(6, 4))).toBe('sun');
-    expect(getMaruDirection(2)).toBe('west');
-    expect(getMaruDirection(0)).toBeNull();
     expect(getCalculationPlace('si')).toBe('කොළඹ');
+  });
+
+  it('has no Maru direction until every weekday has one', () => {
+    expect(getMaruDirection(2)).toBeNull();
+    expect(getMaruDirection(0)).toBeNull();
   });
 });
 

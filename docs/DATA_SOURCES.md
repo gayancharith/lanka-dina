@@ -31,12 +31,12 @@ In the app:
 No government body publishes these. They are traditional rules or yearly tables.
 
 - **Rahu kalaya and kala horawa** are calculated on the phone from Colombo sunrise and sunset: the day is split into 8 equal parts with one fixed part per weekday for Rahu kalaya, and planetary hours run from sunrise in a fixed planet order for kala horawa. The rule settings (weekday parts, planet order) live in `traditional.json` with their source, so a better reference only needs a data update. Label them "Calculated from sunrise and sunset · Colombo".
-- **Maru direction** uses a fixed direction per weekday from `traditional.json`. Hidden until all 7 days come from a cited reference.
-- **Aya-waya** comes from a yearly file (`aya-waya-<year>.json`) with all 12 lagnas. The card is hidden for any year without a file. `aya-waya-2027.json` holds unverified sample numbers; replace them with a sourced table before release. Check whether the official nakath sheet includes it.
+- **Maru direction** uses a fixed direction per weekday from `traditional.json`. Hidden until all 7 days come from a cited reference (the app hides it while any weekday is `null`).
+- **Aya-waya** comes from a yearly file (`aya-waya-<year>.json`) with all 12 lagnas. The card is hidden for any year without a file. There is no file yet: the unverified 2027 sample was removed on Dec 1, 2026. Add `aya-waya-2027.json` once there is a sourced table, and check whether the official nakath sheet includes it.
 
 ## Data files
 
-- The data lives in `data/` in this (public) repository: one file per dataset per year, for example `holidays-2026.json`, `holidays-2027.json`, `nakath-2027.json`, `aya-waya-2027.json`, plus `traditional.json`.
+- The data lives in `data/` in this (public) repository: one file per dataset per year, for example `holidays-2026.json`, `holidays-2027.json`, `nakath-2027.json`, `aya-waya-<year>.json` (none yet), plus `traditional.json`.
 - Every file has `source` (`en`, with optional `si` and `ta`; Sinhala and Tamil fall back to English), `source_url` and `retrieved_at`. Provenance is stored per file, not per row.
 - Ids are stable and don't contain the date, for example `2027-thai-pongal`, so a date correction keeps the same row.
 - `holidays-2026.json` and `holidays-2027.json` come from the Central Bank's "Bank Holidays" pages (retrieved Nov 29, 2026). Their dates, flags and English names are CBSL's. The Sinhala and Tamil names are draft translations by Claude, not CBSL's wording; have a native speaker review them or check them against CBSL's Sinhala and Tamil pages (see `docs/glossary.md`). `sample-traditional.json` is still sample data.

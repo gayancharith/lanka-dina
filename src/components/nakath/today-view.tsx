@@ -54,10 +54,9 @@ export function TodayView() {
       </Card>
 
       <View className="flex-row gap-3">
-        <SmallCard
-          label={t('nakath.maruDirection')}
-          value={maruDirection ? formatDirection(maruDirection) : t('nakath.notAvailable')}
-        />
+        {maruDirection && (
+          <SmallCard label={t('nakath.maruDirection')} value={formatDirection(maruDirection)} />
+        )}
         <SmallCard
           label={t('nakath.kalaHorawaNow')}
           value={kalaHorawa ? t(`planets.${kalaHorawa}`) : t('nakath.notAvailable')}
