@@ -25,33 +25,37 @@ name: Screenshots for the Play Store listing (English, light)
 - runFlow:
     file: ../subflows/open-link.yaml
     env:
-      LINK: "lankadina://day/2026-12-23"
-- waitForAnimationToEnd
-- takeScreenshot: 2-day-poya
-- runFlow:
-    file: ../subflows/open-link.yaml
-    env:
       LINK: "lankadina://nakath?view=avurudu"
+- swipe:
+    start: 50%, 70%
+    end: 50%, 25%
 - waitForAnimationToEnd
-- takeScreenshot: 3-nakath-avurudu
+- assertNotVisible: .*Ministry.*
+- takeScreenshot: 2-nakath-avurudu
 - runFlow:
     file: ../subflows/open-link.yaml
     env:
       LINK: "lankadina://nakath?view=today"
 - waitForAnimationToEnd
-- takeScreenshot: 4-nakath-today
+- takeScreenshot: 3-nakath-today
 - runFlow:
     file: ../subflows/open-link.yaml
     env:
       LINK: "lankadina://upcoming"
 - waitForAnimationToEnd
-- takeScreenshot: 5-upcoming
+- takeScreenshot: 4-upcoming
 - runFlow:
     file: ../subflows/open-link.yaml
     env:
       LINK: "lankadina://reminders"
 - waitForAnimationToEnd
-- takeScreenshot: 6-reminders
+- takeScreenshot: 5-reminders
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://day/2026-12-23"
+- waitForAnimationToEnd
+- takeScreenshot: 6-day-poya
 - runFlow:
     file: ../subflows/open-link.yaml
     env:

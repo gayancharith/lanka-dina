@@ -21,11 +21,10 @@ Sri Lankan holidays, Poya days and Avurudu nakath, all in one calendar.
 ```
 Lankadina puts every Sri Lankan public, bank and mercantile holiday, every Poya day and the Avurudu nakath in one calendar. In English, Sinhala and Tamil.
 
-Holidays you can trust
-• Public, bank and mercantile holidays from the list published by the Central Bank of Sri Lanka
+Holidays and Poya days
+• Public, bank and mercantile holidays
 • Poya days marked on the month view
 • Upcoming holidays with a countdown, filtered by Poya or holidays
-• The source of every list, shown in the app
 
 Avurudu nakath
 • Each year's Sinhala and Tamil New Year auspicious times
@@ -46,16 +45,15 @@ Plan ahead
 
 Made for Sri Lanka
 • English, සිංහල and தமிழ்
-• Works offline. Holiday and nakath updates download on their own, with no app update needed
+• Works offline. Updates download on their own, with no app update needed
 • Light and dark themes
 • No account, no sign-in. Your notes and reminders stay on your phone
 
 Lankadina is free and shows a small banner ad.
 
-Sources
-• Holidays: Central Bank of Sri Lanka, Bank holidays 2026 and 2027
-  https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026
-  https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
+Holiday and Poya day data: Central Bank of Sri Lanka
+https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026
+https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
 
 Lankadina is an independent app. It does not represent the Government of Sri Lanka or any government body, and is not affiliated with or endorsed by one.
 ```
@@ -64,9 +62,9 @@ Lankadina is an independent app. It does not represent the Government of Sri Lan
 
 **Contact details:** email vgayancharith@gmail.com (switch to the Zoho address later, see the roadmap), website https://gayanwitharana.com, privacy policy https://lankadina.gayanwitharana.com/privacy.html.
 
-**Graphics:** `design/store/icon-512.png`, `design/store/feature-graphic.png`, and phone screenshots from `npm run screenshots:store`.
+**Graphics:** `design/store/icon-512.png`, `design/store/feature-graphic.png`, and phone screenshots from `npm run screenshots:store`, uploaded in their numbered order (Calendar first).
 
-**Government information (Play's Misleading Claims policy).** Play rejected the first listing (Dec 2026) for naming government bodies without source links. Every listing must end with the Sources block (links on a government domain) and the statement that the app doesn't represent a government body. Don't call anything "official", and don't name a government body without such a link. The nakath sheet's issuing body is left out until a government page hosts the sheet.
+**Government information (Play's Misleading Claims policy).** Play rejected the listing twice in Dec 2026: first for naming government bodies without source links, then because the description implied more sources than it listed. Rules for every listing: feature bullets name no source and never say "official"; the only source named is the Central Bank, in one line scoped to holiday and Poya day data, with links on its government domain; the statement that the app doesn't represent a government body closes the text. No screenshot may show the nakath source line. If Play rejects this too: add the Ministry with https://mbs.gov.lk for nakath and say Rahu kalaya and kala horawa are calculated on the phone; then appeal; then take nakath out of the listing.
 
 ## Sinhala listing (si-LK)
 
@@ -89,11 +87,10 @@ Lankadina: ලංකා දින දර්ශනය
 ```
 Lankadina ශ්‍රී ලංකාවේ සියලුම රජයේ, බැංකු සහ වෙළඳ නිවාඩු දින, සියලුම පෝය දින සහ අවුරුදු නැකත් එකම දින දර්ශනයක පෙන්වයි. සිංහල, දෙමළ සහ ඉංග්‍රීසි භාෂාවලින්.
 
-විශ්වාස කළ හැකි නිවාඩු දින
-• ශ්‍රී ලංකා මහ බැංකුව ප්‍රකාශයට පත් කළ ලැයිස්තුවෙන් රජයේ, බැංකු සහ වෙළඳ නිවාඩු දින
+නිවාඩු දින සහ පෝය දින
+• රජයේ, බැංකු සහ වෙළඳ නිවාඩු දින
 • මාසික දර්ශනයේ සලකුණු කළ පෝය දින
 • ඉදිරි නිවාඩු දින, ඉතිරි දින ගණන සමඟ. පෝය හෝ නිවාඩු දින ලෙස පෙරහන් කළ හැකිය
-• සෑම ලැයිස්තුවකම මූලාශ්‍රය යෙදුම තුළම පෙන්වයි
 
 අවුරුදු නැකත්
 • සෑම වසරකම සිංහල හා දෙමළ අලුත් අවුරුදු නැකත්
@@ -114,16 +111,15 @@ Lankadina ශ්‍රී ලංකාවේ සියලුම රජයේ, �
 
 ශ්‍රී ලංකාව වෙනුවෙන්ම
 • English, සිංහල සහ தமிழ்
-• අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි. නිවාඩු දින සහ නැකත් යාවත්කාලීන කිරීම් යෙදුම යාවත්කාලීන නොකර ස්වයංක්‍රීයව බාගත වේ
+• අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි. නව දත්ත ස්වයංක්‍රීයව බාගත වේ
 • ආලෝකමත් සහ අඳුරු තේමා
 • ගිණුමක් හෝ පුරනය වීමක් අවශ්‍ය නැත. ඔබේ සටහන් සහ මතක් කිරීම් ඔබේ දුරකථනයේම රැඳේ
 
 Lankadina නොමිලේ ලබාදෙන අතර කුඩා බැනර් දැන්වීමක් පෙන්වයි.
 
-මූලාශ්‍ර
-• නිවාඩු දින: ශ්‍රී ලංකා මහ බැංකුව, බැංකු නිවාඩු දින 2026 සහ 2027
-  https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026
-  https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
+නිවාඩු දින සහ පෝය දින දත්ත: ශ්‍රී ලංකා මහ බැංකුව
+https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026
+https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
 
 Lankadina ස්වාධීන යෙදුමකි. එය ශ්‍රී ලංකා රජය හෝ කිසිදු රජයේ ආයතනයක් නියෝජනය නොකරයි. එය ඒවාට අනුබද්ධ හෝ ඒවායේ අනුමැතිය ලත් යෙදුමක් ද නොවේ.
 ```
@@ -149,11 +145,10 @@ Lankadina: இலங்கை நாட்காட்டி
 ```
 Lankadina இலங்கையின் அனைத்து பொது, வங்கி, வர்த்தக விடுமுறைகள், அனைத்து போயா தினங்கள் மற்றும் புத்தாண்டு சுப நேரங்களை ஒரே நாட்காட்டியில் தருகிறது. தமிழ், சிங்களம், ஆங்கிலம் ஆகிய மொழிகளில்.
 
-நம்பகமான விடுமுறைகள்
-• இலங்கை மத்திய வங்கி வெளியிட்ட பட்டியலிலிருந்து பொது, வங்கி, வர்த்தக விடுமுறைகள்
+விடுமுறைகளும் போயா தினங்களும்
+• பொது, வங்கி, வர்த்தக விடுமுறைகள்
 • மாதக் காட்சியில் குறிக்கப்பட்ட போயா தினங்கள்
 • வரவிருக்கும் விடுமுறைகள், மீதமுள்ள நாட்களுடன். போயா அல்லது விடுமுறைகள் எனப் பிரித்துப் பார்க்கலாம்
-• ஒவ்வொரு பட்டியலின் மூலமும் செயலியிலேயே காட்டப்படும்
 
 புத்தாண்டு சுப நேரங்கள்
 • ஒவ்வொரு ஆண்டினதும் சிங்கள தமிழ் புத்தாண்டு சுப நேரங்கள்
@@ -174,16 +169,15 @@ Lankadina இலங்கையின் அனைத்து பொது, வ
 
 இலங்கைக்காகவே உருவாக்கப்பட்டது
 • English, සිංහල, தமிழ்
-• இணையம் இல்லாமலும் இயங்கும். விடுமுறை, சுப நேரப் புதுப்பிப்புகள் செயலியைப் புதுப்பிக்காமலே தானாகப் பதிவிறக்கப்படும்
+• இணையம் இல்லாமலும் இயங்கும். புதுப்பிப்புகள் செயலியைப் புதுப்பிக்காமலே தானாகப் பதிவிறக்கப்படும்
 • வெளிர், இருண்ட தீம்கள்
 • கணக்கோ உள்நுழைவோ தேவையில்லை. உங்கள் குறிப்புகளும் நினைவூட்டல்களும் உங்கள் தொலைபேசியிலேயே இருக்கும்
 
 Lankadina இலவசம். ஒரு சிறிய பேனர் விளம்பரத்தைக் காட்டுகிறது.
 
-மூலங்கள்
-• விடுமுறைகள்: இலங்கை மத்திய வங்கி, வங்கி விடுமுறைகள் 2026, 2027
-  https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026
-  https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
+விடுமுறை, போயா தினத் தரவு: இலங்கை மத்திய வங்கி
+https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026
+https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2027
 
 Lankadina ஒரு சுயாதீன செயலி. இது இலங்கை அரசாங்கத்தையோ எந்தவொரு அரச நிறுவனத்தையோ பிரதிநிதித்துவப்படுத்தவில்லை. அவற்றுடன் இணைந்ததும் அல்ல, அவற்றால் அங்கீகரிக்கப்பட்டதும் அல்ல.
 ```
