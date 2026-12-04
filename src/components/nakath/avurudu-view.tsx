@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { NakathRow } from '@/components/nakath/nakath-row';
 import { Text } from '@/components/text';
@@ -43,6 +43,7 @@ export function AvuruduView() {
           onToggleReminder={() => toggleReminder(nakath)}
         />
       ))}
+      {avurudu.source && <Text className="text-xs text-text-muted">{avurudu.source.name}</Text>}
     </>
   );
 }
@@ -54,7 +55,6 @@ function CountdownCard({ avurudu }: { avurudu: AvuruduNakath }) {
   const countdown = getCountdownNakath(avurudu, today);
   const daysUntil = countdown ? Math.max(0, getDaysUntil(today, countdown.startsAt)) : null;
   const title = t('nakath.newYearTitle', { year: avurudu.year });
-  const { source } = avurudu;
 
   return (
     <View className="gap-1.5 rounded-card border border-poya-border bg-poya-tint p-[18px]">
@@ -84,16 +84,6 @@ function CountdownCard({ avurudu }: { avurudu: AvuruduNakath }) {
           </View>
         </>
       )}
-      {source && <SourceLine name={source.name} url={source.url} />}
     </View>
-  );
-}
-
-function SourceLine({ name, url }: { name: string; url?: string }) {
-  if (!url) return <Text className="text-xs text-text-muted">{name}</Text>;
-  return (
-    <Pressable accessibilityRole="link" onPress={() => Linking.openURL(url)} hitSlop={12}>
-      <Text className="text-xs text-text-muted underline">{name}</Text>
-    </Pressable>
   );
 }

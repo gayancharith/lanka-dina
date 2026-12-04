@@ -16,6 +16,7 @@ name: Settings and Nakath show where the data comes from
 - extendedWaitUntil:
     visible: Dawn of the New Year in
     timeout: 30000
-- assertVisible: Department of Cultural Affairs · Ministry of Buddhasasana, Religious and Cultural Affairs
+- scrollUntilVisible:
+    element: Department of Cultural Affairs · Ministry of Buddhasasana, Religious and Cultural Affairs
 - takeScreenshot: nakath-data-source
 - runFlow: subflows/assert-no-errors.yaml

@@ -26,9 +26,6 @@ name: Screenshots for the Play Store listing (English, light)
     file: ../subflows/open-link.yaml
     env:
       LINK: "lankadina://nakath?view=avurudu"
-- swipe:
-    start: 50%, 70%
-    end: 50%, 25%
 - waitForAnimationToEnd
 - assertNotVisible: .*Ministry.*
 - takeScreenshot: 2-nakath-avurudu

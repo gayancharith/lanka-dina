@@ -217,11 +217,19 @@ describe('Nakath screen', () => {
     expect(
       screen.getByText('Face north · Wear green · Milk rice with mung and a kavili'),
     ).toBeOnTheScreen();
-    expect(
-      screen.getByRole('link', {
-        name: 'Department of Cultural Affairs · Ministry of Buddhasasana, Religious and Cultural Affairs',
-      }),
-    ).toBeOnTheScreen();
+  });
+
+  it('names the nakath source after the last nakath, as plain text', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+    const source =
+      'Department of Cultural Affairs · Ministry of Buddhasasana, Religious and Cultural Affairs';
+    const [lastNakathDetail, sourceLine] = screen.getAllByText(
+      /Yellow or gold clothes|Department of Cultural Affairs/,
+    );
+
+    expect(lastNakathDetail).toHaveTextContent('Face north · Wear yellow · Yellow or gold clothes');
+    expect(sourceLine).toHaveTextContent(source);
+    expect(screen.queryByRole('link', { name: source })).not.toBeOnTheScreen();
   });
 
   it('turns a nakath reminder on and off with its bell', async () => {

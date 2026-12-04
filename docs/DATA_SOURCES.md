@@ -60,7 +60,7 @@ A new year is a new file, for example `holidays-2028.json` at version 1. Import 
 
 ## Showing sources in the app
 
-- The source name comes from the data file, in the user's language, and links to `source_url` when one exists. Without a source, nothing is shown.
-- Settings shows one line per holiday year: source, updated date (`retrieved_at`) and link.
-- The Avurudu card shows the nakath year's source.
+- The source name comes from the data file, in the user's language. Without a source, nothing is shown.
+- Settings shows one line per holiday year: source, updated date (`retrieved_at`), linked to `source_url` when one exists.
+- The Avurudu view names the nakath year's source after the last nakath, as plain text with no link.
 - Data changes go through `data/`; only new calculations or features need an app release.
