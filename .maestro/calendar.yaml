@@ -31,6 +31,15 @@ name: Calendar and day detail render
 - extendedWaitUntil:
     visible: ${output.thisMonth}
     timeout: 5000
+- tapOn: .*, ${output.thisMonth} 2
+- extendedWaitUntil:
+    visible: Back to calendar
+    timeout: 5000
+- takeScreenshot: day-detail-from-grid
+- tapOn: Back to calendar
+- extendedWaitUntil:
+    visible: This month
+    timeout: 5000
 - runFlow:
     file: subflows/open-route.yaml
     env:
