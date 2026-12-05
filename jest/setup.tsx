@@ -73,3 +73,9 @@ jest.mock('@expo/ui/community/datetime-picker', () => {
     ),
   };
 });
+
+// Gesture handler installs worklet bindings on load; the web build of worklets used by Jest throws there.
+jest.mock('react-native-worklets', () => ({
+  ...jest.requireActual('react-native-worklets'),
+  getUIRuntimeHolder: () => ({}),
+}));

@@ -45,6 +45,16 @@ describe('Calendar screen', () => {
     expect(screen.getByText('Tuesday')).toBeOnTheScreen();
   });
 
+  it('opens day detail when any date is pressed', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const router = await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+
+    await user.press(screen.getByRole('link', { name: 'Wednesday, November 11' }));
+
+    expect(router.getPathname()).toBe('/day/2026-11-11');
+    expect(screen.getByText('Wednesday')).toBeOnTheScreen();
+  });
+
   it('pages to the next month', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
