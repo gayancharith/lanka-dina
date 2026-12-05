@@ -1,13 +1,13 @@
 import { and, asc, eq, gte, isNull } from 'drizzle-orm';
 
 import { getHolidaysByDate, type HolidayType } from '@/data/holidays';
-import { getNote } from '@/data/notes';
 import { pickTranslation } from '@/data/translations';
 import { db } from '@/db/client';
 import { nakath, reminders } from '@/db/schema';
 
 export type DayReminder = {
   kind: 'day';
+  id: number;
   date: string;
   time: string;
   holidayName?: string;
@@ -35,17 +35,17 @@ export function getDayReminders(fromIsoDate: string, language: string): DayRemin
         gte(reminders.date, fromIsoDate),
       ),
     )
-    .orderBy(asc(reminders.date), asc(reminders.time))
+    .orderBy(asc(reminders.date), asc(reminders.time), asc(reminders.id))
     .all()
     .map((row) => {
       const [holiday] = getHolidaysByDate(row.date, language);
-      const note = getNote(row.date);
       return {
         kind: 'day',
+        id: row.id,
         date: row.date,
         time: row.time,
         ...(holiday ? { holidayName: holiday.name, holidayType: holiday.type } : {}),
-        ...(note ? { note } : {}),
+        ...(row.note ? { note: row.note } : {}),
       };
     });
 }

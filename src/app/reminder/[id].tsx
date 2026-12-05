@@ -1,22 +1,29 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
 
 import { PickerField } from '@/components/reminders/picker-field';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
 import {
+  addDayReminder,
   DEFAULT_REMINDER_TIME,
   deleteDayReminder,
-  getDayReminderTime,
-  saveDayReminder,
+  getDayReminder,
+  MAX_REMINDER_NOTE_LENGTH,
+  updateDayReminder,
+  type SavedDayReminder,
 } from '@/data/day-reminders';
 import { getHolidaysByDate } from '@/data/holidays';
+import { getLanguageFont } from '@/fonts';
+import { useThemeColors } from '@/hooks/use-theme-colors';
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { isValidIsoDate, parseIsoDate, toIsoDate } from '@/utils/calendar';
 
 const NEW_REMINDER = 'new';
+
+type EditorStart = { reminder: SavedDayReminder | null; isoDate: string };
 
 function close() {
   if (router.canGoBack()) {
@@ -35,39 +42,56 @@ function atClockTime(day: Date, clockTime: string): Date {
   return new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours, minutes);
 }
 
-export default function ReminderEditorScreen() {
-  const { date } = useLocalSearchParams();
-  const { t } = useTranslation();
+function findEditorStart(id: unknown, date: unknown): EditorStart | null {
+  if (id === NEW_REMINDER) {
+    if (date === undefined) return { reminder: null, isoDate: toIsoDate(new Date()) };
+    return isValidIsoDate(date) ? { reminder: null, isoDate: date } : null;
+  }
+  const reminder = typeof id === 'string' ? getDayReminder(Number(id)) : null;
+  return reminder && { reminder, isoDate: reminder.date };
+}
 
-  if (date !== NEW_REMINDER && !isValidIsoDate(date)) {
+export default function ReminderEditorScreen() {
+  const { id, date } = useLocalSearchParams();
+  const { t } = useTranslation();
+  const start = findEditorStart(id, date);
+
+  if (!start) {
     return (
       <ScreenScrollView>
-        <Text className="px-6 pt-7 text-[15px] text-text-secondary">{t('day.invalidDate')}</Text>
+        <Text className="px-6 pt-7 text-[15px] text-text-secondary">
+          {t('reminderEditor.notFound')}
+        </Text>
       </ScreenScrollView>
     );
   }
 
-  return <ReminderEditor isoDate={date === NEW_REMINDER ? null : date} />;
+  return <ReminderEditor {...start} />;
 }
 
-function ReminderEditor({ isoDate }: { isoDate: string | null }) {
+function ReminderEditor({ reminder, isoDate }: EditorStart) {
   const { t, i18n } = useTranslation();
-  const savedTime = isoDate ? getDayReminderTime(isoDate) : null;
+  const colors = useThemeColors();
+  const [note, setNote] = useState(reminder?.note ?? '');
   const [when, setWhen] = useState(() =>
-    atClockTime(isoDate ? parseIsoDate(isoDate) : new Date(), savedTime ?? DEFAULT_REMINDER_TIME),
+    atClockTime(parseIsoDate(isoDate), reminder?.time ?? DEFAULT_REMINDER_TIME),
   );
 
   function save() {
     const date = toIsoDate(when);
     const [holiday] = getHolidaysByDate(date, i18n.language);
-    if (isoDate && isoDate !== date) deleteDayReminder(isoDate);
-    saveDayReminder(date, toClockTime(when), holiday?.id ?? null);
+    const changes = { date, time: toClockTime(when), note, holidayId: holiday?.id ?? null };
+    if (reminder) {
+      updateDayReminder(reminder.id, changes);
+    } else {
+      addDayReminder(changes);
+    }
     syncNotifications({ askPermission: true });
     close();
   }
 
   function remove() {
-    if (isoDate) deleteDayReminder(isoDate);
+    if (reminder) deleteDayReminder(reminder.id);
     syncNotifications();
     close();
   }
@@ -87,8 +111,19 @@ function ReminderEditor({ isoDate }: { isoDate: string | null }) {
         </Pressable>
       </View>
       <Text className="px-5 pb-3 text-[26px] font-bold tracking-[-0.3px] text-text">
-        {t('reminderEditor.title')}
+        {reminder ? t('reminderEditor.title') : t('reminderEditor.newTitle')}
       </Text>
+
+      <TextInput
+        accessibilityLabel={t('reminderEditor.note')}
+        value={note}
+        onChangeText={setNote}
+        maxLength={MAX_REMINDER_NOTE_LENGTH}
+        placeholder={t('reminderEditor.notePlaceholder')}
+        placeholderTextColor={colors['text-muted']}
+        returnKeyType="done"
+        className={`mx-5 mb-4 min-h-[52px] rounded-card border border-border px-4 text-[15px] text-text ${getLanguageFont(i18n.language).className}`}
+      />
 
       <View className="mx-5 rounded-card border border-border px-4">
         <PickerRow label={t('reminderEditor.date')}>
@@ -96,7 +131,7 @@ function ReminderEditor({ isoDate }: { isoDate: string | null }) {
             mode="date"
             label={t('reminderEditor.date')}
             value={when}
-            minimumDate={isoDate ? undefined : new Date()}
+            minimumDate={reminder ? undefined : new Date()}
             onChange={(date) => setWhen(atClockTime(date, toClockTime(when)))}
           />
         </PickerRow>
@@ -111,7 +146,7 @@ function ReminderEditor({ isoDate }: { isoDate: string | null }) {
         </PickerRow>
       </View>
 
-      {savedTime && (
+      {reminder && (
         <Pressable
           accessibilityRole="button"
           onPress={remove}

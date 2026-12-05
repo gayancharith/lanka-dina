@@ -63,27 +63,17 @@ appId: com.gayanwitharana.lankadina
 - runFlow:
     file: ../subflows/open-link.yaml
     env:
-      LINK: "lankadina://reminder/2026-12-23"
+      LINK: "lankadina://reminder/new?date=2030-01-08"
 - waitForAnimationToEnd
 - takeScreenshot: ${PREFIX}-reminder-editor
 - tapOn: ${SAVE}
 - runFlow:
     file: ../subflows/open-link.yaml
     env:
-      LINK: "lankadina://day/2026-12-23"
+      LINK: "lankadina://day/2030-01-08"
 - waitForAnimationToEnd
 - takeScreenshot: ${PREFIX}-day-reminder-set
-- runFlow:
-    file: ../subflows/open-link.yaml
-    env:
-      LINK: "lankadina://reminder/2026-12-23"
+- tapOn: ".*0?8[.:]00.*"
 - waitForAnimationToEnd
 - tapOn: ${DELETE}
 - waitForAnimationToEnd
-- runFlow:
-    file: ../subflows/open-link.yaml
-    env:
-      LINK: "lankadina://note/2026-12-23"
-- waitForAnimationToEnd
-- takeScreenshot: ${PREFIX}-note-editor
-- tapOn: ${CANCEL}

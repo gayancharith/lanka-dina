@@ -1,0 +1,50 @@
+appId: com.gayanwitharana.lankadina
+name: Day detail adds reminders with notes
+---
+- runFlow:
+    file: subflows/open-route.yaml
+    env:
+      ROUTE: day/2030-01-08
+- extendedWaitUntil:
+    visible: Add reminder
+    timeout: 30000
+- tapOn: Add reminder
+- extendedWaitUntil:
+    visible: New reminder
+    timeout: 10000
+- tapOn: Note
+- inputText: Buy flowers
+- tapOn: New reminder
+- takeScreenshot: reminder-editor
+- tapOn: Save
+- runFlow: subflows/allow-notifications.yaml
+- extendedWaitUntil:
+    notVisible: New reminder
+    timeout: 10000
+- extendedWaitUntil:
+    visible: .*Buy flowers
+    timeout: 10000
+- tapOn: Add reminder
+- tapOn: Note
+- inputText: Call mum
+- tapOn: New reminder
+- tapOn: Save
+- extendedWaitUntil:
+    notVisible: New reminder
+    timeout: 10000
+- extendedWaitUntil:
+    visible: .*Call mum
+    timeout: 10000
+- assertVisible: .*Buy flowers
+- takeScreenshot: day-reminders
+- tapOn: .*Buy flowers
+- tapOn: Delete reminder
+- extendedWaitUntil:
+    notVisible: .*Buy flowers
+    timeout: 10000
+- tapOn: .*Call mum
+- tapOn: Delete reminder
+- extendedWaitUntil:
+    notVisible: .*Call mum
+    timeout: 10000
+- runFlow: subflows/assert-no-errors.yaml

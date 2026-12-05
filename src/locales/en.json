@@ -24,12 +24,8 @@
     "about": "About",
     "invalidDate": "This date doesn't exist",
     "openNakath": "Open nakath",
-    "myNote": "My note",
-    "noNote": "No note yet",
-    "addNote": "Add note",
-    "editNote": "Edit note",
-    "setReminder": "Set reminder",
-    "reminderSet": "Reminder set · {{time}}"
+    "reminders": "Reminders",
+    "addReminder": "Add reminder"
   },
   "holidayTypes": {
     "public": "Public holiday",
@@ -155,19 +151,13 @@
     "kumbha": "Kumbha",
     "meena": "Meena"
   },
-  "noteEditor": {
-    "title": "Note for {{date}}",
-    "label": "Note",
-    "placeholder": "Write a note",
-    "save": "Save",
-    "cancel": "Cancel"
-  },
   "notifications": {
     "poyaTitle": "{{name}} tomorrow",
     "poyaBody": "Poya day begins tomorrow",
     "longWeekendTitle": "Long weekend in 2 weeks",
     "longWeekendBody": "{{start}} – {{end}} · {{names}}",
     "dayTitle": "Reminder for {{date}}",
+    "dayBody": "{{name}} · {{date}}",
     "nakathSoonTitle": "{{name}} in {{minutes}} minutes",
     "nakathTodayTitle": "{{name}} today",
     "nakathBody": "Nakath time {{time}}",
@@ -187,11 +177,15 @@
   },
   "reminderEditor": {
     "title": "Reminder",
+    "newTitle": "New reminder",
+    "note": "Note",
+    "notePlaceholder": "Add a note (optional)",
     "date": "Date",
     "time": "Time",
     "save": "Save",
     "cancel": "Cancel",
-    "delete": "Delete reminder"
+    "delete": "Delete reminder",
+    "notFound": "This reminder no longer exists"
   },
   "ads": {
     "advertisement": "Advertisement"

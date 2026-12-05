@@ -19,21 +19,23 @@ function openDatabase() {
 }
 
 describe('database migrations', () => {
-  it('upgrades a database from the first release and keeps saved notes and reminders', async () => {
+  it('upgrades a database from the first release, keeping reminders and dropping day notes', async () => {
     const { sqlite, db } = openDatabase();
     await migrate(db, firstMigrationsOnly(1));
     sqlite
       .prepare('INSERT INTO notes (date, text, updated_at) VALUES (?, ?, ?)')
-      .run('2026-11-08', 'Keep me', '2026-11-08T08:00:00.000Z');
+      .run('2026-11-08', 'Light the oil lamps', '2026-11-08T08:00:00.000Z');
     sqlite
       .prepare('INSERT INTO reminders (date, time, kind, enabled) VALUES (?, ?, ?, ?)')
       .run('2026-11-08', '08:00', 'custom', 1);
 
     await migrate(db, migrations);
 
-    expect(sqlite.prepare('SELECT text FROM notes').all()).toEqual([{ text: 'Keep me' }]);
-    expect(sqlite.prepare('SELECT date, nakath_id FROM reminders').all()).toEqual([
-      { date: '2026-11-08', nakath_id: null },
+    expect(
+      sqlite.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'notes'").all(),
+    ).toEqual([]);
+    expect(sqlite.prepare('SELECT date, nakath_id, note FROM reminders').all()).toEqual([
+      { date: '2026-11-08', nakath_id: null, note: null },
     ]);
     expect(sqlite.prepare('SELECT count(*) AS count FROM nakath').get()).toEqual({ count: 0 });
   });

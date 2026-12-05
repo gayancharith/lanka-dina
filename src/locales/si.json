@@ -24,12 +24,8 @@
     "about": "විස්තරය",
     "invalidDate": "මෙම දිනය නොපවතී",
     "openNakath": "නැකත් බලන්න",
-    "myNote": "මගේ සටහන",
-    "noNote": "තවම සටහනක් නැත",
-    "addNote": "සටහනක් එක් කරන්න",
-    "editNote": "සටහන වෙනස් කරන්න",
-    "setReminder": "මතක් කරන්න",
-    "reminderSet": "මතක් කිරීම · {{time}}"
+    "reminders": "මතක් කිරීම්",
+    "addReminder": "මතක් කිරීමක් එක් කරන්න"
   },
   "holidayTypes": {
     "public": "රජයේ නිවාඩු දිනය",
@@ -155,19 +151,13 @@
     "kumbha": "කුම්භ",
     "meena": "මීන"
   },
-  "noteEditor": {
-    "title": "{{date}} සඳහා සටහන",
-    "label": "සටහන",
-    "placeholder": "සටහනක් ලියන්න",
-    "save": "සුරකින්න",
-    "cancel": "අවලංගු කරන්න"
-  },
   "notifications": {
     "poyaTitle": "හෙට {{name}}",
     "poyaBody": "පෝය දිනය හෙට ආරම්භ වේ",
     "longWeekendTitle": "සති 2 කින් දිග සති අන්තයක්",
     "longWeekendBody": "{{start}} – {{end}} · {{names}}",
     "dayTitle": "{{date}} සඳහා මතක් කිරීම",
+    "dayBody": "{{name}} · {{date}}",
     "nakathSoonTitle": "මිනිත්තු {{minutes}} කින් {{name}}",
     "nakathTodayTitle": "අද {{name}}",
     "nakathBody": "නැකත් වේලාව {{time}}",
@@ -187,11 +177,15 @@
   },
   "reminderEditor": {
     "title": "මතක් කිරීම",
+    "newTitle": "නව මතක් කිරීමක්",
+    "note": "සටහන",
+    "notePlaceholder": "සටහනක් එක් කරන්න (අත්‍යවශ්‍ය නොවේ)",
     "date": "දිනය",
     "time": "වේලාව",
     "save": "සුරකින්න",
     "cancel": "අවලංගු කරන්න",
-    "delete": "මතක් කිරීම මකන්න"
+    "delete": "මතක් කිරීම මකන්න",
+    "notFound": "මෙම මතක් කිරීම තවදුරටත් නොපවතී"
   },
   "ads": {
     "advertisement": "දැන්වීම"

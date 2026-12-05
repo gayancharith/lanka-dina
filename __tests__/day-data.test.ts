@@ -1,45 +1,62 @@
 import {
-  DEFAULT_REMINDER_TIME,
+  addDayReminder,
   deleteDayReminder,
-  getDayReminderTime,
-  saveDayReminder,
+  getDayReminder,
+  getDayRemindersOn,
+  updateDayReminder,
 } from '@/data/day-reminders';
 import { getNakathReminderIds, getLatestAvurudu, setNakathReminder } from '@/data/nakath';
-import { getNote, saveNote } from '@/data/notes';
 
-describe('notes', () => {
-  it('saves, updates and trims a note for a date', () => {
-    saveNote('2026-11-24', '  Go to the temple  ');
-    expect(getNote('2026-11-24')).toBe('Go to the temple');
+const christmas = { date: '2026-12-25', holidayId: '2026-christmas-day' };
 
-    saveNote('2026-11-24', 'Observe sil');
-    expect(getNote('2026-11-24')).toBe('Observe sil');
-    expect(getNote('2026-11-25')).toBeNull();
-  });
-
-  it('deletes the note when it is saved empty', () => {
-    saveNote('2026-12-25', 'Family lunch');
-    saveNote('2026-12-25', '   ');
-    expect(getNote('2026-12-25')).toBeNull();
-  });
+afterEach(() => {
+  for (const date of ['2026-12-25', '2026-12-26', '2027-04-14']) {
+    getDayRemindersOn(date).forEach((reminder) => deleteDayReminder(reminder.id));
+  }
 });
 
 describe('day reminders', () => {
-  it('keeps one reminder per day and replaces its time', () => {
-    saveDayReminder('2026-11-08', DEFAULT_REMINDER_TIME, '2026-deepawali-festival-day');
-    saveDayReminder('2026-11-08', '18:30', '2026-deepawali-festival-day');
-    expect(getDayReminderTime('2026-11-08')).toBe('18:30');
+  it('keeps several reminders on one day, soonest first', () => {
+    addDayReminder({ ...christmas, time: '18:00', note: 'Family dinner' });
+    addDayReminder({ ...christmas, time: '07:30', note: '' });
 
-    deleteDayReminder('2026-11-08');
-    expect(getDayReminderTime('2026-11-08')).toBeNull();
+    expect(getDayRemindersOn('2026-12-25')).toEqual([
+      { id: expect.any(Number), date: '2026-12-25', time: '07:30', note: null },
+      { id: expect.any(Number), date: '2026-12-25', time: '18:00', note: 'Family dinner' },
+    ]);
+  });
+
+  it('trims the note and caps it at 100 characters', () => {
+    addDayReminder({ ...christmas, time: '08:00', note: `  ${'a'.repeat(120)}  ` });
+
+    const [reminder] = getDayRemindersOn('2026-12-25');
+    expect(reminder.note).toBe('a'.repeat(100));
+  });
+
+  it('moves, edits and deletes one reminder without touching the others', () => {
+    addDayReminder({ ...christmas, time: '08:00', note: 'Buy flowers' });
+    addDayReminder({ ...christmas, time: '09:00', note: 'Call mum' });
+    const [flowers, call] = getDayRemindersOn('2026-12-25');
+
+    updateDayReminder(flowers.id, { date: '2026-12-26', time: '10:00', note: ' ', holidayId: null });
+    expect(getDayReminder(flowers.id)).toEqual({
+      id: flowers.id,
+      date: '2026-12-26',
+      time: '10:00',
+      note: null,
+    });
+
+    deleteDayReminder(flowers.id);
+    expect(getDayReminder(flowers.id)).toBeNull();
+    expect(getDayReminder(call.id)).toEqual(call);
   });
 
   it('keeps nakath reminders on the same date separate', () => {
     const dawn = getLatestAvurudu('en')!.items[2];
     setNakathReminder(dawn, true);
 
-    saveDayReminder('2027-04-14', DEFAULT_REMINDER_TIME, null);
-    deleteDayReminder('2027-04-14');
+    addDayReminder({ date: '2027-04-14', time: '08:00', note: '', holidayId: null });
+    getDayRemindersOn('2027-04-14').forEach((reminder) => deleteDayReminder(reminder.id));
 
     expect(getNakathReminderIds().has(dawn.id)).toBe(true);
     setNakathReminder(dawn, false);
