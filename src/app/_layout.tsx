@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { AppState, useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { prepareAds } from '@/ads/ads';
 import { notifyDataUpdated } from '@/data/data-updates';
@@ -38,9 +39,11 @@ export default function RootLayout() {
   if (!appReady) return null;
 
   return (
-    <SettingsProvider>
-      <ThemedNavigation />
-    </SettingsProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SettingsProvider>
+        <ThemedNavigation />
+      </SettingsProvider>
+    </GestureHandlerRootView>
   );
 }
 

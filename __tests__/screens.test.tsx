@@ -4,6 +4,8 @@ import { renderRouter, screen } from 'expo-router/testing-library';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import * as Sharing from 'expo-sharing';
 import { Linking, Share } from 'react-native';
+import { State } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { captureRef } from 'react-native-view-shot';
 
 import { lagnas } from '@/constants/lagnas';
@@ -52,7 +54,37 @@ describe('Calendar screen', () => {
     expect(screen.getByText('December')).toBeOnTheScreen();
     expect(screen.getByText('Christmas Day')).toBeOnTheScreen();
   });
+
+  it('swipes left to the next month and right to the previous month', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+
+    await swipeMonth(-120);
+    expect(screen.getByText('December')).toBeOnTheScreen();
+    expect(screen.getByText('Christmas Day')).toBeOnTheScreen();
+
+    await swipeMonth(120);
+    await swipeMonth(120);
+    expect(screen.getByText('October')).toBeOnTheScreen();
+  });
+
+  it('stays on the month after a short, slow swipe', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+
+    await swipeMonth(-30, -100);
+
+    expect(screen.getByText('November')).toBeOnTheScreen();
+  });
 });
+
+async function swipeMonth(translationX: number, velocityX = translationX * 5) {
+  await act(async () => {
+    fireGestureHandler(getByGestureTestId('month-swipe'), [
+      { state: State.BEGAN, translationX: 0 },
+      { state: State.ACTIVE, translationX: translationX / 2 },
+      { state: State.END, translationX, velocityX },
+    ]);
+  });
+}
 
 describe('Day detail screen', () => {
   it('goes to the calendar when opened directly from a link', async () => {
