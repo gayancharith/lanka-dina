@@ -1,7 +1,7 @@
 import Storage from 'expo-sqlite/kv-store';
 import * as Notifications from 'expo-notifications';
 
-import { deleteDayReminder, saveDayReminder } from '@/data/day-reminders';
+import { addDayReminder, deleteDayReminder, getDayRemindersOn } from '@/data/day-reminders';
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { saveSettings, loadSettings } from '@/settings/settings-storage';
 
@@ -18,13 +18,14 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  deleteDayReminder('2026-12-25');
+  getDayRemindersOn('2026-12-25').forEach((reminder) => deleteDayReminder(reminder.id));
   jest.useRealTimers();
 });
 
 describe('syncNotifications', () => {
   it('replaces every scheduled notification with the current plan', async () => {
-    saveDayReminder('2026-12-25', '07:00', null);
+    addDayReminder({ date: '2026-12-25', time: '07:00', note: '', holidayId: null });
+    const [christmasReminder] = getDayRemindersOn('2026-12-25');
 
     await syncNotifications();
 
@@ -32,7 +33,7 @@ describe('syncNotifications', () => {
     expect(scheduledIds()).toEqual([
       'poya-2026-ill-full-moon-poya-day',
       'poya-2026-unduwap-full-moon-poya-day',
-      'day-2026-12-25',
+      `reminder-${christmasReminder.id}`,
       'poya-2027-duruthu-full-moon-poya-day',
       'poya-2027-navam-full-moon-poya-day',
       'poya-2027-medin-full-moon-poya-day',

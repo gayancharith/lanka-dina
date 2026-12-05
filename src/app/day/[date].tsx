@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { DataScope } from '@/components/data-scope';
-import { DayActions } from '@/components/day/day-actions';
+import { DayReminders } from '@/components/day/day-reminders';
 import { DayNakathCards } from '@/components/nakath/day-nakath-cards';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
@@ -80,7 +80,7 @@ function DayDetail({ isoDate }: { isoDate: string }) {
           ),
       )}
 
-      <DayActions isoDate={isoDate} />
+      <DayReminders isoDate={isoDate} />
     </>
   );
 }

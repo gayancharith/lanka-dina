@@ -9,7 +9,7 @@ Reference mockups: the `design/*.dc.html` files (HTML mockups, 390×844). Match 
 
 - Expo (default template, TypeScript, Expo Router), development build with `expo-dev-client` (not Expo Go). `npm run ios` builds and installs it on the simulator (`expo run:ios`); rebuild only after native changes (a new native library, `app.json`, an SDK upgrade). `npm start` serves JavaScript to the installed build. `npm run android` builds for the Android emulator (`Pixel_7_Pro_API_34`; set `JAVA_HOME` to JDK 17). If the app shows code you've already changed, Metro is stale: restart it with `npx expo start --dev-client -c`
 - Styling: NativeWind v4 with tailwindcss@^3.4.17. Design tokens live in `tailwind.config.js`; use `className`, not StyleSheet, for new UI
-- expo-sqlite with Drizzle ORM: holidays, nakath + user notes/reminders stored on device. Schema in `src/db/schema.ts`; after changing it run `npm run db:generate` (migrations in `src/db/migrations` ship with the app and run at startup)
+- expo-sqlite with Drizzle ORM: holidays, nakath + user reminders stored on device. Schema in `src/db/schema.ts`; after changing it run `npm run db:generate` (migrations in `src/db/migrations` ship with the app and run at startup)
 - i18next (react-i18next) for translations
 - State: React state/context first; add Zustand only if shared state gets painful
 - expo-notifications: local reminders
@@ -36,12 +36,12 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 ## Screens
 
 1. Calendar (month view): month/year header with prev/next (or swipe the month left/right); 7-column grid, week starts Sunday (setting); dots under holiday (accent) and Poya (amber) dates; legend; "This month" list of holiday cards. AdMob banner above tab bar.
-2. Day detail: large date, holiday name (Poya in amber), type pills (Public/Bank/Mercantile), Rahu kalaya + Maru direction cards for that weekday (tap opens Nakath; Maru is hidden until all 7 weekdays have a direction), About text, My note. Buttons: Set reminder, Add note. No ad.
+2. Day detail: large date, holiday name (Poya in amber), type pills (Public/Bank/Mercantile), Rahu kalaya + Maru direction cards for that weekday (tap opens Nakath; Maru is hidden until all 7 weekdays have a direction), About text, that day's reminders (time and note; tap to edit). Button: Add reminder (hidden on past days). No ad.
 3. Upcoming: filter chips (All / Poya / Holidays), list grouped by month with "In N days" countdown. AdMob banner above tab bar.
 4. Nakath: segmented control Avurudu / Today. AdMob banner above tab bar.
    - Avurudu: countdown card to the New Year dawn with a Share button; timeline of that year's nakath, entirely from the data (the items and their count change between years), followed by the source line from the year's data as plain text (no link). Each row: date, time, name, direction/color detail, and a bell toggle that schedules a reminder.
    - Today: Rahu kalaya card with time range and "Now / Not now" status; Maru direction (hidden until all 7 weekdays have one); current kala horawa; aya-waya card ("Set lagna" prompt, then the user's income/expense numbers for the year; hidden for a year without an `aya-waya-<year>.json`).
-5. Reminders: automatic toggles (Every Poya day — evening before 7:00 PM; Long weekends — 2 weeks ahead), scheduled reminders list, + button to add. No ad.
+5. Reminders: automatic toggles (Every Poya day — evening before 7:00 PM; Long weekends — 2 weeks ahead), scheduled reminders list, + button to add. No ad. A day can have several reminders; each has an optional single-line note (100 characters max) that becomes the notification title (else the holiday name, else the date). Editor: `/reminder/[id]`, or `/reminder/new?date=YYYY-MM-DD`.
 6. Settings: language segmented control (English / සිංහල / தமிழ்), week starts on (Sunday/Monday), Notifications, Remove ads (coming soon), Privacy policy (opens `site/privacy.html` on the GitHub Pages site; keep that page true to what the app does with data), Holiday data updated date. No ad.
 
 ## Data model (SQLite)
@@ -51,8 +51,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 - traditional_rules(id 1, rules JSON): Rahu kalaya parts, day rulers, horawa order, Maru directions and the location (Colombo) from `data/*traditional.json`; Rahu kalaya and kala horawa are calculated from that day's sunrise and sunset (`suncalc`)
 - aya_waya(year, lagna, aya, waya): from `data/aya-waya-<year>.json`
 - data_sources(dataset: 'holidays'|'nakath'|'traditional'|'aya-waya', year (0 for traditional), version, source_en, source_si, source_ta, source_url, retrieved_at, countdown_key): one row per data file in `data/`; `applyDataFile` replaces that dataset-year when a file has a higher version
-- notes(id, date, text, updated_at)
-- reminders(id, holiday_id NULL, nakath_id NULL, date, time, kind: 'auto'|'custom', enabled)
+- reminders(id, holiday_id NULL, nakath_id NULL, date, time, note NULL, kind: 'auto'|'custom', enabled)
 - settings: language, week_start, lagna (store wherever settings currently live)
 
 ## Testing

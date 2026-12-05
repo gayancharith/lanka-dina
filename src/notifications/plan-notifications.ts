@@ -91,15 +91,19 @@ function planDayReminderNotifications({
   t,
   locale,
 }: PlanInput): PlannedNotification[] {
-  return dayReminders.map((reminder) => ({
-    id: `day-${reminder.date}`,
-    date: atTime(reminder.date, reminder.time),
-    title:
-      reminder.holidayName ??
-      t('notifications.dayTitle', { date: formatDay(reminder.date, locale) }),
-    body: reminder.note ?? formatDay(reminder.date, locale),
-    url: `/day/${reminder.date}`,
-  }));
+  return dayReminders.map((reminder) => {
+    const day = formatDay(reminder.date, locale);
+    return {
+      id: `reminder-${reminder.id}`,
+      date: atTime(reminder.date, reminder.time),
+      title: reminder.note ?? reminder.holidayName ?? t('notifications.dayTitle', { date: day }),
+      body:
+        reminder.note && reminder.holidayName
+          ? t('notifications.dayBody', { name: reminder.holidayName, date: day })
+          : day,
+      url: `/day/${reminder.date}`,
+    };
+  });
 }
 
 function planNakathNotifications({ nakathReminders, t, locale }: PlanInput): PlannedNotification[] {

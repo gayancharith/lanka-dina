@@ -68,7 +68,7 @@ function RemindersContent() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('reminders.newReminder')}
-          onPress={() => router.push({ pathname: '/reminder/[date]', params: { date: 'new' } })}
+          onPress={() => router.push({ pathname: '/reminder/[id]', params: { id: 'new' } })}
           className="h-11 w-11 items-center justify-center rounded-full bg-inverse active:opacity-80"
         >
           <SymbolView
@@ -104,7 +104,7 @@ function RemindersContent() {
         ) : (
           scheduled.map((reminder) => (
             <ScheduledReminderRow
-              key={reminder.kind === 'day' ? reminder.date : reminder.nakathId}
+              key={reminder.kind === 'day' ? `day-${reminder.id}` : reminder.nakathId}
               reminder={reminder}
             />
           ))

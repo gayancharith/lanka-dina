@@ -24,12 +24,8 @@
     "about": "விவரம்",
     "invalidDate": "இந்தத் தேதி இல்லை",
     "openNakath": "சுப நேரங்களைப் பார்",
-    "myNote": "எனது குறிப்பு",
-    "noNote": "இன்னும் குறிப்பு இல்லை",
-    "addNote": "குறிப்பைச் சேர்",
-    "editNote": "குறிப்பைத் திருத்து",
-    "setReminder": "நினைவூட்டலை அமை",
-    "reminderSet": "நினைவூட்டல் · {{time}}"
+    "reminders": "நினைவூட்டல்கள்",
+    "addReminder": "நினைவூட்டலைச் சேர்"
   },
   "holidayTypes": {
     "public": "பொது விடுமுறை",
@@ -152,19 +148,13 @@
     "kumbha": "கும்பம்",
     "meena": "மீனம்"
   },
-  "noteEditor": {
-    "title": "{{date}} குறிப்பு",
-    "label": "குறிப்பு",
-    "placeholder": "குறிப்பை எழுதுங்கள்",
-    "save": "சேமி",
-    "cancel": "ரத்துசெய்"
-  },
   "notifications": {
     "poyaTitle": "நாளை {{name}}",
     "poyaBody": "போயா தினம் நாளை தொடங்குகிறது",
     "longWeekendTitle": "2 வாரங்களில் நீண்ட வார இறுதி",
     "longWeekendBody": "{{start}} – {{end}} · {{names}}",
     "dayTitle": "{{date}} நினைவூட்டல்",
+    "dayBody": "{{name}} · {{date}}",
     "nakathSoonTitle": "{{minutes}} நிமிடங்களில் {{name}}",
     "nakathTodayTitle": "இன்று {{name}}",
     "nakathBody": "சுப நேரம் {{time}}",
@@ -184,11 +174,15 @@
   },
   "reminderEditor": {
     "title": "நினைவூட்டல்",
+    "newTitle": "புதிய நினைவூட்டல்",
+    "note": "குறிப்பு",
+    "notePlaceholder": "குறிப்பைச் சேர் (விருப்பத்தேர்வு)",
     "date": "தேதி",
     "time": "நேரம்",
     "save": "சேமி",
     "cancel": "ரத்துசெய்",
-    "delete": "நினைவூட்டலை நீக்கு"
+    "delete": "நினைவூட்டலை நீக்கு",
+    "notFound": "இந்த நினைவூட்டல் இப்போது இல்லை"
   },
   "ads": {
     "advertisement": "விளம்பரம்"

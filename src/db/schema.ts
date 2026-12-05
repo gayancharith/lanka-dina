@@ -1,4 +1,4 @@
-import { integer, primaryKey, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 import type { TraditionalRules } from '@/data/traditional-rules';
 
@@ -16,17 +16,6 @@ export const holidays = sqliteTable('holidays', {
   aboutSi: text('about_si'),
   aboutTa: text('about_ta'),
 });
-
-export const notes = sqliteTable(
-  'notes',
-  {
-    id: integer('id').primaryKey({ autoIncrement: true }),
-    date: text('date').notNull(),
-    text: text('text').notNull(),
-    updatedAt: text('updated_at').notNull(),
-  },
-  (table) => [uniqueIndex('notes_date_unique').on(table.date)],
-);
 
 export const nakath = sqliteTable('nakath', {
   id: text('id').primaryKey(),
@@ -83,6 +72,7 @@ export const reminders = sqliteTable('reminders', {
   nakathId: text('nakath_id').references(() => nakath.id),
   date: text('date').notNull(),
   time: text('time').notNull(),
+  note: text('note'),
   kind: text('kind', { enum: ['auto', 'custom'] }).notNull(),
   enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
 });

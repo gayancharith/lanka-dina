@@ -124,30 +124,36 @@ describe('Day detail screen', () => {
     expect(screen.getByText('Rahu kalaya · Saturday')).toBeOnTheScreen();
   });
 
-  it('adds a note and shows it on the day', async () => {
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-08' });
-    expect(screen.getByText('No note yet')).toBeOnTheScreen();
-
-    await user.press(screen.getByRole('button', { name: 'Add note' }));
-    await user.type(screen.getByLabelText('Note'), 'Light the oil lamps');
-    await user.press(screen.getByRole('button', { name: 'Save' }));
-
-    expect(screen.getByText('Light the oil lamps')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Edit note' })).toBeOnTheScreen();
-  });
-
-  it('sets a reminder for the day at 8:00 AM and deletes it', async () => {
+  it('adds two reminders with notes to a day and deletes one', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-12-25' });
+    expect(screen.queryByText('Reminders')).not.toBeOnTheScreen();
 
-    await user.press(screen.getByRole('button', { name: 'Set reminder' }));
+    await user.press(screen.getByRole('button', { name: 'Add reminder' }));
+    expect(screen.getByText('New reminder')).toBeOnTheScreen();
+    await user.type(screen.getByLabelText('Note'), 'Buy flowers');
     await user.press(screen.getByRole('button', { name: 'Save' }));
-    expect(screen.getByRole('button', { name: 'Reminder set · 8:00 AM' })).toBeOnTheScreen();
 
-    await user.press(screen.getByRole('button', { name: 'Reminder set · 8:00 AM' }));
+    await user.press(screen.getByRole('button', { name: 'Add reminder' }));
+    await user.type(screen.getByLabelText('Note'), 'Call mum');
+    await user.press(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByText('Reminders')).toBeOnTheScreen();
+    expect(screen.getByText('Buy flowers')).toBeOnTheScreen();
+    expect(screen.getByText('Call mum')).toBeOnTheScreen();
+
+    await user.press(screen.getByText('Buy flowers'));
+    expect(screen.getByLabelText('Note')).toHaveDisplayValue('Buy flowers');
     await user.press(screen.getByRole('button', { name: 'Delete reminder' }));
-    expect(screen.getByRole('button', { name: 'Set reminder' })).toBeOnTheScreen();
+
+    expect(screen.queryByText('Buy flowers')).not.toBeOnTheScreen();
+    expect(screen.getByText('Call mum')).toBeOnTheScreen();
+  });
+
+  it('offers no new reminder on a past day', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-01' });
+
+    expect(screen.queryByRole('button', { name: 'Add reminder' })).not.toBeOnTheScreen();
   });
 
   it('lists every holiday on a shared date', async () => {
@@ -425,7 +431,7 @@ describe('Reminders screen', () => {
     );
 
     await act(() => router.push('/day/2026-11-24'));
-    await user.press(screen.getByRole('button', { name: 'Set reminder' }));
+    await user.press(screen.getByRole('button', { name: 'Add reminder' }));
     await user.press(screen.getByRole('button', { name: 'Save' }));
     await act(() => router.navigate('/reminders'));
 
@@ -443,6 +449,28 @@ describe('Reminders screen', () => {
     await user.press(screen.getByRole('button', { name: 'Save' }));
 
     expect(screen.getByText('Reminder for Sat, Nov 7')).toBeOnTheScreen();
+  });
+
+  it('shows the note as the title and opens the reminder to edit it', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/reminders' });
+
+    await user.press(screen.getByRole('button', { name: 'New reminder' }));
+    await user.type(screen.getByLabelText('Note'), 'Pay the electricity bill');
+    await user.press(screen.getByRole('button', { name: 'Save' }));
+    await user.press(screen.getByText('Pay the electricity bill'));
+    await user.clear(screen.getByLabelText('Note'));
+    await user.type(screen.getByLabelText('Note'), 'Pay the water bill');
+    await user.press(screen.getByRole('button', { name: 'Save' }));
+
+    expect(screen.getByText('Pay the water bill')).toBeOnTheScreen();
+    expect(screen.queryByText('Pay the electricity bill')).not.toBeOnTheScreen();
+  });
+
+  it('says so when a reminder no longer exists', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/reminder/999' });
+
+    expect(screen.getByText('This reminder no longer exists')).toBeOnTheScreen();
   });
 });
 

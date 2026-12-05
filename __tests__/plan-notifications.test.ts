@@ -89,15 +89,34 @@ describe('long weekend reminders', () => {
 });
 
 describe('day reminders', () => {
-  const reminder: DayReminder = { kind: 'day', date: '2026-11-24', time: '06:30' };
+  const reminder: DayReminder = { kind: 'day', id: 7, date: '2026-11-24', time: '06:30' };
 
-  it('fires at the chosen time with the holiday name and note', () => {
+  it('fires at the chosen time with its note as the title', () => {
     const [notification] = plan({
       dayReminders: [{ ...reminder, holidayName: 'Il Full Moon Poya', note: 'Observe sil' }],
     });
+    expect(notification.id).toBe('reminder-7');
     expect(notification.date).toEqual(new Date(2026, 10, 24, 6, 30));
+    expect(notification.title).toBe('Observe sil');
+    expect(notification.body).toBe('Il Full Moon Poya · Tue, Nov 24');
+  });
+
+  it('names the holiday when the reminder has no note', () => {
+    const [notification] = plan({
+      dayReminders: [{ ...reminder, holidayName: 'Il Full Moon Poya' }],
+    });
     expect(notification.title).toBe('Il Full Moon Poya');
-    expect(notification.body).toBe('Observe sil');
+    expect(notification.body).toBe('Tue, Nov 24');
+  });
+
+  it('keeps several reminders on one day apart', () => {
+    const notifications = plan({
+      dayReminders: [reminder, { ...reminder, id: 8, time: '18:00' }],
+    });
+    expect(notifications.map((notification) => notification.id)).toEqual([
+      'reminder-7',
+      'reminder-8',
+    ]);
   });
 
   it('names the date when the day has no holiday or note', () => {
@@ -136,6 +155,7 @@ describe('planNotifications', () => {
   it('keeps the soonest notifications, up to the iOS limit', () => {
     const dayReminders: DayReminder[] = Array.from({ length: 70 }, (_, index) => ({
       kind: 'day',
+      id: index,
       date: `2027-01-${String((index % 28) + 1).padStart(2, '0')}`,
       time: `${String(Math.floor(index / 28) + 8).padStart(2, '0')}:00`,
     }));
