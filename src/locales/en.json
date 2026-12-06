@@ -12,7 +12,8 @@
     "publicHoliday": "Public holiday",
     "poyaDay": "Poya day",
     "thisMonth": "This month",
-    "noHolidaysThisMonth": "No holidays this month"
+    "noHolidaysThisMonth": "No holidays this month",
+    "today": "Today"
   },
   "holidayKinds": {
     "public": "Public",

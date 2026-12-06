@@ -3,11 +3,10 @@ import Storage from 'expo-sqlite/kv-store';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import * as Sharing from 'expo-sharing';
-import { Linking, Share } from 'react-native';
-import { State } from 'react-native-gesture-handler';
-import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { Dimensions, Linking, Share } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
+import { MONTHS_EACH_WAY } from '@/components/calendar/month-pager';
 import { lagnas } from '@/constants/lagnas';
 import { notifyDataUpdated } from '@/data/data-updates';
 import { applyDataFile } from '@/db/apply-data-file';
@@ -65,34 +64,40 @@ describe('Calendar screen', () => {
     expect(screen.getByText('Christmas Day')).toBeOnTheScreen();
   });
 
+  it('shows a Today button only away from the current month and jumps back with it', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+    expect(screen.queryByRole('button', { name: 'Today' })).not.toBeOnTheScreen();
+
+    await user.press(screen.getByRole('button', { name: 'Next month' }));
+    await user.press(screen.getByRole('button', { name: 'Next month' }));
+    expect(screen.getByText('January')).toBeOnTheScreen();
+
+    await user.press(screen.getByRole('button', { name: 'Today' }));
+
+    expect(screen.getByText('November')).toBeOnTheScreen();
+    expect(screen.getByText('Deepawali Festival Day')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Today' })).not.toBeOnTheScreen();
+  });
+
   it('swipes left to the next month and right to the previous month', async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
 
-    await swipeMonth(-120);
+    await swipeToMonth(1);
     expect(screen.getByText('December')).toBeOnTheScreen();
     expect(screen.getByText('Christmas Day')).toBeOnTheScreen();
 
-    await swipeMonth(120);
-    await swipeMonth(120);
+    await swipeToMonth(-1);
     expect(screen.getByText('October')).toBeOnTheScreen();
-  });
-
-  it('stays on the month after a short, slow swipe', async () => {
-    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
-
-    await swipeMonth(-30, -100);
-
-    expect(screen.getByText('November')).toBeOnTheScreen();
   });
 });
 
-async function swipeMonth(translationX: number, velocityX = translationX * 5) {
+async function swipeToMonth(monthsFromToday: number) {
+  const pageWidth = Dimensions.get('window').width;
   await act(async () => {
-    fireGestureHandler(getByGestureTestId('month-swipe'), [
-      { state: State.BEGAN, translationX: 0 },
-      { state: State.ACTIVE, translationX: translationX / 2 },
-      { state: State.END, translationX, velocityX },
-    ]);
+    fireEvent(screen.getByTestId('month-pager'), 'momentumScrollEnd', {
+      nativeEvent: { contentOffset: { x: (MONTHS_EACH_WAY + monthsFromToday) * pageWidth, y: 0 } },
+    });
   });
 }
 

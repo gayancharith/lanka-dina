@@ -12,7 +12,8 @@
     "publicHoliday": "රජයේ නිවාඩු දිනය",
     "poyaDay": "පෝය දිනය",
     "thisMonth": "මෙම මාසය",
-    "noHolidaysThisMonth": "මෙම මාසයේ නිවාඩු දින නැත"
+    "noHolidaysThisMonth": "මෙම මාසයේ නිවාඩු දින නැත",
+    "today": "අද"
   },
   "holidayKinds": {
     "public": "රජයේ",

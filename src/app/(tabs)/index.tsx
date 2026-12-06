@@ -1,24 +1,18 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import Animated, { SlideInLeft, SlideInRight } from 'react-native-reanimated';
 
 import { HolidayLegend } from '@/components/calendar/holiday-legend';
-import { MonthGrid } from '@/components/calendar/month-grid';
+import { getMonthGridHeight, MonthGrid, WeekdayHeader } from '@/components/calendar/month-grid';
 import { MonthHeader } from '@/components/calendar/month-header';
 import { MonthHolidayList } from '@/components/calendar/month-holiday-list';
-import { MonthSwipeArea } from '@/components/calendar/month-swipe-area';
+import { MonthPager } from '@/components/calendar/month-pager';
 import { AdBanner } from '@/components/ads/ad-banner';
 import { DataScope } from '@/components/data-scope';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { getHolidaysInMonth } from '@/data/holidays';
 import { useToday } from '@/hooks/use-today';
 import { useSettings } from '@/settings/settings-context';
-import { getMonthName, shiftMonth, type YearMonth } from '@/utils/calendar';
-
-const MONTH_SLIDE_DURATION = 220;
-
-type MonthStep = -1 | 1;
+import { getMonthName, monthsBetween, shiftMonth, type YearMonth } from '@/utils/calendar';
 
 export default function CalendarScreen() {
   return (
@@ -33,51 +27,38 @@ function CalendarContent() {
   const locale = i18n.language;
   const { weekStartsOn } = useSettings();
   const today = useToday();
-  const [visibleMonth, setVisibleMonth] = useState<YearMonth>({
-    year: today.getFullYear(),
-    monthIndex: today.getMonth(),
-  });
-  const [lastStep, setLastStep] = useState<MonthStep | null>(null);
-  const holidaysInMonth = getHolidaysInMonth(visibleMonth, locale);
+  const thisMonth = { year: today.getFullYear(), monthIndex: today.getMonth() };
+  const [visibleMonth, setVisibleMonth] = useState<YearMonth>(thisMonth);
+  const isThisMonth = monthsBetween(thisMonth, visibleMonth) === 0;
 
-  const showMonth = (step: MonthStep) => {
-    setLastStep(step);
-    setVisibleMonth((month) => shiftMonth(month, step));
-  };
-  const showPreviousMonth = () => showMonth(-1);
-  const showNextMonth = () => showMonth(1);
-
-  const monthEntering =
-    lastStep === null
-      ? undefined
-      : (lastStep === 1 ? SlideInRight : SlideInLeft).duration(MONTH_SLIDE_DURATION);
+  const showMonth = (step: number) => setVisibleMonth((month) => shiftMonth(month, step));
 
   return (
     <ScreenScrollView footer={<AdBanner />}>
-      <MonthSwipeArea onPreviousMonth={showPreviousMonth} onNextMonth={showNextMonth}>
-        <View className="overflow-hidden">
-          <MonthHeader
-            year={visibleMonth.year}
-            monthName={getMonthName(visibleMonth, locale)}
-            onPreviousMonth={showPreviousMonth}
-            onNextMonth={showNextMonth}
+      <MonthHeader
+        year={visibleMonth.year}
+        monthName={getMonthName(visibleMonth, locale)}
+        onPreviousMonth={() => showMonth(-1)}
+        onNextMonth={() => showMonth(1)}
+        onToday={isThisMonth ? undefined : () => setVisibleMonth(thisMonth)}
+      />
+      <WeekdayHeader weekStartsOn={weekStartsOn} locale={locale} />
+      <MonthPager
+        month={visibleMonth}
+        height={getMonthGridHeight(visibleMonth, weekStartsOn)}
+        onMonthChange={setVisibleMonth}
+        renderMonth={(month) => (
+          <MonthGrid
+            yearMonth={month}
+            weekStartsOn={weekStartsOn}
+            today={today}
+            holidays={getHolidaysInMonth(month, locale)}
+            locale={locale}
           />
-          <Animated.View
-            key={`${visibleMonth.year}-${visibleMonth.monthIndex}`}
-            entering={monthEntering}
-          >
-            <MonthGrid
-              yearMonth={visibleMonth}
-              weekStartsOn={weekStartsOn}
-              today={today}
-              holidays={holidaysInMonth}
-              locale={locale}
-            />
-          </Animated.View>
-        </View>
-      </MonthSwipeArea>
+        )}
+      />
       <HolidayLegend />
-      <MonthHolidayList holidays={holidaysInMonth} />
+      <MonthHolidayList holidays={getHolidaysInMonth(visibleMonth, locale)} />
     </ScreenScrollView>
   );
 }
