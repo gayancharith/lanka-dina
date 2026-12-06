@@ -2,7 +2,7 @@ import '@/i18n';
 
 import { render, screen, userEvent } from '@testing-library/react-native';
 
-import { MonthGrid } from '@/components/calendar/month-grid';
+import { MonthGrid, WeekdayHeader } from '@/components/calendar/month-grid';
 import { MonthHeader } from '@/components/calendar/month-header';
 import { SegmentedControl } from '@/components/segmented-control';
 import { HolidayFilterChips } from '@/components/upcoming/holiday-filter-chips';
@@ -10,8 +10,17 @@ import { getHolidaysInMonth } from '@/data/holidays';
 
 const november2026 = { year: 2026, monthIndex: 10 };
 
+describe('WeekdayHeader', () => {
+  it('starts the week on the chosen day', async () => {
+    await render(<WeekdayHeader weekStartsOn={1} locale="en" />);
+
+    expect(screen.getAllByText('S')).toHaveLength(2);
+    expect(screen.getAllByText('M')).toHaveLength(1);
+  });
+});
+
 describe('MonthGrid', () => {
-  it('shows weekday labels and every day of the month', async () => {
+  it('shows every day of the month', async () => {
     await render(
       <MonthGrid
         yearMonth={november2026}
@@ -22,7 +31,6 @@ describe('MonthGrid', () => {
       />,
     );
 
-    expect(screen.getAllByText('S')).toHaveLength(2);
     expect(screen.getByText('1')).toBeOnTheScreen();
     expect(screen.getByText('30')).toBeOnTheScreen();
     expect(screen.queryByText('31')).not.toBeOnTheScreen();

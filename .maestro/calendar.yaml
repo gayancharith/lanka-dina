@@ -31,6 +31,23 @@ name: Calendar and day detail render
 - extendedWaitUntil:
     visible: ${output.thisMonth}
     timeout: 5000
+- tapOn: Next month
+- extendedWaitUntil:
+    visible: ${output.nextMonth}
+    timeout: 5000
+- tapOn: .*, ${output.nextMonth} 2
+- extendedWaitUntil:
+    visible: Back to calendar
+    timeout: 5000
+- tapOn: Back to calendar
+- extendedWaitUntil:
+    visible: Today
+    timeout: 5000
+- tapOn: Today
+- extendedWaitUntil:
+    visible: ${output.thisMonth}
+    timeout: 5000
+- assertNotVisible: Today
 - tapOn: .*, ${output.thisMonth} 2
 - extendedWaitUntil:
     visible: Back to calendar

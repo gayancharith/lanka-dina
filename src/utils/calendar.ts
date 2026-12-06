@@ -13,6 +13,10 @@ export function shiftMonth({ year, monthIndex }: YearMonth, monthsToAdd: number)
   return { year: firstOfMonth.getFullYear(), monthIndex: firstOfMonth.getMonth() };
 }
 
+export function monthsBetween(from: YearMonth, to: YearMonth): number {
+  return (to.year - from.year) * 12 + to.monthIndex - from.monthIndex;
+}
+
 export function getMonthName({ year, monthIndex }: YearMonth, locale: string): string {
   return new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(year, monthIndex, 1));
 }

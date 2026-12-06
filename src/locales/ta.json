@@ -12,7 +12,8 @@
     "publicHoliday": "பொது விடுமுறை",
     "poyaDay": "போயா தினம்",
     "thisMonth": "இந்த மாதம்",
-    "noHolidaysThisMonth": "இந்த மாதம் விடுமுறைகள் இல்லை"
+    "noHolidaysThisMonth": "இந்த மாதம் விடுமுறைகள் இல்லை",
+    "today": "இன்று"
   },
   "holidayKinds": {
     "public": "பொது",
