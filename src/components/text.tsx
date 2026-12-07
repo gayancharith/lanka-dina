@@ -1,11 +1,14 @@
 import { useTranslation } from 'react-i18next';
-import { Text as NativeText, type TextProps } from 'react-native';
+import { Text as NativeText, type TextProps as NativeTextProps } from 'react-native';
 
 import { getLanguageFont } from '@/fonts';
+import type { Language } from '@/settings/settings-storage';
 
-export function Text({ className, ...props }: TextProps) {
+type TextProps = NativeTextProps & { language?: Language };
+
+export function Text({ className, language, ...props }: TextProps) {
   const { i18n } = useTranslation();
-  const fontClassName = getLanguageFont(i18n.language).className;
+  const fontClassName = getLanguageFont(language ?? i18n.language).className;
 
   return (
     <NativeText

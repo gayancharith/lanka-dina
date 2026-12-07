@@ -19,7 +19,7 @@ import { fontFamilyDefinitions } from '@/fonts';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { configureNotifications, syncNotifications } from '@/notifications/sync-notifications';
 import { useNotificationNavigation } from '@/notifications/use-notification-navigation';
-import { SettingsProvider } from '@/settings/settings-context';
+import { SettingsProvider, useSettings } from '@/settings/settings-context';
 import { loadSettings } from '@/settings/settings-storage';
 
 colorScheme.set(loadSettings().appearance);
@@ -54,7 +54,6 @@ function useDatabase(): boolean {
       setReady(true);
       syncNotifications();
       refreshRemoteData();
-      prepareAds().catch(() => {});
       checkForAppUpdate();
     }, setError);
   }, []);
@@ -77,7 +76,12 @@ function refreshRemoteData() {
 function ThemedNavigation() {
   const isDark = useColorScheme() === 'dark';
   const colors = useThemeColors();
+  const { languageChosen } = useSettings();
   useNotificationNavigation();
+
+  useEffect(() => {
+    if (languageChosen) prepareAds().catch(() => {});
+  }, [languageChosen]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
@@ -109,11 +113,16 @@ function ThemedNavigation() {
     <ThemeProvider value={navigationTheme}>
       <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="day/[date]" />
-        <Stack.Screen name="lagna" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="nakath-share" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="reminder/[id]" options={{ presentation: 'modal' }} />
+        <Stack.Protected guard={!languageChosen}>
+          <Stack.Screen name="language" />
+        </Stack.Protected>
+        <Stack.Protected guard={languageChosen}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="day/[date]" />
+          <Stack.Screen name="lagna" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="nakath-share" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="reminder/[id]" options={{ presentation: 'modal' }} />
+        </Stack.Protected>
       </Stack>
     </ThemeProvider>
   );

@@ -1,10 +1,12 @@
 import { router, Slot } from 'expo-router';
+import Storage from 'expo-sqlite/kv-store';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { act, userEvent } from '@testing-library/react-native';
 import { useEffect } from 'react';
 import { AdsConsent, BannerAd } from 'react-native-google-mobile-ads';
 
 import { prepareAds, resetAdsForTests } from '@/ads/ads';
+import { loadSettings, saveSettings } from '@/settings/settings-storage';
 
 const APP_DIRECTORY = {
   appDir: 'src/app',
@@ -22,11 +24,28 @@ async function renderWithAds(initialUrl: string) {
 
 beforeEach(() => {
   resetAdsForTests();
+  (Storage as unknown as { clear: () => void }).clear();
+  saveSettings({ ...loadSettings(), languageChosen: true });
   jest.useFakeTimers({ now: new Date(2026, 10, 7, 9, 0), doNotFake: ['nextTick', 'setImmediate'] });
 });
 
 afterEach(() => {
   jest.useRealTimers();
+});
+
+describe('ads consent', () => {
+  it('waits until the user picks a language on a fresh install', async () => {
+    (Storage as unknown as { clear: () => void }).clear();
+    jest.mocked(AdsConsent.gatherConsent).mockClear();
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+
+    expect(AdsConsent.gatherConsent).not.toHaveBeenCalled();
+
+    await user.press(screen.getByRole('button', { name: 'English' }));
+
+    expect(AdsConsent.gatherConsent).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('ad banner', () => {

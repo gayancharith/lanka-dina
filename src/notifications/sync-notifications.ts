@@ -34,6 +34,7 @@ async function scheduleAll(askPermission: boolean): Promise<void> {
   const today = toIsoDate(now);
   const language = i18n.language;
   const settings = loadSettings();
+  if (!settings.languageChosen) return;
   const planned = planNotifications({
     now,
     holidays: getHolidaysFrom(today, language),

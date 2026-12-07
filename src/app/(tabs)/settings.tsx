@@ -11,6 +11,7 @@ import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { DataSourceRow } from '@/components/settings/data-source-row';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Text } from '@/components/text';
+import { languageNames } from '@/constants/languages';
 import { getDataSources } from '@/data/data-sources';
 import { PRIVACY_POLICY_URL } from '@/data/remote-data';
 import { useThemeColors } from '@/hooks/use-theme-colors';
@@ -18,11 +19,9 @@ import { useSettings } from '@/settings/settings-context';
 import type { Appearance, Language } from '@/settings/settings-storage';
 import { getWeekdayName, type WeekStart } from '@/utils/calendar';
 
-const languageOptions: { value: Language; label: string }[] = [
-  { value: 'en', label: 'English' },
-  { value: 'si', label: 'සිංහල' },
-  { value: 'ta', label: 'தமிழ்' },
-];
+const languageOptions: { value: Language; label: string }[] = (['en', 'si', 'ta'] as const).map(
+  (language) => ({ value: language, label: languageNames[language] }),
+);
 
 const weekStartValues: WeekStart[] = [0, 1];
 

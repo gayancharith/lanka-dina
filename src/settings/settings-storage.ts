@@ -10,6 +10,7 @@ export type Appearance = 'system' | 'light' | 'dark';
 
 export type Settings = {
   language: Language;
+  languageChosen: boolean;
   weekStartsOn: WeekStart;
   appearance: Appearance;
   lagna: Lagna | null;
@@ -21,6 +22,7 @@ const SETTINGS_KEY = 'settings';
 
 const defaultSettings: Settings = {
   language: 'en',
+  languageChosen: false,
   weekStartsOn: 0,
   appearance: 'system',
   lagna: null,
@@ -37,6 +39,11 @@ export function loadSettings(): Settings {
   const savedSettings = readSavedSettings();
   return {
     language: pickAllowed(savedSettings.language, languages, getDeviceLanguage()),
+    languageChosen: pickAllowed(
+      savedSettings.languageChosen,
+      booleans,
+      languages.includes(savedSettings.language as Language),
+    ),
     weekStartsOn: pickAllowed(savedSettings.weekStartsOn, weekStarts, defaultSettings.weekStartsOn),
     appearance: pickAllowed(savedSettings.appearance, appearances, defaultSettings.appearance),
     lagna: pickAllowed<Lagna | null>(savedSettings.lagna, [...lagnas], defaultSettings.lagna),

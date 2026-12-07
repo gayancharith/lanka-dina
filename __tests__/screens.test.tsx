@@ -13,6 +13,7 @@ import { lagnas } from '@/constants/lagnas';
 import { notifyDataUpdated } from '@/data/data-updates';
 import i18n from '@/i18n';
 import { applyDataFile } from '@/db/apply-data-file';
+import { loadSettings, saveSettings } from '@/settings/settings-storage';
 
 const APP_DIRECTORY = {
   appDir: 'src/app',
@@ -21,11 +22,56 @@ const APP_DIRECTORY = {
 
 beforeEach(() => {
   (Storage as unknown as { clear: () => void }).clear();
+  saveSettings({ ...loadSettings(), languageChosen: true });
   jest.useFakeTimers({ now: new Date(2026, 10, 7, 9, 0), doNotFake: ['nextTick', 'setImmediate'] });
 });
 
 afterEach(() => {
   jest.useRealTimers();
+});
+
+describe('Language picker', () => {
+  beforeEach(() => {
+    (Storage as unknown as { clear: () => void }).clear();
+  });
+
+  it('asks for a language in all three languages on a fresh install', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+
+    expect(screen.getByText('Choose your language')).toBeOnTheScreen();
+    expect(screen.getByText('ඔබේ භාෂාව තෝරන්න')).toBeOnTheScreen();
+    expect(screen.getByText('உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்')).toBeOnTheScreen();
+    expect(screen.queryByText('This month')).not.toBeOnTheScreen();
+  });
+
+  it('opens the calendar in the language the user taps and remembers it', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+    try {
+      await user.press(screen.getByRole('button', { name: 'සිංහල' }));
+
+      expect(await screen.findByText('මෙම මාසය')).toBeOnTheScreen();
+      expect(screen.queryByText('ඔබේ භාෂාව තෝරන්න')).not.toBeOnTheScreen();
+      expect(loadSettings()).toMatchObject({ language: 'si', languageChosen: true });
+    } finally {
+      await act(() => i18n.changeLanguage('en'));
+    }
+  });
+
+  it('shows the picker before a linked screen on a fresh install', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/settings' });
+
+    expect(screen.getByText('Choose your language')).toBeOnTheScreen();
+  });
+
+  it('is skipped once a language is chosen', async () => {
+    saveSettings({ ...loadSettings(), languageChosen: true });
+
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+
+    expect(screen.queryByText('Choose your language')).not.toBeOnTheScreen();
+    expect(screen.getByText('This month')).toBeOnTheScreen();
+  });
 });
 
 describe('Calendar screen', () => {
