@@ -2,13 +2,16 @@ import { router, Slot } from 'expo-router';
 import Storage from 'expo-sqlite/kv-store';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import * as Sharing from 'expo-sharing';
+import * as Speech from 'expo-speech';
 import { Dimensions, Linking, Share } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { MONTHS_EACH_WAY } from '@/components/calendar/month-pager';
 import { lagnas } from '@/constants/lagnas';
 import { notifyDataUpdated } from '@/data/data-updates';
+import i18n from '@/i18n';
 import { applyDataFile } from '@/db/apply-data-file';
 
 const APP_DIRECTORY = {
@@ -305,6 +308,122 @@ describe('Nakath screen', () => {
     await user.press(screen.getByRole('button', { name: 'Share' }));
 
     expect(router.getPathname()).toBe('/nakath-share');
+  });
+});
+
+describe('Avurudu read aloud', () => {
+  const spoken = () =>
+    jest.mocked(Speech.speak).mock.calls.map(([text]) => text.replace(/ /g, ' '));
+  const readAloud = () => screen.getByRole('switch', { name: 'Read aloud' });
+
+  beforeEach(() => {
+    jest.setSystemTime(new Date(2027, 3, 14, 18, 0));
+    jest.mocked(Speech.speak).mockClear();
+  });
+
+  it('is hidden outside the Avurudu window', async () => {
+    jest.setSystemTime(new Date(2026, 10, 7, 9, 0));
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    expect(screen.queryByRole('switch', { name: 'Read aloud' })).not.toBeOnTheScreen();
+  });
+
+  it('names the next nakath, warns 15 minutes before and speaks again on time', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    await user.press(await screen.findByRole('switch', { name: 'Read aloud' }));
+
+    expect(readAloud()).toBeChecked();
+    expect(activateKeepAwakeAsync).toHaveBeenCalled();
+    expect(screen.getByText(/Screen stays on\. Next: Apr 14, 6:18/)).toBeOnTheScreen();
+    expect(spoken()).toEqual([
+      'Next: Lighting the hearth and cooking, April 14 at 6:18 in the evening.',
+    ]);
+
+    await act(async () => jest.advanceTimersByTime(3 * 60_000));
+    expect(spoken()[1]).toBe(
+      'In 15 minutes: Lighting the hearth and cooking at 6:18 in the evening. Face north. Wear green. Milk rice with mung and a kavili.',
+    );
+
+    await act(async () => jest.advanceTimersByTime(15 * 60_000));
+    expect(spoken()[2]).toBe("It's time: Lighting the hearth and cooking. Face north. Wear green.");
+  });
+
+  it('stops speaking and lets the screen sleep when turned off', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    await user.press(await screen.findByRole('switch', { name: 'Read aloud' }));
+    await user.press(readAloud());
+
+    expect(readAloud()).not.toBeChecked();
+    expect(Speech.stop).toHaveBeenCalled();
+    expect(deactivateKeepAwake).toHaveBeenCalled();
+  });
+
+  it('reads the full warning when turned on less than 15 minutes before a nakath', async () => {
+    jest.setSystemTime(new Date(2027, 3, 14, 18, 10));
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    await user.press(await screen.findByRole('switch', { name: 'Read aloud' }));
+
+    expect(spoken()[0]).toMatch(
+      /^In 8 minutes: Lighting the hearth and cooking at 6:18 in the evening\./,
+    );
+  });
+
+  it('says when the last nakath has passed and switches itself off', async () => {
+    jest.setSystemTime(new Date(2027, 3, 22, 11, 30));
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    await user.press(await screen.findByRole('switch', { name: 'Read aloud' }));
+    await act(async () => jest.advanceTimersByTime(8 * 60_000));
+
+    expect(spoken().slice(-2)).toEqual([
+      "It's time: Planting. Face north. Wear yellow.",
+      'That was the last nakath.',
+    ]);
+    expect(screen.queryByRole('switch', { name: 'Read aloud' })).not.toBeOnTheScreen();
+  });
+
+  it('reads Sinhala times on a 12-hour clock with the time of day', async () => {
+    jest.mocked(Speech.getAvailableVoicesAsync).mockResolvedValueOnce([
+      { identifier: 'si-lk-voice', name: 'si-lk-voice', quality: 'Default', language: 'si-LK' },
+    ] as Speech.Voice[]);
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await act(() => i18n.changeLanguage('si'));
+    try {
+      await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+      await user.press(await screen.findByRole('switch', { name: 'හඬින් කියවන්න' }));
+
+      expect(spoken()).toEqual([
+        expect.stringMatching(/^ඊළඟ නැකත: ආහාර පිසීම, .+ සවස හයයි දහඅටට\.$/),
+      ]);
+      expect(Speech.speak).toHaveBeenCalledWith(expect.any(String), { language: 'si-LK' });
+    } finally {
+      await act(() => i18n.changeLanguage('en'));
+    }
+  });
+
+  it('reads in English when the phone has no Sinhala voice', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await act(() => i18n.changeLanguage('si'));
+    try {
+      await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+      await user.press(await screen.findByRole('switch', { name: 'හඬින් කියවන්න' }));
+
+      expect(spoken()).toEqual([
+      'Next: Lighting the hearth and cooking, April 14 at 6:18 in the evening.',
+    ]);
+      expect(Speech.speak).toHaveBeenCalledWith(expect.any(String), { language: 'en-US' });
+    } finally {
+      await act(() => i18n.changeLanguage('en'));
+    }
   });
 });
 

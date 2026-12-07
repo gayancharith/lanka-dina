@@ -78,3 +78,16 @@ jest.mock('expo-in-app-updates', () => ({
   checkForUpdate: jest.fn(async () => ({ updateAvailable: false })),
   startUpdate: jest.fn(async () => true),
 }));
+
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => undefined),
+  getAvailableVoicesAsync: jest.fn(async () => [
+    { identifier: 'en-us-x-voice', name: 'en-us-x-voice', quality: 'Default', language: 'en-US' },
+  ]),
+}));
+
+jest.mock('expo-keep-awake', () => ({
+  activateKeepAwakeAsync: jest.fn(async () => undefined),
+  deactivateKeepAwake: jest.fn(async () => undefined),
+}));
