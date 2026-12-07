@@ -26,3 +26,5 @@ Data changes (holidays, nakath, traditional rules) don't need a release. They re
 4. In Play Console, open Testing → Internal testing → Create new release, upload the `.aab`, and keep Play's suggested release name (`3 (1.0.0)`).
 5. Install it on your phone from the internal testing link and check the main screens. Register the phone as an AdMob test device first.
 6. Promote the release to closed testing or production.
+
+Phones on an earlier version that came from Google Play get Play's update prompt the next time they open the app (at most once a day). It only appears for installs from Play: to see it, install an older version from a testing track, then publish a newer one to that track.

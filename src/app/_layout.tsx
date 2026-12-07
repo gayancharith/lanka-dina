@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 
 import { prepareAds } from '@/ads/ads';
+import { checkForAppUpdate } from '@/app-updates/check-for-app-update';
 import { notifyDataUpdated } from '@/data/data-updates';
 import { updateRemoteData } from '@/data/remote-data';
 import { prepareDatabase } from '@/db/prepare-database';
@@ -54,6 +55,7 @@ function useDatabase(): boolean {
       syncNotifications();
       refreshRemoteData();
       prepareAds().catch(() => {});
+      checkForAppUpdate();
     }, setError);
   }, []);
 
