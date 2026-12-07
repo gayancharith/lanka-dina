@@ -13,6 +13,7 @@ function scheduledIds(): string[] {
 
 beforeEach(() => {
   (Storage as unknown as { clear: () => void }).clear();
+  saveSettings({ ...loadSettings(), languageChosen: true });
   jest.clearAllMocks();
   jest.useFakeTimers({ now: new Date(2026, 10, 9, 9, 0), doNotFake: ['nextTick', 'setImmediate'] });
 });
@@ -23,6 +24,15 @@ afterEach(() => {
 });
 
 describe('syncNotifications', () => {
+  it('schedules nothing and creates no channel before a language is chosen', async () => {
+    (Storage as unknown as { clear: () => void }).clear();
+
+    await syncNotifications();
+
+    expect(mocked.setNotificationChannelAsync).not.toHaveBeenCalled();
+    expect(mocked.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
   it('replaces every scheduled notification with the current plan', async () => {
     addDayReminder({ date: '2026-12-25', time: '07:00', note: '', holidayId: null });
     const [christmasReminder] = getDayRemindersOn('2026-12-25');

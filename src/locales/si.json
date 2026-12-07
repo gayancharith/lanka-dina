@@ -208,5 +208,10 @@
   },
   "ads": {
     "advertisement": "දැන්වීම"
+  },
+  "languagePicker": {
+    "appName": "Lankadina",
+    "title": "ඔබේ භාෂාව තෝරන්න",
+    "changeLater": "මෙය පසුව සැකසුම් තුළ වෙනස් කළ හැක."
   }
 }

@@ -208,5 +208,10 @@
   },
   "ads": {
     "advertisement": "Advertisement"
+  },
+  "languagePicker": {
+    "appName": "Lankadina",
+    "title": "Choose your language",
+    "changeLater": "You can change this later in Settings."
   }
 }

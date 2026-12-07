@@ -34,6 +34,8 @@ Reference mockups: the `design/*.dc.html` files (HTML mockups, 390×844). Match 
 
 Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is a stack screen pushed from Calendar/Upcoming.
 
+First launch: `/language` asks for the language (සිංහල, தமிழ், English; one tap saves it and opens Calendar). `Stack.Protected` guards in the root layout keep every other screen behind it until `languageChosen` is set; installs that saved a valid language before the picker existed count as chosen. Notifications and the ads consent form wait for the choice.
+
 ## Screens
 
 1. Calendar (month view): month/year header with prev/next and a Today pill when another month is shown; swipe the grid left/right to change months (`MonthPager`, a native paging `FlatList`; each month's height comes from its week count); 7-column grid, week starts Sunday (setting); dots under holiday (accent) and Poya (amber) dates; legend; "This month" list of holiday cards. AdMob banner above tab bar.
@@ -53,7 +55,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 - aya_waya(year, lagna, aya, waya): from `data/aya-waya-<year>.json`
 - data_sources(dataset: 'holidays'|'nakath'|'traditional'|'aya-waya', year (0 for traditional), version, source_en, source_si, source_ta, source_url, retrieved_at, countdown_key): one row per data file in `data/`; `applyDataFile` replaces that dataset-year when a file has a higher version
 - reminders(id, holiday_id NULL, nakath_id NULL, date, time, note NULL, kind: 'auto'|'custom', enabled)
-- settings: language, week_start, lagna (store wherever settings currently live)
+- settings: language, languageChosen, week_start, lagna (store wherever settings currently live)
 
 ## Testing
 
@@ -63,7 +65,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 - Screen tests use `renderRouter` from `expo-router/testing-library` with the real `src/app` routes; the tabs layout is swapped for `<Slot />` because native tabs render every tab at once
 - `__tests__/project-rules.test.ts` enforces: no hardcoded colors or English UI text in `src/`, matching light/dark tokens, and Sinhala/Tamil keys that exist in English
 - Every bug fix comes with a test that fails without the fix
-- End-to-end: `npm run e2e` runs the Maestro flows in `.maestro/` against the installed development build (`com.gayanwitharana.lankadina`) on the booted iOS simulator; add `--device emulator-5554` to run them on Android. Flows must pass on both; use `runFlow: when: platform:` for platform-specific steps such as the share sheet. On the Android emulator, run `adb reverse tcp:8081 tcp:8081` first, and turn off Gboard's stylus handwriting (`adb shell settings put secure stylus_handwriting_enabled 0`), or its tutorial interrupts typing. Metro must be running on port 8081. Each flow starts with `subflows/open-route.yaml` (fresh launch through the dev-build link, switch to English, then a `lankadina://` deep link). Open every link with `subflows/open-link.yaml`, which confirms iOS's "Open in Lankadina?" dialog and ends with `subflows/assert-no-errors.yaml`. `open-route` also answers the ads consent screen on a fresh install (`subflows/allow-ads-consent.yaml`). Run `subflows/allow-notifications.yaml` after any step that can trigger the notification permission prompt. Match times with `.` before AM/PM (iOS formats them with a narrow no-break space). Screenshots land in `.maestro/output/` (gitignored)
+- End-to-end: `npm run e2e` runs the Maestro flows in `.maestro/` against the installed development build (`com.gayanwitharana.lankadina`) on the booted iOS simulator; add `--device emulator-5554` to run them on Android. Flows must pass on both; use `runFlow: when: platform:` for platform-specific steps such as the share sheet. On the Android emulator, run `adb reverse tcp:8081 tcp:8081` first, and turn off Gboard's stylus handwriting (`adb shell settings put secure stylus_handwriting_enabled 0`), or its tutorial interrupts typing. Metro must be running on port 8081. Each flow starts with `subflows/open-route.yaml` (fresh launch through the dev-build link, switch to English, then a `lankadina://` deep link). Open every link with `subflows/open-link.yaml`, which confirms iOS's "Open in Lankadina?" dialog and ends with `subflows/assert-no-errors.yaml`. `open-route` also picks English on the first-launch language picker and answers the ads consent screen on a fresh install (`subflows/allow-ads-consent.yaml`). Run `subflows/allow-notifications.yaml` after any step that can trigger the notification permission prompt. Match times with `.` before AM/PM (iOS formats them with a narrow no-break space). Screenshots land in `.maestro/output/` (gitignored)
 - Translation review: `npm run screenshots:si` and `npm run screenshots:ta` screenshot every screen in that language, light and dark, for checking text overflow (flows in `.maestro/review/`, not part of `npm run e2e`)
 
 ## Rules

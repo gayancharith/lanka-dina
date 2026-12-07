@@ -31,9 +31,15 @@ describe('settings storage', () => {
     expect(loadSettings().language).toBe('en');
   });
 
+  it('counts the language as chosen on installs that saved settings before the picker existed', () => {
+    Storage.setItemSync('settings', JSON.stringify({ language: 'en', weekStartsOn: 1 }));
+    expect(loadSettings().languageChosen).toBe(true);
+  });
+
   it('returns defaults when nothing is saved', () => {
     expect(loadSettings()).toEqual({
       language: 'en',
+      languageChosen: false,
       weekStartsOn: 0,
       appearance: 'system',
       lagna: null,
@@ -45,6 +51,7 @@ describe('settings storage', () => {
   it('loads what was saved', () => {
     saveSettings({
       language: 'si',
+      languageChosen: true,
       weekStartsOn: 1,
       appearance: 'dark',
       lagna: 'simha',
@@ -53,6 +60,7 @@ describe('settings storage', () => {
     });
     expect(loadSettings()).toEqual({
       language: 'si',
+      languageChosen: true,
       weekStartsOn: 1,
       appearance: 'dark',
       lagna: 'simha',
@@ -65,6 +73,7 @@ describe('settings storage', () => {
     Storage.setItemSync('settings', JSON.stringify({ language: 'ta' }));
     expect(loadSettings()).toEqual({
       language: 'ta',
+      languageChosen: true,
       weekStartsOn: 0,
       appearance: 'system',
       lagna: null,
@@ -77,6 +86,7 @@ describe('settings storage', () => {
     Storage.setItemSync('settings', '{"language": "si"');
     expect(loadSettings()).toEqual({
       language: 'en',
+      languageChosen: false,
       weekStartsOn: 0,
       appearance: 'system',
       lagna: null,
@@ -98,6 +108,7 @@ describe('settings storage', () => {
     );
     expect(loadSettings()).toEqual({
       language: 'en',
+      languageChosen: false,
       weekStartsOn: 0,
       appearance: 'dark',
       lagna: null,
@@ -110,6 +121,7 @@ describe('settings storage', () => {
     Storage.setItemSync('settings', 'null');
     expect(loadSettings()).toEqual({
       language: 'en',
+      languageChosen: false,
       weekStartsOn: 0,
       appearance: 'system',
       lagna: null,
