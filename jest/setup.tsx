@@ -73,3 +73,8 @@ jest.mock('@expo/ui/community/datetime-picker', () => {
     ),
   };
 });
+
+jest.mock('expo-in-app-updates', () => ({
+  checkForUpdate: jest.fn(async () => ({ updateAvailable: false })),
+  startUpdate: jest.fn(async () => true),
+}));
