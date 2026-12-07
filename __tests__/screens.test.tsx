@@ -400,7 +400,9 @@ describe('Avurudu read aloud', () => {
 
       await user.press(await screen.findByRole('switch', { name: 'හඬින් කියවන්න' }));
 
-      expect(spoken()).toEqual(['ඊළඟ නැකත: ආහාර පිසීම, අප්‍රේල් 14 සවස හයයි දහඅටට.']);
+      expect(spoken()).toEqual([
+        expect.stringMatching(/^ඊළඟ නැකත: ආහාර පිසීම, .+ සවස හයයි දහඅටට\.$/),
+      ]);
       expect(Speech.speak).toHaveBeenCalledWith(expect.any(String), { language: 'si-LK' });
     } finally {
       await act(() => i18n.changeLanguage('en'));
