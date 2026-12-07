@@ -105,6 +105,24 @@
     "aya": "Income (aya)",
     "waya": "Expenses (waya)"
   },
+  "readAloud": {
+    "toggle": "Read aloud",
+    "reading": "Reading aloud",
+    "status": "Screen stays on. Next: {{date}}, {{time}}",
+    "next": "Next: {{name}}, {{date}} at {{time}}.",
+    "inMinutes_one": "In {{count}} minute: {{name}} at {{time}}.",
+    "inMinutes_other": "In {{count}} minutes: {{name}} at {{time}}.",
+    "itsTime": "It's time: {{name}}.",
+    "finished": "That was the last nakath.",
+    "spokenTime": "{{hour}}:{{minute}} {{period}}",
+    "spokenTimeOnTheHour": "{{hour}} {{period}}",
+    "dayPeriods": {
+      "morning": "in the morning",
+      "afternoon": "in the afternoon",
+      "evening": "in the evening",
+      "night": "at night"
+    }
+  },
   "lagnaPicker": {
     "title": "Your lagna",
     "close": "Close"

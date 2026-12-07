@@ -102,6 +102,24 @@
     "aya": "வருமானம்",
     "waya": "செலவு"
   },
+  "readAloud": {
+    "toggle": "சத்தமாக வாசி",
+    "reading": "சத்தமாக வாசிக்கிறது",
+    "status": "திரை அணையாது. அடுத்தது: {{date}}, {{time}}",
+    "next": "அடுத்தது: {{name}}, {{date}} {{time}}.",
+    "inMinutes_one": "இன்னும் {{count}} நிமிடத்தில்: {{name}}, {{time}}.",
+    "inMinutes_other": "இன்னும் {{count}} நிமிடங்களில்: {{name}}, {{time}}.",
+    "itsTime": "நேரம் வந்துவிட்டது: {{name}}.",
+    "finished": "இதுவே கடைசி சுப நேரம்.",
+    "spokenTime": "{{period}} {{hour}}:{{minute}}",
+    "spokenTimeOnTheHour": "{{period}} {{hour}} மணி",
+    "dayPeriods": {
+      "morning": "காலை",
+      "afternoon": "பிற்பகல்",
+      "evening": "மாலை",
+      "night": "இரவு"
+    }
+  },
   "lagnaPicker": {
     "title": "உங்கள் லக்னம்",
     "close": "மூடு"

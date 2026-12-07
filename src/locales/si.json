@@ -105,6 +105,24 @@
     "aya": "ආදායම (අය)",
     "waya": "වියදම (වැය)"
   },
+  "readAloud": {
+    "toggle": "හඬින් කියවන්න",
+    "reading": "හඬින් කියවමින්",
+    "status": "තිරය නිවෙන්නේ නැහැ. ඊළඟ: {{date}}, {{time}}",
+    "next": "ඊළඟ නැකත: {{name}}, {{date}} {{time}}ට.",
+    "inMinutes_one": "තව මිනිත්තු {{count}}කින්: {{name}}, {{time}}ට.",
+    "inMinutes_other": "තව මිනිත්තු {{count}}කින්: {{name}}, {{time}}ට.",
+    "itsTime": "දැන් නැකත් වේලාවයි: {{name}}.",
+    "finished": "එය අවසාන නැකතයි.",
+    "spokenTime": "{{period}} {{hour}}යි {{minute}}",
+    "spokenTimeOnTheHour": "{{period}} {{hour}}",
+    "dayPeriods": {
+      "morning": "උදේ",
+      "afternoon": "දහවල්",
+      "evening": "සවස",
+      "night": "රාත්‍රී"
+    }
+  },
   "lagnaPicker": {
     "title": "ඔබේ ලග්නය",
     "close": "වසන්න"
