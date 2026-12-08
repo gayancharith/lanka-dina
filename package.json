@@ -83,6 +83,7 @@
     "screenshots:ta": "maestro test .maestro/review/translations.yaml --test-output-dir .maestro/output/ta -e PREFIX=ta -e LANGUAGE=தமிழ் -e LIGHT=வெளிர் -e DARK=இருண்ட -e SYSTEM=தானியங்கு -e CLOSE=மூடு -e SAVE=சேமி -e DELETE='நினைவூட்டலை நீக்கு'"
   },
   "private": true,
+  "license": "UNLICENSED",
   "jest": {
     "preset": "jest-expo",
     "resolver": "react-native-reanimated/jest/resolver",
