@@ -1,21 +1,9 @@
-import { useEffect } from 'react';
 import { useColorScheme, View } from 'react-native';
-import Animated, {
-  cancelAnimation,
-  Easing,
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
-import type { light } from '@/constants/colors';
+import { useGlow, useOscillation, type ColorToken } from '@/components/seasonal/motion';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { createSeededRandom } from '@/utils/seeded-random';
-
-type ColorToken = keyof typeof light;
 
 const LANTERN_COLORS: ColorToken[] = [
   'lantern-blue',
@@ -28,8 +16,6 @@ const RIGHT_OFFSETS = [190, 146, 106, 62, 22];
 const STRING_LENGTHS = [18, 34, 10, 26, 14];
 const SWAY_DEGREES = 5;
 const GLOW_PULSE_MS = 2600;
-const STILL_GLOW = 0.9;
-const GLOW_OPACITY = { light: 0.35, dark: 0.75 };
 
 type Lantern = {
   color: ColorToken;
@@ -50,12 +36,6 @@ function createLanterns(): Lantern[] {
   }));
 }
 
-function withAlpha(hexColor: string, opacity: number): string {
-  return `${hexColor}${Math.round(opacity * 255)
-    .toString(16)
-    .padStart(2, '0')}`;
-}
-
 export function VesakLanterns({ moving }: { moving: boolean }) {
   return createLanterns().map((lantern) => (
     <HangingLantern key={lantern.color} lantern={lantern} moving={moving} />
@@ -65,39 +45,18 @@ export function VesakLanterns({ moving }: { moving: boolean }) {
 function HangingLantern({ lantern, moving }: { lantern: Lantern; moving: boolean }) {
   const colors = useThemeColors();
   const isDark = useColorScheme() === 'dark';
-  const sway = useSharedValue(lantern.start);
-  const glow = useSharedValue(1);
-
-  useEffect(() => {
-    if (!moving) {
-      sway.set(0);
-      glow.set(STILL_GLOW);
-      return;
-    }
-    const halfSway = lantern.swayMs / 2;
-    const easing = Easing.inOut(Easing.sin);
-    sway.set(
-      withSequence(
-        withTiming(1, { duration: ((1 - sway.get()) / 2) * halfSway, easing }),
-        withRepeat(withTiming(-1, { duration: halfSway, easing }), -1, true),
-      ),
-    );
-    glow.set(withRepeat(withTiming(0, { duration: GLOW_PULSE_MS / 2, easing }), -1, true));
-    return () => {
-      cancelAnimation(sway);
-      cancelAnimation(glow);
-    };
-  }, [moving, sway, glow, lantern.swayMs]);
+  const glow = useGlow('lantern-glow');
+  const sway = useOscillation(moving, lantern.swayMs, lantern.start, 0);
+  const pulse = useOscillation(moving, GLOW_PULSE_MS, 1, 0.5);
 
   const swayStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${sway.get() * SWAY_DEGREES}deg` }],
   }));
-  const glowStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(glow.get(), [0, 1], [0.82, 1]),
+  const pulseStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(pulse.get(), [-1, 1], [0.82, 1]),
   }));
 
   const bodyColor = colors[lantern.color];
-  const glowColor = withAlpha(colors['lantern-glow'], GLOW_OPACITY[isDark ? 'dark' : 'light']);
 
   return (
     <Animated.View
@@ -123,11 +82,11 @@ function HangingLantern({ lantern, moving }: { lantern: Lantern; moving: boolean
             height: 26,
             borderRadius: 7,
             backgroundColor: bodyColor,
-            boxShadow: `0 0 14px ${glowColor}`,
+            boxShadow: glow,
             borderWidth: isDark ? 0 : 1,
             borderColor: colors['lantern-outline'],
           },
-          glowStyle,
+          pulseStyle,
         ]}
       />
       <Cap color={colors['lantern-string']} />

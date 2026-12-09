@@ -16,18 +16,43 @@ describe('getSeasonalEffect, from the bundled holidays and themes', () => {
     ['snow all December', day(2026, 12, 1), 'snow'],
     ['snow on the last day of December', day(2026, 12, 31), 'snow'],
     ['nothing in early January', day(2027, 1, 1), null],
-    ['lanterns 3 days before Vesak Poya 2027', day(2027, 5, 16), 'lanterns'],
+    [
+      'the Hajj crescent on May 16, 2027, a day before Eid and 3 before Vesak',
+      day(2027, 5, 16),
+      'crescent',
+    ],
+    ['lanterns 3 days after Vesak Poya 2026', day(2026, 5, 4), 'lanterns'],
     ['lanterns 3 days after Vesak Poya 2027', day(2027, 5, 22), 'lanterns'],
     ['nothing 4 days before Vesak Poya 2027', day(2027, 5, 15), null],
     ['nothing 4 days after Vesak Poya 2027', day(2027, 5, 23), null],
     ['lanterns around Vesak Poya 2026, on its own date', day(2026, 4, 28), 'lanterns'],
+    ['the Hajj crescent on Eid al-Adha, closer than Vesak Poya', day(2027, 5, 17), 'crescent'],
+    [
+      'Vesak again when both holidays are a day away, as it comes first',
+      day(2027, 5, 18),
+      'lanterns',
+    ],
+    ['the Thai Pongal sun', day(2027, 1, 15), 'sun-rays'],
+    ['Avurudu blossoms the day before the New Year', day(2027, 4, 13), 'blossoms'],
+    ['Poson lotus petals', day(2027, 6, 17), 'lotus-petals'],
+    ['Esala torches', day(2027, 7, 20), 'torches'],
+    ['the Ramazan crescent under the 2026 spelling id-ul-fitre', day(2026, 3, 22), 'crescent'],
+    ['the Ramazan crescent under the 2027 spelling eid-ul-fitr', day(2027, 3, 10), 'crescent'],
+    ['the Milad-un-Nabi crescent', day(2027, 8, 15), 'crescent'],
+    ['Deepavali lamps', day(2027, 10, 30), 'oil-lamps'],
+    ['Sivarathri lamps', day(2027, 3, 6), 'oil-lamps'],
+    ['Independence Day bunting', day(2027, 2, 4), 'bunting'],
+    ['the full moon on any other Poya day', day(2027, 2, 20), 'full-moon'],
+    ['the Poya moon over December snow on Unduwap Poya', day(2026, 12, 23), 'full-moon'],
+    ['snow again on Christmas Day', day(2026, 12, 25), 'snow'],
+    ['nothing on Good Friday', day(2027, 3, 26), null],
   ])('%s', (_, date, effect) => {
     expect(getSeasonalEffect(date)).toBe(effect);
   });
 });
 
 describe('pickSeasonalEffect', () => {
-  const holidays = [{ id: '2030-deepavali-festival-day', date: '2030-12-02' }];
+  const holidays = [{ id: '2030-deepavali-festival-day', date: '2030-12-02', type: 'public' }];
   const snow: ThemeRule = { id: 'snow', effect: 'snow', from: '12-01', to: '12-31' };
   const lamps: ThemeRule = {
     id: 'lamps',
@@ -47,12 +72,48 @@ describe('pickSeasonalEffect', () => {
     expect(pickSeasonalEffect([rain, snow], holidays, day(2030, 12, 2))).toBe('snow');
   });
 
+  it('lets the holiday closest to the date win, then file order', () => {
+    const vesak = { id: '2030-vesak-full-moon-poya-day', date: '2030-05-10', type: 'poya' };
+    const eid = { id: '2030-eid-ul-allha', date: '2030-05-12', type: 'public' };
+    const lanterns: ThemeRule = {
+      id: 'lanterns',
+      effect: 'lanterns',
+      holiday: 'vesak-full-moon-poya-day',
+      daysBefore: 3,
+      daysAfter: 3,
+    };
+    const crescent: ThemeRule = {
+      id: 'crescent',
+      effect: 'crescent',
+      holiday: ['id-ul-allah', 'eid-ul-allha'],
+      daysBefore: 1,
+      daysAfter: 1,
+    };
+    const rules = [lanterns, crescent];
+
+    expect(pickSeasonalEffect(rules, [vesak, eid], day(2030, 5, 12))).toBe('crescent');
+    expect(pickSeasonalEffect(rules, [vesak, eid], day(2030, 5, 11))).toBe('lanterns');
+  });
+
+  it('matches any Poya day by holiday type', () => {
+    const moon: ThemeRule = {
+      id: 'moon',
+      effect: 'full-moon',
+      holidayType: 'poya',
+      daysBefore: 0,
+      daysAfter: 0,
+    };
+    const poya = [{ id: '2030-ill-full-moon-poya-day', date: '2030-11-09', type: 'poya' }];
+    expect(pickSeasonalEffect([moon], poya, day(2030, 11, 9))).toBe('full-moon');
+    expect(pickSeasonalEffect([moon], holidays, day(2030, 12, 2))).toBeNull();
+  });
+
   it('shows nothing when the holiday is missing from the data', () => {
     expect(pickSeasonalEffect([lamps], [], day(2030, 12, 2))).toBeNull();
   });
 
   it('reaches across the new year', () => {
-    const newYear = [{ id: '2031-new-year-day', date: '2031-01-01' }];
+    const newYear = [{ id: '2031-new-year-day', date: '2031-01-01', type: 'public' }];
     const rule: ThemeRule = { ...lamps, holiday: 'new-year-day', daysBefore: 3 };
     expect(pickSeasonalEffect([rule], newYear, day(2030, 12, 29))).toBe('lanterns');
   });

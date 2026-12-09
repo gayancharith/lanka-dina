@@ -40,6 +40,28 @@ describe('data folder', () => {
     }
   });
 
+  it('points every holiday theme at a holiday that exists in the data', () => {
+    const files = fileNames.map((name) => parseDataFile(readDataFile(name)));
+    const holidayKeys = new Set(
+      files.flatMap((file) =>
+        file.dataset === 'holidays' ? file.items.map((item) => item.id.slice(5)) : [],
+      ),
+    );
+    for (const file of files) {
+      if (file.dataset !== 'themes') continue;
+      for (const rule of file.items) {
+        if (!('holiday' in rule)) continue;
+        for (const key of typeof rule.holiday === 'string' ? [rule.holiday] : rule.holiday) {
+          expect({ theme: rule.id, holiday: key, exists: holidayKeys.has(key) }).toEqual({
+            theme: rule.id,
+            holiday: key,
+            exists: true,
+          });
+        }
+      }
+    }
+  });
+
   it('bundles every published file with the app', () => {
     expect(fileNames.map(readDataFile)).toEqual(expect.arrayContaining(bundledDataFiles));
     expect(bundledDataFiles).toHaveLength(fileNames.length);

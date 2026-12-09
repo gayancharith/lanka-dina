@@ -1,10 +1,10 @@
 {
   "dataset": "themes",
-  "version": 1,
+  "version": 2,
   "source": {
     "en": "Lankadina"
   },
-  "retrievedAt": "2026-12-09",
+  "retrievedAt": "2026-12-10",
   "items": [
     {
       "id": "vesak-lanterns",
@@ -12,6 +12,92 @@
       "holiday": "vesak-full-moon-poya-day",
       "daysBefore": 3,
       "daysAfter": 3
+    },
+    {
+      "id": "poson-lotus",
+      "effect": "lotus-petals",
+      "holiday": [
+        "poson-full-moon-poya-day",
+        "adhi-poson-full-moon-poya-day"
+      ],
+      "daysBefore": 2,
+      "daysAfter": 2
+    },
+    {
+      "id": "esala-torches",
+      "effect": "torches",
+      "holiday": "esala-full-moon-poya-day",
+      "daysBefore": 3,
+      "daysAfter": 3
+    },
+    {
+      "id": "avurudu-blossoms",
+      "effect": "blossoms",
+      "holiday": "sinhala-tamil-new-year-day",
+      "daysBefore": 1,
+      "daysAfter": 1
+    },
+    {
+      "id": "thai-pongal-sun",
+      "effect": "sun-rays",
+      "holiday": "tamil-thai-pongal-day",
+      "daysBefore": 1,
+      "daysAfter": 1
+    },
+    {
+      "id": "ramazan-crescent",
+      "effect": "crescent",
+      "holiday": [
+        "id-ul-fitre",
+        "eid-ul-fitr"
+      ],
+      "daysBefore": 1,
+      "daysAfter": 2
+    },
+    {
+      "id": "hajj-crescent",
+      "effect": "crescent",
+      "holiday": [
+        "id-ul-allah",
+        "eid-ul-allha"
+      ],
+      "daysBefore": 1,
+      "daysAfter": 1
+    },
+    {
+      "id": "milad-crescent",
+      "effect": "crescent",
+      "holiday": "milad-un-nabi",
+      "daysBefore": 0,
+      "daysAfter": 0
+    },
+    {
+      "id": "deepavali-lamps",
+      "effect": "oil-lamps",
+      "holiday": "deepawali-festival-day",
+      "daysBefore": 2,
+      "daysAfter": 2
+    },
+    {
+      "id": "sivarathri-lamps",
+      "effect": "oil-lamps",
+      "holiday": "mahasivarathri-day",
+      "daysBefore": 0,
+      "daysAfter": 0
+    },
+    {
+      "id": "independence-bunting",
+      "effect": "bunting",
+      "holiday": "independence-day",
+      "daysBefore": 0,
+      "daysAfter": 0
+    },
+    {
+      "id": "poya-moon",
+      "effect": "full-moon",
+      "holidayType": "poya",
+      "daysBefore": 0,
+      "daysAfter": 0
     },
     {
       "id": "december-snow",

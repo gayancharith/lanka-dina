@@ -105,6 +105,8 @@ const monthDay = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
 const daysAround = z.number().int().min(0).max(MAX_DAYS_AROUND_HOLIDAY);
 const themeRuleBase = { id: z.string().min(1), effect: z.string().min(1) };
 
+const holidayKey = z.string().regex(/^[a-z0-9-]+$/);
+
 const themesFile = z.object({
   ...header,
   dataset: z.literal('themes'),
@@ -112,7 +114,13 @@ const themesFile = z.object({
     z.union([
       z.object({
         ...themeRuleBase,
-        holiday: z.string().regex(/^[a-z0-9-]+$/),
+        holiday: z.union([holidayKey, z.array(holidayKey).min(1)]),
+        daysBefore: daysAround,
+        daysAfter: daysAround,
+      }),
+      z.object({
+        ...themeRuleBase,
+        holidayType: z.literal('poya'),
         daysBefore: daysAround,
         daysAfter: daysAround,
       }),

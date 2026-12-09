@@ -38,7 +38,8 @@ No government body publishes these. They are traditional rules or yearly tables.
 
 `data/themes.json` decides which festival decoration the Calendar header shows. It is the app's own choice, not sourced data, so its `source` is "Lankadina" and Settings doesn't list it.
 
-- Each item has an `id`, an `effect` the app knows (`snow`, `lanterns`) and when it shows: either `holiday` (a holiday id without its year, for example `vesak-full-moon-poya-day`) with `daysBefore` and `daysAfter` (0–30), or `from` and `to` as `MM-DD` (a range may wrap past New Year).
+- Each item has an `id`, an `effect` the app knows (`snow`, `lanterns`, `lotus-petals`, `torches`, `blossoms`, `sun-rays`, `crescent`, `oil-lamps`, `bunting`, `full-moon`) and when it shows: `holiday` (a holiday id without its year, for example `vesak-full-moon-poya-day`, or a list of ids when CBSL spells a holiday differently between years, such as `id-ul-fitre` and `eid-ul-fitr`) or `holidayType: "poya"` (any Poya day), with `daysBefore` and `daysAfter` (0–30); or `from` and `to` as `MM-DD` (a range may wrap past New Year).
+- When windows overlap, the holiday closest to the date wins, then the earlier item in the file; any holiday theme beats a date range. CI checks that every holiday id a theme names exists in the holiday data.
 - Holiday themes follow the holiday data, so a moved Poya date needs no theme change. If a year's holiday file lacks that holiday, its theme doesn't show.
 - An effect name the installed app doesn't know is skipped, so a new effect can be listed before every phone has the release that draws it.
 

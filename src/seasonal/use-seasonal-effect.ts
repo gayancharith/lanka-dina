@@ -7,7 +7,15 @@ export type SeasonalDisplay = { effect: SeasonalEffect; moving: boolean };
 
 const hasStillVersion: Record<SeasonalEffect, boolean> = {
   snow: false,
+  blossoms: false,
+  'lotus-petals': false,
   lanterns: true,
+  'sun-rays': true,
+  torches: true,
+  crescent: true,
+  'oil-lamps': true,
+  bunting: true,
+  'full-moon': true,
 };
 
 export function useSeasonalEffect(date: Date): SeasonalDisplay | null {

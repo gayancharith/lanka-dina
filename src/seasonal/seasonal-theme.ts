@@ -7,29 +7,22 @@ import {
   SEASONAL_EFFECTS,
   type DateRangeThemeRule,
   type HolidayThemeRule,
+  type HolidayTypeThemeRule,
   type SeasonalEffect,
   type ThemeRule,
 } from '@/seasonal/theme-rules';
 import { getDaysBetween, parseIsoDate, toIsoDate } from '@/utils/calendar';
 
-export type HolidayDate = { id: string; date: string };
+export type NearbyHoliday = { id: string; date: string; type: string };
+
+type HolidayAnchoredRule = HolidayThemeRule | HolidayTypeThemeRule;
 
 function isKnownEffect(effect: string): effect is SeasonalEffect {
   return SEASONAL_EFFECTS.includes(effect as SeasonalEffect);
 }
 
-function firstKnownEffect<Rule extends ThemeRule>(
-  rules: Rule[],
-  applies: (rule: Rule) => boolean,
-): SeasonalEffect | null {
-  for (const rule of rules) {
-    if (isKnownEffect(rule.effect) && applies(rule)) return rule.effect;
-  }
-  return null;
-}
-
-function isHolidayRule(rule: ThemeRule): rule is HolidayThemeRule {
-  return 'holiday' in rule;
+function isHolidayAnchored(rule: ThemeRule): rule is HolidayAnchoredRule {
+  return 'holiday' in rule || 'holidayType' in rule;
 }
 
 function isDateRangeRule(rule: ThemeRule): rule is DateRangeThemeRule {
@@ -40,9 +33,10 @@ function holidayKey(holidayId: string): string {
   return holidayId.replace(/^\d{4}-/, '');
 }
 
-function isAroundHoliday(date: Date, holiday: HolidayDate, rule: HolidayThemeRule): boolean {
-  const daysFromHoliday = getDaysBetween(parseIsoDate(holiday.date), date);
-  return daysFromHoliday >= -rule.daysBefore && daysFromHoliday <= rule.daysAfter;
+function isRulesHoliday(rule: HolidayAnchoredRule, holiday: NearbyHoliday): boolean {
+  if ('holidayType' in rule) return holiday.type === rule.holidayType;
+  const keys = typeof rule.holiday === 'string' ? [rule.holiday] : rule.holiday;
+  return keys.includes(holidayKey(holiday.id));
 }
 
 function isInDateRange(date: Date, { from, to }: DateRangeThemeRule): boolean {
@@ -50,19 +44,36 @@ function isInDateRange(date: Date, { from, to }: DateRangeThemeRule): boolean {
   return from <= to ? monthDay >= from && monthDay <= to : monthDay >= from || monthDay <= to;
 }
 
-export function pickSeasonalEffect(
+function pickHolidayEffect(
   rules: ThemeRule[],
-  nearbyHolidays: HolidayDate[],
+  nearbyHolidays: NearbyHoliday[],
   date: Date,
 ): SeasonalEffect | null {
-  const isAroundItsHoliday = (rule: HolidayThemeRule) =>
-    nearbyHolidays.some(
-      (holiday) => holidayKey(holiday.id) === rule.holiday && isAroundHoliday(date, holiday, rule),
-    );
-  return (
-    firstKnownEffect(rules.filter(isHolidayRule), isAroundItsHoliday) ??
-    firstKnownEffect(rules.filter(isDateRangeRule), (rule) => isInDateRange(date, rule))
+  let closest: { effect: SeasonalEffect; distance: number } | null = null;
+  for (const rule of rules) {
+    if (!isHolidayAnchored(rule) || !isKnownEffect(rule.effect)) continue;
+    for (const holiday of nearbyHolidays) {
+      if (!isRulesHoliday(rule, holiday)) continue;
+      const daysFromHoliday = getDaysBetween(parseIsoDate(holiday.date), date);
+      if (daysFromHoliday < -rule.daysBefore || daysFromHoliday > rule.daysAfter) continue;
+      const distance = Math.abs(daysFromHoliday);
+      if (!closest || distance < closest.distance) closest = { effect: rule.effect, distance };
+    }
+  }
+  return closest?.effect ?? null;
+}
+
+export function pickSeasonalEffect(
+  rules: ThemeRule[],
+  nearbyHolidays: NearbyHoliday[],
+  date: Date,
+): SeasonalEffect | null {
+  const holidayEffect = pickHolidayEffect(rules, nearbyHolidays, date);
+  if (holidayEffect) return holidayEffect;
+  const dateRangeRule = rules.find(
+    (rule) => isDateRangeRule(rule) && isKnownEffect(rule.effect) && isInDateRange(date, rule),
   );
+  return (dateRangeRule?.effect as SeasonalEffect | undefined) ?? null;
 }
 
 function shiftDays(date: Date, days: number): string {
@@ -72,7 +83,7 @@ function shiftDays(date: Date, days: number): string {
 export function getSeasonalEffect(date: Date): SeasonalEffect | null {
   const rules = db.select().from(seasonalThemes).get()?.rules ?? [];
   const nearbyHolidays = db
-    .select({ id: holidays.id, date: holidays.date })
+    .select({ id: holidays.id, date: holidays.date, type: holidays.type })
     .from(holidays)
     .where(
       and(

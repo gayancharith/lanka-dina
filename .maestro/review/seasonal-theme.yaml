@@ -1,0 +1,13 @@
+appId: com.gayanwitharana.lankadina
+---
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://?now=${DATE}"
+- extendedWaitUntil:
+    visible: Calendar
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 1500
+- takeScreenshot: ${SCHEME}-${NAME}
+- runFlow: ../subflows/assert-no-errors.yaml
