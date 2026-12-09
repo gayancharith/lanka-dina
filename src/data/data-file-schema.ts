@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 import { lagnas } from '@/constants/lagnas';
-import type { DataFile } from '@/data/data-files';
+import { DATASETS, type DataFile } from '@/data/data-files';
+import { MAX_DAYS_AROUND_HOLIDAY } from '@/seasonal/theme-rules';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const isoDateTime = z.string().regex(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/);
@@ -100,30 +101,58 @@ const ayaWayaFile = z.object({
     }),
 });
 
+const monthDay = z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/);
+const daysAround = z.number().int().min(0).max(MAX_DAYS_AROUND_HOLIDAY);
+const themeRuleBase = { id: z.string().min(1), effect: z.string().min(1) };
+
+const themesFile = z.object({
+  ...header,
+  dataset: z.literal('themes'),
+  items: z.array(
+    z.union([
+      z.object({
+        ...themeRuleBase,
+        holiday: z.string().regex(/^[a-z0-9-]+$/),
+        daysBefore: daysAround,
+        daysAfter: daysAround,
+      }),
+      z.object({ ...themeRuleBase, from: monthDay, to: monthDay }),
+    ]),
+  ),
+});
+
 const dataFile: z.ZodType<DataFile> = z.discriminatedUnion('dataset', [
   holidayFile,
   nakathFile,
   traditionalFile,
   ayaWayaFile,
+  themesFile,
 ]);
 
-const manifest = z.object({
-  files: z.array(
-    z.object({
-      path: z.string().regex(/^[a-z0-9-]+\.json$/),
-      dataset: z.enum(['holidays', 'nakath', 'traditional', 'aya-waya']),
-      year: z.number().int(),
-      version: z.number().int().positive(),
-    }),
-  ),
+const manifestEntry = z.object({
+  path: z.string().regex(/^[a-z0-9-]+\.json$/),
+  dataset: z.string(),
+  year: z.number().int(),
+  version: z.number().int().positive(),
 });
 
-export type Manifest = z.infer<typeof manifest>;
+const manifest = z.object({ files: z.array(manifestEntry) });
+
+export type ManifestEntry = Omit<z.infer<typeof manifestEntry>, 'dataset'> & {
+  dataset: DataFile['dataset'];
+};
+
+export type Manifest = { files: ManifestEntry[] };
 
 export function parseDataFile(json: unknown): DataFile {
   return dataFile.parse(json);
 }
 
 export function parseManifest(json: unknown): Manifest {
-  return manifest.parse(json);
+  const files = manifest
+    .parse(json)
+    .files.filter((entry): entry is ManifestEntry =>
+      DATASETS.includes(entry.dataset as DataFile['dataset']),
+    );
+  return { files };
 }

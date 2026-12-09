@@ -21,7 +21,7 @@ export function updateRemoteData(now = new Date()): Promise<boolean> {
 async function checkForUpdates(now: Date): Promise<boolean> {
   if (!isCheckDue(now)) return false;
 
-  const manifest = parseManifest(await fetchJson('manifest.json'));
+  const manifest = parseManifest(await fetchJson('manifest-v2.json'));
   Storage.setItemSync(LAST_CHECK_KEY, now.toISOString());
 
   let changed = false;

@@ -45,6 +45,7 @@ describe('settings storage', () => {
       lagna: null,
       poyaReminders: true,
       longWeekendReminders: false,
+      seasonalEffects: true,
     });
   });
 
@@ -57,6 +58,7 @@ describe('settings storage', () => {
       lagna: 'simha',
       poyaReminders: false,
       longWeekendReminders: true,
+      seasonalEffects: false,
     });
     expect(loadSettings()).toEqual({
       language: 'si',
@@ -66,6 +68,7 @@ describe('settings storage', () => {
       lagna: 'simha',
       poyaReminders: false,
       longWeekendReminders: true,
+      seasonalEffects: false,
     });
   });
 
@@ -79,6 +82,7 @@ describe('settings storage', () => {
       lagna: null,
       poyaReminders: true,
       longWeekendReminders: false,
+      seasonalEffects: true,
     });
   });
 
@@ -92,6 +96,7 @@ describe('settings storage', () => {
       lagna: null,
       poyaReminders: true,
       longWeekendReminders: false,
+      seasonalEffects: true,
     });
   });
 
@@ -114,6 +119,7 @@ describe('settings storage', () => {
       lagna: null,
       poyaReminders: true,
       longWeekendReminders: false,
+      seasonalEffects: true,
     });
   });
 
@@ -127,6 +133,7 @@ describe('settings storage', () => {
       lagna: null,
       poyaReminders: true,
       longWeekendReminders: false,
+      seasonalEffects: true,
     });
   });
 });

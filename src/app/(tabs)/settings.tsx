@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, View } from 'react-native';
+import { Linking, Pressable, Switch, View } from 'react-native';
 
 import { showPrivacyOptions, usePrivacyOptionsRequired } from '@/ads/ads';
 import { DataScope } from '@/components/data-scope';
@@ -37,7 +37,8 @@ export default function SettingsScreen() {
 
 function SettingsContent() {
   const { t, i18n } = useTranslation();
-  const { language, weekStartsOn, appearance, updateSettings } = useSettings();
+  const { language, weekStartsOn, appearance, seasonalEffects, updateSettings } = useSettings();
+  const colors = useThemeColors();
   const holidaySources = getDataSources('holidays', i18n.language);
   const privacyOptionsRequired = usePrivacyOptionsRequired();
 
@@ -82,6 +83,15 @@ function SettingsContent() {
           selectedValue={appearance}
           onSelect={(selectedAppearance) => updateSettings({ appearance: selectedAppearance })}
         />
+        <View className="min-h-[52px] flex-row items-center justify-between border-b border-border">
+          <Text className="text-[15px] text-text">{t('settings.seasonalEffects')}</Text>
+          <Switch
+            accessibilityLabel={t('settings.seasonalEffects')}
+            value={seasonalEffects}
+            onValueChange={(enabled) => updateSettings({ seasonalEffects: enabled })}
+            trackColor={{ true: colors.holiday, false: colors.border }}
+          />
+        </View>
       </SettingsSection>
 
       <SettingsSection title={t('settings.app')}>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lankadina Vesak lanterns (dark)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1115}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#60A5FA}
+@keyframes ld-fall{0%{transform:translate3d(0,-12px,0);opacity:0}12%{opacity:var(--ld-op)}70%{opacity:var(--ld-op)}100%{transform:translate3d(var(--ld-dx),150px,0);opacity:0}}
+@keyframes ld-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes ld-glow{0%,100%{opacity:0.82}50%{opacity:1}}
+.ld-still *{animation:none !important}
+@media (prefers-reduced-motion: reduce){.ld-fx *{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; background: #0F1115; color: #F3F4F6; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <div class="{{fxClass}}" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 100px; overflow: hidden; pointer-events: none">
+    <sc-for list="{{lanterns}}" as="l" hint-placeholder-count="5">
+      <div class="ld-lantern" style="{{l.wrap}}">
+        <span style="{{l.string}}"></span>
+        <span style="{{l.cap}}"></span>
+        <span class="ld-glow" style="{{l.body}}"></span>
+        <span style="{{l.cap}}"></span>
+        <span style="{{l.tassel}}"></span>
+      </div>
+    </sc-for>
+  </div>
+  <header style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 30px 20px 16px 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 13px; font-weight: 500; color: #9CA3AF">Tuesday</span>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">May 18</h1>
+    </div>
+  </header>
+
+  <section aria-label="May 2027" style="position: relative; margin: 0 16px; padding: 14px 10px 12px 10px; background: #171A21; border: 1px solid #232832; border-radius: 26px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 12px">
+      <h2 style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em">May <span style="font-weight: 500; color: #9CA3AF">2027</span></h2>
+      <div style="display: flex; align-items: center">
+        <button aria-label="Previous month" style="width: 44px; height: 44px; border: none; background: transparent; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #C4C9D4; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <button aria-label="Next month" style="width: 44px; height: 44px; border: none; background: transparent; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #C4C9D4; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0">
+      <sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7">
+        <span style="{{w.style}}">{{w.label}}</span>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="42">
+        <div style="height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+          <span style="{{d.numStyle}}">{{d.label}}</span>
+          <span style="{{d.dotStyle}}" aria-hidden="true"></span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 18px; padding: 8px 12px 0 12px; font-size: 12px; color: #C4C9D4">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 6px; box-sizing: border-box; background: #3A300C; border: 1px solid #F59E0B" aria-hidden="true"></span>Poya day</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{accent}}" aria-hidden="true"></span>Public holiday</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #F3F4F6" aria-hidden="true"></span>Today</span>
+    </div>
+  </section>
+
+  <section style="padding: 22px 16px 0 16px; display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0 0 2px 8px; font-size: 13px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.06em">This month</h2>
+    <a href="DayDark.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; background: #171A21; border: 1px solid #232832; border-radius: 18px; color: #F3F4F6">
+      <div style="width: 46px; height: 46px; border-radius: 13px; background: #3A300C; color: #FACC15; display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <span style="font-size: 18px; font-weight: 700; line-height: 1">20</span>
+        <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.04em; margin-top: 2px">THU</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0">
+        <span style="font-size: 15px; font-weight: 600">Vesak Full Moon Poya</span>
+        <span style="font-size: 13px; color: #C4C9D4">In 2 days · Public · Bank · Mercantile</span>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #9CA3AF"><path d="M9 18l6-6-6-6"></path></svg>
+    </a>
+  </section>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="display: flex; justify-content: center; padding: 8px 0">
+    <div style="width: 320px; height: 50px; border: 1px dashed #8B93A1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #9CA3AF">AdMob banner · 320×50</div>
+  </div>
+
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #232832; padding: 6px 8px 22px 8px; background: #0F1115">
+    <a href="MainVesakDark.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 11px; font-weight: 600; color: {{accent}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+      Calendar
+    </a>
+    <a href="UpcomingDark.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 11px; font-weight: 500; color: #9CA3AF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>
+      Upcoming
+    </a>
+    <a href="NakathDark.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 11px; font-weight: 500; color: #9CA3AF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 17v4M17 19h4"></path></svg>
+      Nakath
+    </a>
+    <a href="RemindersDark.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 11px; font-weight: 500; color: #9CA3AF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+      Reminders
+    </a>
+    <a href="SettingsDark.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 11px; font-weight: 500; color: #9CA3AF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+      Settings
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#60A5FA","options":["#60A5FA","#2DD4BF","#F3F4F6","#A78BFA"]},"animate":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#60A5FA';
+    const animate = this.props.animate ?? true;
+    const fxClass = animate ? 'ld-fx' : 'ld-fx ld-still';
+    const today = 18;
+    const poya = { 20: true };
+    const holidays = { 1: true, 21: true };
+    const offset = 6;
+    const box = 'width: 40px; height: 40px; border-radius: 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 15px';
+    const noDot = 'width: 5px; height: 5px; border-radius: 3px; background: transparent';
+    const days = [];
+    for (let i = 0; i < 42; i++) {
+      const n = i - offset + 1;
+      const valid = n >= 1 && n <= 31;
+      const isSun = i % 7 === 0;
+      let numStyle = box + '; font-weight: 500; color: ' + (isSun ? '#F87171' : '#F3F4F6');
+      let dotStyle = noDot;
+      if (valid && holidays[n]) {
+        numStyle = box + '; font-weight: 700; color: ' + accent;
+        dotStyle = 'width: 5px; height: 5px; border-radius: 3px; background: ' + accent;
+      }
+      if (valid && poya[n]) numStyle = box + '; font-weight: 700; color: #FACC15; background: #3A300C';
+      if (valid && n === today) numStyle = box + '; font-weight: 700; color: #0F1115; background: #F3F4F6' + (poya[n] ? '; border: 2px solid #F59E0B' : '');
+      days.push({ label: valid ? String(n) : '', numStyle, dotStyle });
+    }
+    const wk = 'text-align: center; font-size: 12px; font-weight: 600; padding: 6px 0; color: ';
+    const weekdays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((label, i) => ({ label, style: wk + (i === 0 ? '#F87171' : '#9CA3AF') }));
+    let seed = 7;
+    const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const colors = ['#2563EB', '#FACC15', '#DC2626', '#F8FAFC', '#F97316'];
+    const xs = [178, 222, 262, 306, 346];
+    const strings = [18, 34, 10, 26, 14];
+    const lanterns = xs.map((x, i) => {
+      const c = colors[i];
+      const dur = (3.2 + rand() * 1.6).toFixed(1);
+      const delay = (-rand() * 3).toFixed(1);
+      return {
+        wrap: 'position: absolute; top: 0; left: ' + x + 'px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: ld-sway ' + dur + 's ease-in-out ' + delay + 's infinite',
+        string: 'width: 1px; height: ' + strings[i] + 'px; background: #9CA3AF; opacity: 0.6',
+        cap: 'width: 12px; height: 3px; border-radius: 2px; background: #9CA3AF',
+        body: 'width: 22px; height: 26px; border-radius: 7px; background: ' + c + '; box-shadow: 0 0 14px rgba(250, 204, 21, 0.75); animation: ld-glow 2.6s ease-in-out ' + delay + 's infinite',
+        tassel: 'width: 1px; height: 9px; background: ' + c + '; opacity: 0.8',
+      };
+    });
+    return { accent, fxClass, weekdays, days, lanterns };
+  }
+}
+</script>
+</body>
+</html>

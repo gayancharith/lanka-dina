@@ -16,6 +16,7 @@ export type Settings = {
   lagna: Lagna | null;
   poyaReminders: boolean;
   longWeekendReminders: boolean;
+  seasonalEffects: boolean;
 };
 
 const SETTINGS_KEY = 'settings';
@@ -28,6 +29,7 @@ const defaultSettings: Settings = {
   lagna: null,
   poyaReminders: true,
   longWeekendReminders: false,
+  seasonalEffects: true,
 };
 
 const languages: Language[] = ['en', 'si', 'ta'];
@@ -56,6 +58,11 @@ export function loadSettings(): Settings {
       savedSettings.longWeekendReminders,
       booleans,
       defaultSettings.longWeekendReminders,
+    ),
+    seasonalEffects: pickAllowed(
+      savedSettings.seasonalEffects,
+      booleans,
+      defaultSettings.seasonalEffects,
     ),
   };
 }

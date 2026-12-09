@@ -34,6 +34,14 @@ No government body publishes these. They are traditional rules or yearly tables.
 - **Maru direction** uses a fixed direction per weekday from `traditional.json`. Hidden until all 7 days come from a cited reference (the app hides it while any weekday is `null`).
 - **Aya-waya** comes from a yearly file (`aya-waya-<year>.json`) with all 12 lagnas. The card is hidden for any year without a file. There is no file yet: the unverified 2027 sample was removed on Dec 1, 2026. Add `aya-waya-2027.json` once there is a sourced table, and check whether the official nakath sheet includes it.
 
+## Seasonal themes
+
+`data/themes.json` decides which festival decoration the Calendar header shows. It is the app's own choice, not sourced data, so its `source` is "Lankadina" and Settings doesn't list it.
+
+- Each item has an `id`, an `effect` the app knows (`snow`, `lanterns`) and when it shows: either `holiday` (a holiday id without its year, for example `vesak-full-moon-poya-day`) with `daysBefore` and `daysAfter` (0–30), or `from` and `to` as `MM-DD` (a range may wrap past New Year).
+- Holiday themes follow the holiday data, so a moved Poya date needs no theme change. If a year's holiday file lacks that holiday, its theme doesn't show.
+- An effect name the installed app doesn't know is skipped, so a new effect can be listed before every phone has the release that draws it.
+
 ## Data files
 
 - The data lives in `data/` in this (public) repository: one file per dataset per year, for example `holidays-2026.json`, `holidays-2027.json`, `nakath-2027.json`, `aya-waya-<year>.json` (none yet), plus `traditional.json`.
@@ -43,7 +51,8 @@ No government body publishes these. They are traditional rules or yearly tables.
 
 ## Updates without an app release
 
-- GitHub Pages publishes `data/` together with `manifest.json`, which lists every file and its version, at https://lankadina.gayanwitharana.com/. The `Publish data` workflow runs on every push to `main` that changes `data/`: it validates every file, builds the site with `scripts/build-data-site.mjs` and deploys it. Repository settings → Pages → Source must be "GitHub Actions", with the custom domain `lankadina.gayanwitharana.com` (DNS: a `lankadina` CNAME to `gayancharith.github.io` at Namecheap).
+- GitHub Pages publishes `data/` together with `manifest-v2.json`, which lists every file and its version, at https://lankadina.gayanwitharana.com/. The `Publish data` workflow runs on every push to `main` that changes `data/`: it validates every file, builds the site with `scripts/build-data-site.mjs` and deploys it. Repository settings → Pages → Source must be "GitHub Actions", with the custom domain `lankadina.gayanwitharana.com` (DNS: a `lankadina` CNAME to `gayancharith.github.io` at Namecheap).
+- `manifest.json` is still published for app versions up to 1.2.0. It lists only `holidays`, `nakath`, `traditional` and `aya-waya` files, because those versions reject the whole manifest if it names any other dataset. Newer versions read `manifest-v2.json` and skip datasets they don't know.
 - The app bundles the same files, each with its own version. On launch and when it returns to the foreground (at most once an hour), it fetches the manifest and downloads only files with a higher version than the phone has.
 - A downloaded file replaces its whole dataset-year in SQLite in one transaction, so removed holidays disappear. Offline or on any error, the app keeps what it has.
 - After an update, notifications are rescheduled. A custom reminder linked to a removed or moved holiday keeps its date and loses the link. A nakath bell reminder is deleted along with its nakath.
