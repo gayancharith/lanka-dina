@@ -4,6 +4,7 @@ import { render, screen, userEvent } from '@testing-library/react-native';
 
 import { MonthGrid, WeekdayHeader } from '@/components/calendar/month-grid';
 import { MonthHeader } from '@/components/calendar/month-header';
+import { TodayHeader } from '@/components/calendar/today-header';
 import { SegmentedControl } from '@/components/segmented-control';
 import { HolidayFilterChips } from '@/components/upcoming/holiday-filter-chips';
 import { getHolidaysInMonth } from '@/data/holidays';
@@ -57,6 +58,15 @@ describe('MonthHeader', () => {
     expect(onPreviousMonth).toHaveBeenCalledTimes(1);
     expect(onNextMonth).toHaveBeenCalledTimes(1);
     expect(screen.getByText('November')).toBeOnTheScreen();
+  });
+});
+
+describe('TodayHeader', () => {
+  it("shows today's weekday and date", async () => {
+    await render(<TodayHeader today={new Date(2026, 11, 9)} locale="en" />);
+
+    expect(screen.getByText('Wednesday')).toBeOnTheScreen();
+    expect(screen.getByText('December 9')).toBeOnTheScreen();
   });
 });
 

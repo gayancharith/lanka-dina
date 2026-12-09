@@ -23,14 +23,14 @@ export function MonthHeader({
   const { t } = useTranslation();
 
   return (
-    <View className="flex-row items-end justify-between px-5 pb-3 pt-7">
-      <View className="gap-0.5">
-        <Text className="text-[13px] font-medium text-text-muted">{year}</Text>
-        <Text className="text-[30px] font-bold tracking-[-0.6px] text-text">
+    <View className="flex-row items-center justify-between pl-3 pr-1">
+      <View className="flex-row items-baseline gap-1.5">
+        <Text className="text-[19px] font-bold tracking-[-0.2px] text-text">
           {monthName}
         </Text>
+        <Text className="text-[19px] font-medium text-text-muted">{year}</Text>
       </View>
-      <View className="flex-row items-center gap-1">
+      <View className="flex-row items-center">
         {onToday && (
           <Pressable
             accessibilityRole="button"
@@ -75,7 +75,7 @@ function MonthNavButton({ label, symbol, onPress }: MonthNavButtonProps) {
     >
       <SymbolView
         name={{ ios: `chevron.${symbol}`, android: `chevron_${symbol}` }}
-        size={22}
+        size={20}
         tintColor={colors["text-secondary"]}
       />
     </Pressable>

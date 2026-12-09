@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { HolidayLegend } from '@/components/calendar/holiday-legend';
 import { getMonthGridHeight, MonthGrid, WeekdayHeader } from '@/components/calendar/month-grid';
 import { MonthHeader } from '@/components/calendar/month-header';
 import { MonthHolidayList } from '@/components/calendar/month-holiday-list';
 import { MonthPager } from '@/components/calendar/month-pager';
+import { TodayHeader } from '@/components/calendar/today-header';
 import { AdBanner } from '@/components/ads/ad-banner';
 import { DataScope } from '@/components/data-scope';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
@@ -35,29 +37,32 @@ function CalendarContent() {
 
   return (
     <ScreenScrollView footer={<AdBanner />}>
-      <MonthHeader
-        year={visibleMonth.year}
-        monthName={getMonthName(visibleMonth, locale)}
-        onPreviousMonth={() => showMonth(-1)}
-        onNextMonth={() => showMonth(1)}
-        onToday={isThisMonth ? undefined : () => setVisibleMonth(thisMonth)}
-      />
-      <WeekdayHeader weekStartsOn={weekStartsOn} locale={locale} />
-      <MonthPager
-        month={visibleMonth}
-        height={getMonthGridHeight(visibleMonth, weekStartsOn)}
-        onMonthChange={setVisibleMonth}
-        renderMonth={(month) => (
-          <MonthGrid
-            yearMonth={month}
-            weekStartsOn={weekStartsOn}
-            today={today}
-            holidays={getHolidaysInMonth(month, locale)}
-            locale={locale}
-          />
-        )}
-      />
-      <HolidayLegend />
+      <TodayHeader today={today} locale={locale} />
+      <View className="mx-4 gap-1 overflow-hidden rounded-[26px] border border-border bg-surface px-2.5 pb-3 pt-1.5">
+        <MonthHeader
+          year={visibleMonth.year}
+          monthName={getMonthName(visibleMonth, locale)}
+          onPreviousMonth={() => showMonth(-1)}
+          onNextMonth={() => showMonth(1)}
+          onToday={isThisMonth ? undefined : () => setVisibleMonth(thisMonth)}
+        />
+        <WeekdayHeader weekStartsOn={weekStartsOn} locale={locale} />
+        <MonthPager
+          month={visibleMonth}
+          height={getMonthGridHeight(visibleMonth, weekStartsOn)}
+          onMonthChange={setVisibleMonth}
+          renderMonth={(month) => (
+            <MonthGrid
+              yearMonth={month}
+              weekStartsOn={weekStartsOn}
+              today={today}
+              holidays={getHolidaysInMonth(month, locale)}
+              locale={locale}
+            />
+          )}
+        />
+        <HolidayLegend />
+      </View>
       <MonthHolidayList holidays={getHolidaysInMonth(visibleMonth, locale)} />
     </ScreenScrollView>
   );
