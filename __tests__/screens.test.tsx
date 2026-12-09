@@ -103,6 +103,15 @@ describe('Calendar screen', () => {
     expect(screen.getByText('Wednesday')).toBeOnTheScreen();
   });
 
+  it('shows the calendar with December snow falling in the header', async () => {
+    jest.setSystemTime(new Date(2026, 11, 10, 9, 0));
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
+    await act(async () => jest.advanceTimersByTime(10_000));
+
+    expect(screen.getByRole('header', { name: 'December 10' })).toBeOnTheScreen();
+    expect(screen.getByText('Christmas Day')).toBeOnTheScreen();
+  });
+
   it('pages to the next month', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/' });
@@ -295,6 +304,20 @@ describe('Settings screen', () => {
     expect(openURL).toHaveBeenCalledWith(
       'https://lankadina.gayanwitharana.com/privacy.html',
     );
+  });
+
+  it('turns seasonal effects off and on', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/settings' });
+    const seasonalEffects = () => screen.getByRole('switch', { name: 'Seasonal effects' });
+
+    expect(seasonalEffects()).toBeChecked();
+    await act(() => fireEvent(seasonalEffects(), 'valueChange', false));
+    expect(seasonalEffects()).not.toBeChecked();
+    expect(loadSettings().seasonalEffects).toBe(false);
+
+    await act(() => fireEvent(seasonalEffects(), 'valueChange', true));
+    expect(seasonalEffects()).toBeChecked();
+    expect(loadSettings().seasonalEffects).toBe(true);
   });
 
   it('saves the chosen week start', async () => {

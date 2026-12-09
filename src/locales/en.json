@@ -55,6 +55,7 @@
       "light": "Light",
       "dark": "Dark"
     },
+    "seasonalEffects": "Seasonal effects",
     "app": "App",
     "notifications": "Notifications",
     "removeAds": "Remove ads",

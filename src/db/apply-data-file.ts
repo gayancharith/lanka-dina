@@ -5,17 +5,26 @@ import type {
   DataFile,
   HolidayFile,
   NakathFile,
+  ThemesFile,
   TraditionalFile,
 } from '@/data/data-files';
 import { db } from '@/db/client';
-import { ayaWaya, dataSources, holidays, nakath, reminders, traditionalRules } from '@/db/schema';
+import {
+  ayaWaya,
+  dataSources,
+  holidays,
+  nakath,
+  reminders,
+  seasonalThemes,
+  traditionalRules,
+} from '@/db/schema';
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 export const TIMELESS_YEAR = 0;
 
 export function yearOf(file: DataFile): number {
-  return file.dataset === 'traditional' ? TIMELESS_YEAR : file.year;
+  return file.dataset === 'traditional' || file.dataset === 'themes' ? TIMELESS_YEAR : file.year;
 }
 
 export function getStoredVersion(dataset: DataFile['dataset'], year: number): number {
@@ -34,6 +43,7 @@ export function applyDataFile(file: DataFile): boolean {
     if (file.dataset === 'holidays') replaceHolidays(tx, file);
     else if (file.dataset === 'nakath') replaceNakath(tx, file);
     else if (file.dataset === 'traditional') replaceTraditionalRules(tx, file);
+    else if (file.dataset === 'themes') replaceThemes(tx, file);
     else replaceAyaWaya(tx, file);
     saveDataSource(tx, file);
   });
@@ -94,6 +104,14 @@ function replaceTraditionalRules(tx: Transaction, file: TraditionalFile): void {
   tx.insert(traditionalRules)
     .values(row)
     .onConflictDoUpdate({ target: traditionalRules.id, set: row })
+    .run();
+}
+
+function replaceThemes(tx: Transaction, file: ThemesFile): void {
+  const row = { id: 1, rules: file.items };
+  tx.insert(seasonalThemes)
+    .values(row)
+    .onConflictDoUpdate({ target: seasonalThemes.id, set: row })
     .run();
 }
 

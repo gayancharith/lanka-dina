@@ -1,0 +1,23 @@
+{
+  "dataset": "themes",
+  "version": 1,
+  "source": {
+    "en": "Lankadina"
+  },
+  "retrievedAt": "2026-12-09",
+  "items": [
+    {
+      "id": "vesak-lanterns",
+      "effect": "lanterns",
+      "holiday": "vesak-full-moon-poya-day",
+      "daysBefore": 3,
+      "daysAfter": 3
+    },
+    {
+      "id": "december-snow",
+      "effect": "snow",
+      "from": "12-01",
+      "to": "12-31"
+    }
+  ]
+}

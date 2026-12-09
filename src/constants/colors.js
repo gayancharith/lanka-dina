@@ -18,6 +18,15 @@ const light = {
   'on-poya': '#FFFFFF',
   inverse: '#111827',
   'on-inverse': '#FFFFFF',
+  'season-snow': '#94A3B8',
+  'lantern-blue': '#2563EB',
+  'lantern-yellow': '#FACC15',
+  'lantern-red': '#DC2626',
+  'lantern-white': '#F8FAFC',
+  'lantern-orange': '#F97316',
+  'lantern-string': '#6B7280',
+  'lantern-glow': '#FACC15',
+  'lantern-outline': '#D9DBDF',
 };
 
 const dark = {
@@ -40,6 +49,15 @@ const dark = {
   'on-poya': '#0F1115',
   inverse: '#F3F4F6',
   'on-inverse': '#0F1115',
+  'season-snow': '#E5E7EB',
+  'lantern-blue': '#2563EB',
+  'lantern-yellow': '#FACC15',
+  'lantern-red': '#DC2626',
+  'lantern-white': '#F8FAFC',
+  'lantern-orange': '#F97316',
+  'lantern-string': '#6B7280',
+  'lantern-glow': '#FACC15',
+  'lantern-outline': '#D9DBDF',
 };
 
 module.exports = { light, dark };

@@ -1,6 +1,7 @@
 import { integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 import type { TraditionalRules } from '@/data/traditional-rules';
+import type { ThemeRule } from '@/seasonal/theme-rules';
 
 export const holidays = sqliteTable('holidays', {
   id: text('id').primaryKey(),
@@ -39,6 +40,11 @@ export const traditionalRules = sqliteTable('traditional_rules', {
   rules: text('rules', { mode: 'json' }).$type<TraditionalRules>().notNull(),
 });
 
+export const seasonalThemes = sqliteTable('seasonal_themes', {
+  id: integer('id').primaryKey(),
+  rules: text('rules', { mode: 'json' }).$type<ThemeRule[]>().notNull(),
+});
+
 export const ayaWaya = sqliteTable(
   'aya_waya',
   {
@@ -53,7 +59,9 @@ export const ayaWaya = sqliteTable(
 export const dataSources = sqliteTable(
   'data_sources',
   {
-    dataset: text('dataset', { enum: ['holidays', 'nakath', 'traditional', 'aya-waya'] }).notNull(),
+    dataset: text('dataset', {
+      enum: ['holidays', 'nakath', 'traditional', 'aya-waya', 'themes'],
+    }).notNull(),
     year: integer('year').notNull(),
     version: integer('version').notNull(),
     sourceEn: text('source_en').notNull(),

@@ -12,11 +12,32 @@ const fileNames = fs.readdirSync(dataDirectory).filter((name) => name.endsWith('
 const readDataFile = (name: string): unknown =>
   JSON.parse(fs.readFileSync(path.join(dataDirectory, name), 'utf8'));
 
+function buildSite(): string {
+  const siteDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'lankadina-site-'));
+  execFileSync('node', [path.join(root, 'scripts/build-data-site.mjs'), siteDirectory], {
+    cwd: root,
+  });
+  return siteDirectory;
+}
+
+const readManifest = (siteDirectory: string, name: string) =>
+  parseManifest(JSON.parse(fs.readFileSync(path.join(siteDirectory, name), 'utf8')));
+
 describe('data folder', () => {
   it.each(fileNames)('%s is a valid data file named after its dataset and year', (name) => {
     const file = parseDataFile(readDataFile(name));
-    const year = file.dataset === 'traditional' ? '' : `-${file.year}`;
+    const year = 'year' in file ? `-${file.year}` : '';
     expect(name).toMatch(new RegExp(`^(sample-)?${file.dataset}${year}\\.json$`));
+  });
+
+  it('names every holiday <year>-<slug>, so themes can find a holiday in any year', () => {
+    for (const name of fileNames) {
+      const file = parseDataFile(readDataFile(name));
+      if (file.dataset !== 'holidays') continue;
+      for (const holiday of file.items) {
+        expect(holiday.id).toMatch(new RegExp(`^${holiday.date.slice(0, 4)}-[a-z0-9-]+$`));
+      }
+    }
   });
 
   it('bundles every published file with the app', () => {
@@ -24,15 +45,10 @@ describe('data folder', () => {
     expect(bundledDataFiles).toHaveLength(fileNames.length);
   });
 
-  it('publishes a manifest with each file and its version, and the privacy policy', () => {
-    const siteDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'lankadina-site-'));
-    execFileSync('node', [path.join(root, 'scripts/build-data-site.mjs'), siteDirectory], {
-      cwd: root,
-    });
+  it('publishes every file and its version in manifest-v2, and the privacy policy', () => {
+    const siteDirectory = buildSite();
 
-    const manifest = parseManifest(
-      JSON.parse(fs.readFileSync(path.join(siteDirectory, 'manifest.json'), 'utf8')),
-    );
+    const manifest = readManifest(siteDirectory, 'manifest-v2.json');
     expect(manifest.files.map((entry) => entry.path)).toEqual([...fileNames].sort());
     for (const entry of manifest.files) {
       const published = parseDataFile(
@@ -42,6 +58,18 @@ describe('data folder', () => {
     }
     expect(fs.readFileSync(path.join(siteDirectory, 'privacy.html'), 'utf8')).toContain(
       'Lankadina privacy policy',
+    );
+    fs.rmSync(siteDirectory, { recursive: true });
+  });
+
+  it('keeps manifest.json to the datasets that app versions up to 1.2.0 accept', () => {
+    const siteDirectory = buildSite();
+
+    const { files } = JSON.parse(
+      fs.readFileSync(path.join(siteDirectory, 'manifest.json'), 'utf8'),
+    ) as { files: { dataset: string }[] };
+    expect(new Set(files.map((entry) => entry.dataset))).toEqual(
+      new Set(['holidays', 'nakath', 'traditional']),
     );
     fs.rmSync(siteDirectory, { recursive: true });
   });

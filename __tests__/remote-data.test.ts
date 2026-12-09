@@ -48,7 +48,7 @@ beforeEach(() => {
 
 describe('updateRemoteData', () => {
   it('downloads a newer file from the manifest and applies it', async () => {
-    serve({ 'manifest.json': manifestFor(1), 'holidays-2032.json': holidayFile(1, 'New Year') });
+    serve({ 'manifest-v2.json': manifestFor(1), 'holidays-2032.json': holidayFile(1, 'New Year') });
 
     expect(await updateRemoteData(now)).toBe(true);
     expect(newYearName()).toBe('New Year');
@@ -56,7 +56,7 @@ describe('updateRemoteData', () => {
   });
 
   it('checks at most once an hour', async () => {
-    const fetchMock = serve({ 'manifest.json': manifestFor(1) });
+    const fetchMock = serve({ 'manifest-v2.json': manifestFor(1) });
 
     await updateRemoteData(laterBy(0));
     await updateRemoteData(laterBy(59));
@@ -67,23 +67,23 @@ describe('updateRemoteData', () => {
   });
 
   it('shares one check when launch and foreground ask at the same time', async () => {
-    const fetchMock = serve({ 'manifest.json': manifestFor(1) });
+    const fetchMock = serve({ 'manifest-v2.json': manifestFor(1) });
 
     await Promise.all([updateRemoteData(laterBy(120)), updateRemoteData(laterBy(120))]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('skips files whose version the phone already has', async () => {
-    serve({ 'manifest.json': manifestFor(2), 'holidays-2032.json': holidayFile(2, 'Renamed') });
+    serve({ 'manifest-v2.json': manifestFor(2), 'holidays-2032.json': holidayFile(2, 'Renamed') });
     await updateRemoteData(now);
-    const fetchMock = serve({ 'manifest.json': manifestFor(2) });
+    const fetchMock = serve({ 'manifest-v2.json': manifestFor(2) });
 
     expect(await updateRemoteData(laterBy(60))).toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('ignores an invalid file and keeps the current data', async () => {
-    serve({ 'manifest.json': manifestFor(3), 'holidays-2032.json': { dataset: 'holidays' } });
+    serve({ 'manifest-v2.json': manifestFor(3), 'holidays-2032.json': { dataset: 'holidays' } });
     jest.spyOn(console, 'warn').mockImplementation(() => {});
 
     expect(await updateRemoteData(now)).toBe(false);
@@ -97,5 +97,20 @@ describe('updateRemoteData', () => {
 
     await expect(updateRemoteData(now)).rejects.toThrow('Network request failed');
     expect(newYearName()).toBe('Renamed');
+  });
+
+  it('skips datasets this version of the app does not know', async () => {
+    serve({
+      'manifest-v2.json': {
+        files: [
+          { path: 'comets-2032.json', dataset: 'comets', year: 2032, version: 1 },
+          ...manifestFor(9).files,
+        ],
+      },
+      'holidays-2032.json': holidayFile(9, 'Sinhala and Tamil New Year'),
+    });
+
+    await expect(updateRemoteData(now)).resolves.toBe(true);
+    expect(newYearName()).toBe('Sinhala and Tamil New Year');
   });
 });
