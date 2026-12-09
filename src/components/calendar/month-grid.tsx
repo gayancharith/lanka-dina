@@ -150,7 +150,7 @@ function DayCell({
         {({ pressed }) => (
           <>
             <View
-              className={`h-10 w-10 items-center justify-center rounded-[13px] ${highlightStyle || (pressed ? "bg-subtle" : "")}`}
+              className={`h-10 w-10 items-center justify-center rounded-full ${highlightStyle || (pressed ? "bg-subtle" : "")}`}
             >
               <Text className={`text-[15px] ${dayTextStyle}`}>{day}</Text>
             </View>

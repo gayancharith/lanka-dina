@@ -10,7 +10,7 @@ export function HolidayLegend() {
   return (
     <View className="flex-row flex-wrap gap-x-[18px] gap-y-1.5 px-3 pt-2">
       <View className="flex-row items-center gap-1.5">
-        <View className="h-3 w-3 rounded-[4px] border border-poya bg-poya-fill" />
+        <View className="h-3 w-3 rounded-full border border-poya bg-poya-fill" />
         <Text className="text-xs text-text-secondary">{t('calendar.poyaDay')}</Text>
       </View>
       <View className="flex-row items-center gap-1.5">
@@ -18,7 +18,7 @@ export function HolidayLegend() {
         <Text className="text-xs text-text-secondary">{t('calendar.publicHoliday')}</Text>
       </View>
       <View className="flex-row items-center gap-1.5">
-        <View className="h-3 w-3 rounded-[4px] bg-inverse" />
+        <View className="h-3 w-3 rounded-full bg-inverse" />
         <Text className="text-xs text-text-secondary">{t('calendar.today')}</Text>
       </View>
     </View>
