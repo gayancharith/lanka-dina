@@ -25,6 +25,7 @@ export type DriftingParticlesProps = {
   minSize: number;
   maxSize: number;
   spinDegrees: number;
+  maxOpacity?: number;
 };
 
 type Particle = {
@@ -40,7 +41,7 @@ type Particle = {
 
 function createParticles(
   width: number,
-  { count, colors, minSize, maxSize, spinDegrees }: DriftingParticlesProps,
+  { count, colors, minSize, maxSize, spinDegrees, maxOpacity = 1 }: DriftingParticlesProps,
 ): Particle[] {
   const random = createSeededRandom(7);
   return Array.from({ length: count }, (_, index) => ({
@@ -49,7 +50,7 @@ function createParticles(
     durationMs: (6 + random() * 5) * 1000,
     startProgress: random(),
     drift: Math.round(random() * 30 - 15),
-    opacity: 0.5 + random() * 0.5,
+    opacity: (0.5 + random() * 0.5) * maxOpacity,
     color: colors[index % colors.length],
     spin: (random() > 0.5 ? 1 : -1) * spinDegrees,
   }));

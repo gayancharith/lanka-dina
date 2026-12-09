@@ -115,6 +115,7 @@ const themesFile = z.object({
       z.object({
         ...themeRuleBase,
         holiday: z.union([holidayKey, z.array(holidayKey).min(1)]),
+        litFromNakath: holidayKey.optional(),
         daysBefore: daysAround,
         daysAfter: daysAround,
       }),

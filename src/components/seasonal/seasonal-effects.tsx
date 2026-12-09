@@ -2,6 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState, View } from 'react-native';
 
+import { AvuruduTable } from '@/components/seasonal/avurudu-table';
 import { CrescentAndStars } from '@/components/seasonal/crescent-stars';
 import { DriftingParticles } from '@/components/seasonal/drifting-particles';
 import { EsalaTorches } from '@/components/seasonal/esala-torches';
@@ -27,8 +28,10 @@ function useAppActive(): boolean {
   return active;
 }
 
-export function SeasonalEffects({ date, height }: { date: Date; height: number }) {
-  const display = useSeasonalEffect(date);
+type SeasonalEffectsProps = { now: Date; height: number; widthBesideDate: number };
+
+export function SeasonalEffects({ now, height, widthBesideDate }: SeasonalEffectsProps) {
+  const display = useSeasonalEffect(now);
   const isFocused = useIsFocused();
   const appActive = useAppActive();
 
@@ -42,14 +45,26 @@ export function SeasonalEffects({ date, height }: { date: Date; height: number }
       importantForAccessibility="no-hide-descendants"
       style={{ position: 'absolute', top: 0, left: 0, right: 0, height, overflow: 'hidden' }}
     >
-      <EffectView effect={display.effect} moving={moving} height={height} />
+      <EffectView
+        effect={display.effect}
+        moving={moving}
+        lit={display.lit}
+        height={height}
+        widthBesideDate={widthBesideDate}
+      />
     </View>
   );
 }
 
-type EffectViewProps = { effect: SeasonalEffect; moving: boolean; height: number };
+type EffectViewProps = {
+  effect: SeasonalEffect;
+  moving: boolean;
+  lit: boolean;
+  height: number;
+  widthBesideDate: number;
+};
 
-function EffectView({ effect, moving, height }: EffectViewProps) {
+function EffectView({ effect, moving, lit, height, widthBesideDate }: EffectViewProps) {
   const colors = useThemeColors();
   const falling = { height, running: moving, shape: 'petal' as const, minSize: 6, maxSize: 9 };
 
@@ -74,6 +89,21 @@ function EffectView({ effect, moving, height }: EffectViewProps) {
           colors={[colors['blossom-red'], colors['blossom-coral']]}
           spinDegrees={200}
         />
+      );
+    case 'avurudu-table':
+      return (
+        <>
+          {moving && (
+            <DriftingParticles
+              {...falling}
+              count={6}
+              colors={[colors['blossom-red'], colors['blossom-coral']]}
+              spinDegrees={200}
+              maxOpacity={0.4}
+            />
+          )}
+          <AvuruduTable moving={moving} lit={lit} widthBesideDate={widthBesideDate} />
+        </>
       );
     case 'lotus-petals':
       return (

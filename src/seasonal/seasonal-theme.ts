@@ -1,7 +1,7 @@
-import { and, gte, lte } from 'drizzle-orm';
+import { and, eq, gte, lte } from 'drizzle-orm';
 
 import { db } from '@/db/client';
-import { holidays, seasonalThemes } from '@/db/schema';
+import { dataSources, holidays, nakath, seasonalThemes } from '@/db/schema';
 import {
   MAX_DAYS_AROUND_HOLIDAY,
   SEASONAL_EFFECTS,
@@ -44,12 +44,19 @@ function isInDateRange(date: Date, { from, to }: DateRangeThemeRule): boolean {
   return from <= to ? monthDay >= from && monthDay <= to : monthDay >= from || monthDay <= to;
 }
 
-function pickHolidayEffect(
+type HolidayMatch = {
+  effect: SeasonalEffect;
+  rule: HolidayAnchoredRule;
+  holiday: NearbyHoliday;
+  distance: number;
+};
+
+function pickHolidayMatch(
   rules: ThemeRule[],
   nearbyHolidays: NearbyHoliday[],
   date: Date,
-): SeasonalEffect | null {
-  let closest: { effect: SeasonalEffect; distance: number } | null = null;
+): HolidayMatch | null {
+  let closest: HolidayMatch | null = null;
   for (const rule of rules) {
     if (!isHolidayAnchored(rule) || !isKnownEffect(rule.effect)) continue;
     for (const holiday of nearbyHolidays) {
@@ -57,10 +64,12 @@ function pickHolidayEffect(
       const daysFromHoliday = getDaysBetween(parseIsoDate(holiday.date), date);
       if (daysFromHoliday < -rule.daysBefore || daysFromHoliday > rule.daysAfter) continue;
       const distance = Math.abs(daysFromHoliday);
-      if (!closest || distance < closest.distance) closest = { effect: rule.effect, distance };
+      if (!closest || distance < closest.distance) {
+        closest = { effect: rule.effect, rule, holiday, distance };
+      }
     }
   }
-  return closest?.effect ?? null;
+  return closest;
 }
 
 export function pickSeasonalEffect(
@@ -68,8 +77,8 @@ export function pickSeasonalEffect(
   nearbyHolidays: NearbyHoliday[],
   date: Date,
 ): SeasonalEffect | null {
-  const holidayEffect = pickHolidayEffect(rules, nearbyHolidays, date);
-  if (holidayEffect) return holidayEffect;
+  const holidayMatch = pickHolidayMatch(rules, nearbyHolidays, date);
+  if (holidayMatch) return holidayMatch.effect;
   const dateRangeRule = rules.find(
     (rule) => isDateRangeRule(rule) && isKnownEffect(rule.effect) && isInDateRange(date, rule),
   );
@@ -80,9 +89,8 @@ function shiftDays(date: Date, days: number): string {
   return toIsoDate(new Date(date.getFullYear(), date.getMonth(), date.getDate() + days));
 }
 
-export function getSeasonalEffect(date: Date): SeasonalEffect | null {
-  const rules = db.select().from(seasonalThemes).get()?.rules ?? [];
-  const nearbyHolidays = db
+function getNearbyHolidays(date: Date): NearbyHoliday[] {
+  return db
     .select({ id: holidays.id, date: holidays.date, type: holidays.type })
     .from(holidays)
     .where(
@@ -92,5 +100,52 @@ export function getSeasonalEffect(date: Date): SeasonalEffect | null {
       ),
     )
     .all();
-  return pickSeasonalEffect(rules, nearbyHolidays, date);
+}
+
+function getNakathStart(year: number, key: string): string | undefined {
+  return db
+    .select({ startsAt: nakath.startsAt })
+    .from(nakath)
+    .where(and(eq(nakath.year, year), eq(nakath.key, key)))
+    .get()?.startsAt;
+}
+
+function getCountdownNakathStart(year: number): string | undefined {
+  const countdownKey = db
+    .select({ countdownKey: dataSources.countdownKey })
+    .from(dataSources)
+    .where(and(eq(dataSources.dataset, 'nakath'), eq(dataSources.year, year)))
+    .get()?.countdownKey;
+  return countdownKey ? getNakathStart(year, countdownKey) : undefined;
+}
+
+function toLocalTime(isoDateTime: string): Date {
+  const [isoDate, clockTime = '00:00'] = isoDateTime.split('T');
+  const [hours, minutes] = clockTime.split(':').map(Number);
+  const time = parseIsoDate(isoDate);
+  time.setHours(hours, minutes);
+  return time;
+}
+
+function isLit({ rule, holiday }: HolidayMatch, now: Date): boolean {
+  if (!('litFromNakath' in rule) || !rule.litFromNakath) return true;
+  const year = Number(holiday.date.slice(0, 4));
+  const litFrom =
+    getNakathStart(year, rule.litFromNakath) ?? getCountdownNakathStart(year) ?? holiday.date;
+  return now >= toLocalTime(litFrom);
+}
+
+export type SeasonalTheme = { effect: SeasonalEffect; lit: boolean };
+
+export function getSeasonalTheme(now: Date): SeasonalTheme | null {
+  const rules = db.select().from(seasonalThemes).get()?.rules ?? [];
+  const nearbyHolidays = getNearbyHolidays(now);
+  const holidayMatch = pickHolidayMatch(rules, nearbyHolidays, now);
+  if (holidayMatch) return { effect: holidayMatch.effect, lit: isLit(holidayMatch, now) };
+  const effect = pickSeasonalEffect(rules, nearbyHolidays, now);
+  return effect ? { effect, lit: true } : null;
+}
+
+export function getSeasonalEffect(date: Date): SeasonalEffect | null {
+  return getSeasonalTheme(date)?.effect ?? null;
 }

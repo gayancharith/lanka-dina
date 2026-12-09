@@ -5,6 +5,7 @@ export const SEASONAL_EFFECTS = [
   'lanterns',
   'sun-rays',
   'blossoms',
+  'avurudu-table',
   'lotus-petals',
   'torches',
   'crescent',
@@ -19,7 +20,8 @@ type ThemeRuleBase = { id: string; effect: string };
 
 type DaysAround = { daysBefore: number; daysAfter: number };
 
-export type HolidayThemeRule = ThemeRuleBase & DaysAround & { holiday: string | string[] };
+export type HolidayThemeRule = ThemeRuleBase &
+  DaysAround & { holiday: string | string[]; litFromNakath?: string };
 
 export type HolidayTypeThemeRule = ThemeRuleBase & DaysAround & { holidayType: 'poya' };
 

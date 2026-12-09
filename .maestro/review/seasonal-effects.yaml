@@ -28,8 +28,14 @@ name: Seasonal effects for every theme, in light and dark (screenshots for revie
     file: seasonal-theme.yaml
     env:
       SCHEME: light
-      NAME: blossoms
-      DATE: "2027-04-14"
+      NAME: avurudu-before-nakath
+      DATE: "2027-04-05T10:00"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: avurudu-after-nakath
+      DATE: "2027-04-14T19:00"
 - runFlow:
     file: seasonal-theme.yaml
     env:
@@ -93,8 +99,14 @@ name: Seasonal effects for every theme, in light and dark (screenshots for revie
     file: seasonal-theme.yaml
     env:
       SCHEME: dark
-      NAME: blossoms
-      DATE: "2027-04-14"
+      NAME: avurudu-before-nakath
+      DATE: "2027-04-05T10:00"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: avurudu-after-nakath
+      DATE: "2027-04-14T19:00"
 - runFlow:
     file: seasonal-theme.yaml
     env:

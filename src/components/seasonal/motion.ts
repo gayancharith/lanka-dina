@@ -44,6 +44,30 @@ export function useOscillation(
   return value;
 }
 
+export function useLoop(moving: boolean, periodMs: number, start: number, still: number) {
+  const progress = useSharedValue(start);
+
+  useEffect(() => {
+    if (!moving) {
+      progress.set(still);
+      return;
+    }
+    const linear = (durationMs: number) => ({ duration: durationMs, easing: Easing.linear });
+    progress.set(
+      withSequence(
+        withTiming(1, linear((1 - progress.get()) * periodMs)),
+        withRepeat(
+          withSequence(withTiming(0, { duration: 0 }), withTiming(1, linear(periodMs))),
+          -1,
+        ),
+      ),
+    );
+    return () => cancelAnimation(progress);
+  }, [moving, progress, periodMs, still]);
+
+  return progress;
+}
+
 export function useSpin(moving: boolean, periodMs: number): SharedValue<number> {
   const turn = useSharedValue(0);
 

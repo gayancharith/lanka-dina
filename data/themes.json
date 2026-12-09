@@ -1,6 +1,6 @@
 {
   "dataset": "themes",
-  "version": 3,
+  "version": 4,
   "source": {
     "en": "Lankadina"
   },
@@ -31,9 +31,10 @@
       "daysAfter": 3
     },
     {
-      "id": "avurudu-blossoms",
-      "effect": "blossoms",
+      "id": "avurudu-table",
+      "effect": "avurudu-table",
       "holiday": "sinhala-tamil-new-year-day",
+      "litFromNakath": "lighting-the-hearth",
       "daysBefore": 13,
       "daysAfter": 3
     },

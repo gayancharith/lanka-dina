@@ -8,12 +8,13 @@ import { getMonthGridHeight, MonthGrid, WeekdayHeader } from '@/components/calen
 import { MonthHeader } from '@/components/calendar/month-header';
 import { MonthHolidayList } from '@/components/calendar/month-holiday-list';
 import { MonthPager } from '@/components/calendar/month-pager';
-import { TodayHeader } from '@/components/calendar/today-header';
+import { TODAY_HEADER_PADDING, TodayHeader } from '@/components/calendar/today-header';
 import { AdBanner } from '@/components/ads/ad-banner';
 import { DataScope } from '@/components/data-scope';
 import { SeasonalEffects } from '@/components/seasonal/seasonal-effects';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { getHolidaysInMonth } from '@/data/holidays';
+import { useNow } from '@/hooks/use-now';
 import { useToday } from '@/hooks/use-today';
 import { useDevClockOffset } from '@/read-aloud/use-dev-clock-offset';
 import { useSettings } from '@/settings/settings-context';
@@ -33,8 +34,10 @@ function CalendarContent() {
   const { weekStartsOn } = useSettings();
   const today = useToday();
   const { now } = useLocalSearchParams();
-  const themeDate = new Date(today.getTime() + useDevClockOffset(now));
-  const [headerHeight, setHeaderHeight] = useState(0);
+  const themeTime = new Date(useNow().getTime() + useDevClockOffset(now));
+  const [header, setHeader] = useState({ width: 0, height: 0 });
+  const [dateWidth, setDateWidth] = useState(0);
+  const widthBesideDate = header.width - TODAY_HEADER_PADDING - dateWidth;
   const thisMonth = { year: today.getFullYear(), monthIndex: today.getMonth() };
   const [visibleMonth, setVisibleMonth] = useState<YearMonth>(thisMonth);
   const isThisMonth = monthsBetween(thisMonth, visibleMonth) === 0;
@@ -43,10 +46,14 @@ function CalendarContent() {
 
   return (
     <ScreenScrollView footer={<AdBanner />}>
-      <View onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
-        <SeasonalEffects date={themeDate} height={headerHeight} />
+      <View
+        onLayout={({ nativeEvent: { layout } }) =>
+          setHeader({ width: layout.width, height: layout.height })
+        }
+      >
+        <SeasonalEffects now={themeTime} height={header.height} widthBesideDate={widthBesideDate} />
         <View className="z-10">
-          <TodayHeader today={today} locale={locale} />
+          <TodayHeader today={today} locale={locale} onDateWidth={setDateWidth} />
         </View>
       </View>
       <View className="mx-4 gap-1 overflow-hidden rounded-[26px] border border-border bg-surface px-2.5 pb-3 pt-1.5">

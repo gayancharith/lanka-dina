@@ -3,7 +3,7 @@ import Storage from 'expo-sqlite/kv-store';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-import { getSeasonalEffect, pickSeasonalEffect } from '@/seasonal/seasonal-theme';
+import { getSeasonalEffect, getSeasonalTheme, pickSeasonalEffect } from '@/seasonal/seasonal-theme';
 import type { ThemeRule } from '@/seasonal/theme-rules';
 import { useSeasonalEffect } from '@/seasonal/use-seasonal-effect';
 import { SettingsProvider } from '@/settings/settings-context';
@@ -33,11 +33,15 @@ describe('getSeasonalEffect, from the bundled holidays and themes', () => {
       'lanterns',
     ],
     ['the Thai Pongal sun', day(2027, 1, 15), 'sun-rays'],
-    ['Avurudu blossoms from April 1', day(2027, 4, 1), 'blossoms'],
-    ['Avurudu blossoms until 3 days after the New Year', day(2027, 4, 17), 'blossoms'],
+    ['the Avurudu table from April 1', day(2027, 4, 1), 'avurudu-table'],
+    ['the Avurudu table until 3 days after the New Year', day(2027, 4, 17), 'avurudu-table'],
     ['nothing on April 18', day(2027, 4, 18), null],
     ['nothing on March 31', day(2027, 3, 31), null],
-    ['the Poya moon over the blossoms on Bak Poya, April 1, 2026', day(2026, 4, 1), 'full-moon'],
+    [
+      'the Poya moon over the Avurudu table on Bak Poya, April 1, 2026',
+      day(2026, 4, 1),
+      'full-moon',
+    ],
     ['Poson lotus petals', day(2027, 6, 17), 'lotus-petals'],
     ['Esala torches', day(2027, 7, 20), 'torches'],
     ['the Ramazan crescent under the 2026 spelling id-ul-fitre', day(2026, 3, 22), 'crescent'],
@@ -52,6 +56,23 @@ describe('getSeasonalEffect, from the bundled holidays and themes', () => {
     ['nothing on Good Friday', day(2027, 3, 26), null],
   ])('%s', (_, date, effect) => {
     expect(getSeasonalEffect(date)).toBe(effect);
+  });
+});
+
+describe('the Avurudu milk pot', () => {
+  const at = (year: number, month: number, date: number, hours: number, minutes: number) =>
+    new Date(year, month - 1, date, hours, minutes);
+
+  it('stays calm until the hearth-lighting nakath, then boils over for the rest of the window', () => {
+    expect(getSeasonalTheme(at(2027, 4, 5, 10, 0))?.lit).toBe(false);
+    expect(getSeasonalTheme(at(2027, 4, 14, 18, 17))?.lit).toBe(false);
+    expect(getSeasonalTheme(at(2027, 4, 14, 18, 18))?.lit).toBe(true);
+    expect(getSeasonalTheme(at(2027, 4, 17, 9, 0))?.lit).toBe(true);
+  });
+
+  it('boils over from New Year day in a year without nakath data', () => {
+    expect(getSeasonalTheme(at(2026, 4, 13, 23, 59))?.lit).toBe(false);
+    expect(getSeasonalTheme(at(2026, 4, 14, 0, 0))?.lit).toBe(true);
   });
 });
 
@@ -148,7 +169,9 @@ describe('useSeasonalEffect', () => {
     reduceMotion(false);
     const { result } = await renderHook(() => useSeasonalEffect(day(2027, 5, 19)), { wrapper });
 
-    await waitFor(() => expect(result.current).toEqual({ effect: 'lanterns', moving: true }));
+    await waitFor(() =>
+      expect(result.current).toEqual({ effect: 'lanterns', moving: true, lit: true }),
+    );
   });
 
   it('keeps the lanterns still and hides the snow when Reduce motion is on', async () => {
@@ -157,7 +180,7 @@ describe('useSeasonalEffect', () => {
     const snow = await renderHook(() => useSeasonalEffect(day(2026, 12, 10)), { wrapper });
 
     await waitFor(() =>
-      expect(lanterns.result.current).toEqual({ effect: 'lanterns', moving: false }),
+      expect(lanterns.result.current).toEqual({ effect: 'lanterns', moving: false, lit: true }),
     );
     expect(snow.result.current).toBeNull();
   });
