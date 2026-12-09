@@ -1,6 +1,6 @@
 {
   "dataset": "themes",
-  "version": 2,
+  "version": 3,
   "source": {
     "en": "Lankadina"
   },
@@ -34,8 +34,8 @@
       "id": "avurudu-blossoms",
       "effect": "blossoms",
       "holiday": "sinhala-tamil-new-year-day",
-      "daysBefore": 1,
-      "daysAfter": 1
+      "daysBefore": 13,
+      "daysAfter": 3
     },
     {
       "id": "thai-pongal-sun",
