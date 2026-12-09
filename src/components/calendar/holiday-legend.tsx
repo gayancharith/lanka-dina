@@ -8,14 +8,18 @@ export function HolidayLegend() {
   const { t } = useTranslation();
 
   return (
-    <View className="flex-row gap-5 px-6 pb-1 pt-3">
+    <View className="flex-row flex-wrap gap-x-[18px] gap-y-1.5 px-3 pt-2">
       <View className="flex-row items-center gap-1.5">
-        <HolidayDot type="public" size="medium" />
+        <View className="h-3 w-3 rounded-full border border-poya bg-poya-fill" />
+        <Text className="text-xs text-text-secondary">{t('calendar.poyaDay')}</Text>
+      </View>
+      <View className="flex-row items-center gap-1.5">
+        <HolidayDot type="public" size="small" />
         <Text className="text-xs text-text-secondary">{t('calendar.publicHoliday')}</Text>
       </View>
       <View className="flex-row items-center gap-1.5">
-        <HolidayDot type="poya" size="medium" />
-        <Text className="text-xs text-text-secondary">{t('calendar.poyaDay')}</Text>
+        <View className="h-3 w-3 rounded-full bg-inverse" />
+        <Text className="text-xs text-text-secondary">{t('calendar.today')}</Text>
       </View>
     </View>
   );

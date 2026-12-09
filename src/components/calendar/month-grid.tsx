@@ -19,6 +19,7 @@ import {
 
 const DAY_ROW_HEIGHT = 48;
 const DAY_ROW_GAP = 4;
+const SUNDAY = 0;
 
 export function getMonthGridHeight(
   yearMonth: YearMonth,
@@ -35,11 +36,15 @@ type WeekdayHeaderProps = {
 
 export function WeekdayHeader({ weekStartsOn, locale }: WeekdayHeaderProps) {
   return (
-    <View className="flex-row px-3">
+    <View className="flex-row">
       {getWeekdayLabels(weekStartsOn, locale).map((label, position) => (
         <Text
           key={position}
-          className="flex-1 py-2 text-center text-xs font-semibold text-text-muted"
+          className={`flex-1 py-2 text-center text-xs font-semibold ${
+            (weekStartsOn + position) % 7 === SUNDAY
+              ? "text-sunday"
+              : "text-text-muted"
+          }`}
         >
           {label}
         </Text>
@@ -67,7 +72,7 @@ export function MonthGrid({
   const holidayTypeByDay = getDotTypeByDay(holidays);
 
   return (
-    <View className="px-3">
+    <View>
       <View style={{ rowGap: DAY_ROW_GAP }}>
         {weeks.map((week, weekPosition) => (
           <View key={weekPosition} className="flex-row">
@@ -90,10 +95,6 @@ export function MonthGrid({
   );
 }
 
-const dayTextColorByHolidayType: Record<HolidayType, string> = {
-  public: "font-bold text-holiday",
-  poya: "font-bold text-poya",
-};
 
 type DayCellProps = {
   yearMonth: YearMonth;
@@ -119,11 +120,22 @@ function DayCell({
     month: "long",
     day: "numeric",
   }).format(date);
+  const isPoya = holidayType === "poya";
+  const isSunday = date.getDay() === SUNDAY;
   const dayTextStyle = isToday
     ? "font-bold text-on-inverse"
-    : holidayType
-      ? dayTextColorByHolidayType[holidayType]
-      : "font-medium text-text";
+    : isPoya
+      ? "font-bold text-on-poya-fill"
+      : holidayType === "public"
+        ? "font-bold text-holiday"
+        : isSunday
+          ? "font-medium text-sunday"
+          : "font-medium text-text";
+  const highlightStyle = isToday
+    ? `bg-inverse ${isPoya ? "border-2 border-poya" : ""}`
+    : isPoya
+      ? "bg-poya-fill"
+      : "";
 
   return (
     <Link
@@ -132,18 +144,18 @@ function DayCell({
     >
       <Pressable
         accessibilityLabel={dateLabel}
-        className="flex-1 items-center justify-center gap-[3px]"
+        className="flex-1 items-center justify-center gap-[2px]"
         style={{ height: DAY_ROW_HEIGHT }}
       >
         {({ pressed }) => (
           <>
             <View
-              className={`h-[34px] w-[34px] items-center justify-center rounded-full ${isToday ? "bg-inverse" : pressed ? "bg-subtle" : ""}`}
+              className={`h-10 w-10 items-center justify-center rounded-full ${highlightStyle || (pressed ? "bg-subtle" : "")}`}
             >
               <Text className={`text-[15px] ${dayTextStyle}`}>{day}</Text>
             </View>
-            {holidayType ? (
-              <HolidayDot type={holidayType} size="small" />
+            {holidayType === "public" ? (
+              <HolidayDot type="public" size="small" />
             ) : (
               <View className="h-[5px] w-[5px]" />
             )}
