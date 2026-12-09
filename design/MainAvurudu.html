@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lankadina Avurudu table</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#111827}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;background:#F5F6F8}
+.fx{position:absolute;top:0;left:0;right:0;height:95px;overflow:hidden;pointer-events:none}
+.scene{position:absolute;right:8px;top:6px}
+header{position:relative;padding:30px 20px 16px 24px}
+header span{display:block;font-size:13px;font-weight:500;color:#6B7280}
+header h1{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.5px}
+.card{margin:0 16px;border:1px solid #E5E7EB;background:#FFFFFF;border-radius:26px;padding:14px 10px 12px}
+.month{display:flex;justify-content:space-between;padding:4px 12px 8px;font-size:20px;font-weight:700}
+.month em{font-style:normal;font-weight:400;color:#6B7280}
+.week,.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.week span{font-size:12px;font-weight:600;padding:6px 0}
+.cell{height:52px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.num{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.dot{width:5px;height:5px;border-radius:3px}
+.petal{position:absolute;top:0;width:7px;height:10px;border-radius:7px 2px 7px 2px;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-12px) rotate(0);opacity:0}12%{opacity:var(--op)}70%{opacity:var(--op)}100%{transform:translate(var(--dx),95px) rotate(200deg);opacity:0}}
+@keyframes flicker{0%,100%{transform:scaleY(.86);opacity:.82}50%{transform:scaleY(1.08);opacity:1}}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}30%{opacity:.8}100%{transform:translateY(-8px);opacity:0}}
+@keyframes swell{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .9s ease-in-out infinite}
+.steam{animation:steam 3.2s ease-in-out infinite}
+.foam{transform-box:fill-box;transform-origin:50% 100%;animation:swell 2.6s ease-in-out infinite}
+.glow{filter:drop-shadow(0 0 5px rgba(250,204,21,0.4))}
+@media (prefers-reduced-motion: reduce){.fx *{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="fx" aria-hidden="true">
+    <span class="petal" style="left:30px;background:#DC2626;--dx:10px;--op:0.35;animation-duration:9s;animation-delay:-2s"></span><span class="petal" style="left:95px;background:#F97316;--dx:-8px;--op:0.3;animation-duration:11s;animation-delay:-6s"></span><span class="petal" style="left:150px;background:#DC2626;--dx:12px;--op:0.3;animation-duration:8s;animation-delay:-4s"></span><span class="petal" style="left:215px;background:#F97316;--dx:-10px;--op:0.25;animation-duration:10s;animation-delay:-1s"></span><span class="petal" style="left:300px;background:#DC2626;--dx:6px;--op:0.3;animation-duration:12s;animation-delay:-8s"></span><span class="petal" style="left:355px;background:#F97316;--dx:-6px;--op:0.3;animation-duration:9s;animation-delay:-5s"></span>
+    <svg class="scene" width="177" height="86" viewBox="0 0 214 104">
+      <!-- banana leaf with kavili: konda kavum, kokis, aluwa -->
+      <path d="M2 93 Q50 84 100 93 Q50 100 2 93 Z" fill="#15803D"/>
+      <path d="M6 93 Q50 90 96 93" stroke="#166534" stroke-width="1" fill="none"/>
+      <g>
+        <circle cx="22" cy="66" r="5.5" fill="#92400E"/>
+        <path d="M7 91 Q7 70 22 70 Q37 70 37 91 Z" fill="#A16207"/>
+        <path d="M12 84 Q13 75 20 73" stroke="#D97706" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>
+      </g>
+      <g fill="none" stroke="#D97706" stroke-width="2.4">
+        <circle cx="54" cy="77" r="3"/>
+        <circle cx="54" cy="67.5" r="4.4"/><circle cx="60.7" cy="70.3" r="4.4"/><circle cx="63.5" cy="77" r="4.4"/>
+        <circle cx="60.7" cy="83.7" r="4.4"/><circle cx="54" cy="86.5" r="4.4"/><circle cx="47.3" cy="83.7" r="4.4"/>
+        <circle cx="44.5" cy="77" r="4.4"/><circle cx="47.3" cy="70.3" r="4.4"/>
+      </g>
+      <g>
+        <path d="M84 65 L97 78 L84 91 L71 78 Z" fill="#FDE9B0" stroke="#D6A93B" stroke-width="1.5" stroke-linejoin="round"/>
+        <ellipse cx="84" cy="78" rx="3.4" ry="2" fill="#D6A93B" transform="rotate(-30 84 78)"/>
+      </g>
+      <!-- kiri ithirima: clay pot on a hearth, milk boiling over -->
+      <g class="glow">
+        <path class="flame" d="M121 96 Q114 88 120 80 Q126 88 121 96 Z" fill="#F97316"/>
+        <path class="flame" style="animation-delay:-.4s" d="M161 96 Q154 87 160 78 Q167 88 161 96 Z" fill="#F97316"/>
+        <path class="flame" style="animation-delay:-.2s" d="M141 98 Q136 92 141 86 Q146 92 141 98 Z" fill="#FACC15"/>
+      </g>
+      <rect x="110" y="94" width="14" height="8" rx="3" fill="#9CA3AF"/>
+      <rect x="158" y="94" width="14" height="8" rx="3" fill="#9CA3AF"/>
+      <ellipse cx="141" cy="73" rx="25" ry="20" fill="#B45309"/>
+      <path d="M121 66 Q141 60 161 66" stroke="#92400E" stroke-width="1.5" fill="none" opacity=".6"/>
+      <rect x="128" y="48" width="26" height="9" fill="#B45309"/>
+      <ellipse cx="141" cy="48" rx="16" ry="4.5" fill="#92400E"/>
+      <g class="foam" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1">
+        <path d="M125 49 Q125 36 141 36 Q157 36 157 49 Q141 53 125 49 Z"/>
+        <path d="M126 48 q-3 9 -1 16 q2 3 4 0 q1 -8 1 -15 Z"/>
+        <path d="M152 48 q0 7 1 11 q2 3 4 0 q1 -6 -1 -11 Z"/>
+      </g>
+      <g fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round">
+        <path class="steam" d="M132 30 q-4 -5 0 -10 q4 -5 0 -10"/>
+        <path class="steam" style="animation-delay:-1.1s" d="M141 28 q-4 -5 0 -10 q4 -5 0 -10"/>
+        <path class="steam" style="animation-delay:-2.2s" d="M150 30 q-4 -5 0 -10 q4 -5 0 -10"/>
+      </g>
+      <!-- pol thel pahana: brass oil lamp -->
+      <ellipse cx="196" cy="99" rx="11" ry="3.5" fill="#A16207"/>
+      <rect x="194" y="68" width="4" height="31" fill="#CA8A04"/>
+      <circle cx="196" cy="82" r="3.5" fill="#CA8A04"/>
+      <path d="M185 62 Q196 74 207 62 Z" fill="#CA8A04"/>
+      <g class="glow"><path class="flame" style="animation-delay:-.3s" d="M196 62 Q190 54 196 44 Q202 54 196 62 Z" fill="#F97316"/>
+      <path class="flame" style="animation-delay:-.3s" d="M196 61 Q193 56 196 51 Q199 56 196 61 Z" fill="#FACC15"/></g>
+    </svg>
+  </div>
+  <header><span>Wednesday</span><h1>April 14</h1></header>
+  <div class="card">
+    <div class="month"><div>April <em>2027</em></div><div style="color:#6B7280">‹ &nbsp; ›</div></div>
+    <div class="week"><span style="color:#DC2626">S</span><span style="color:#6B7280">M</span><span style="color:#6B7280">T</span><span style="color:#6B7280">W</span><span style="color:#6B7280">T</span><span style="color:#6B7280">F</span><span style="color:#6B7280">S</span></div>
+    <div class="grid"><div class="cell"><span class="num" style="font-weight:500;color:#DC2626"></span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827"></span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827"></span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827"></span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">1</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">2</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">3</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#DC2626">4</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">5</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">6</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">7</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">8</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">9</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">10</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#DC2626">11</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">12</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:700;color:#1D4ED8">13</span><span class="dot" style="background:#1D4ED8"></span></div><div class="cell"><span class="num" style="font-weight:700;color:#FFFFFF;background:#111827">14</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">15</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">16</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">17</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#DC2626">18</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">19</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:700;color:#111827;background:#FACC15">20</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">21</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">22</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">23</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">24</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#DC2626">25</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">26</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">27</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">28</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">29</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827">30</span><span class="dot" style="background:transparent"></span></div><div class="cell"><span class="num" style="font-weight:500;color:#111827"></span><span class="dot" style="background:transparent"></span></div></div>
+  </div>
+</div>
+</body>
+</html>

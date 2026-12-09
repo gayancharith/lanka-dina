@@ -1,0 +1,164 @@
+appId: com.gayanwitharana.lankadina
+name: Seasonal effects for every theme, in light and dark (screenshots for review)
+---
+- runFlow:
+    file: ../subflows/open-route.yaml
+    env:
+      ROUTE: settings
+- tapOn: Light
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: snow
+      DATE: "2026-12-10"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: lanterns
+      DATE: "2027-05-19"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: pongal-sun
+      DATE: "2027-01-15"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: avurudu-before-nakath
+      DATE: "2027-04-05T10:00"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: avurudu-after-nakath
+      DATE: "2027-04-14T19:00"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: lotus
+      DATE: "2027-06-18"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: torches
+      DATE: "2027-07-18"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: crescent
+      DATE: "2027-03-10"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: lamps
+      DATE: "2027-10-28"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: bunting
+      DATE: "2027-02-04"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: light
+      NAME: poya-moon
+      DATE: "2027-02-20"
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
+- tapOn: Dark
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: snow
+      DATE: "2026-12-10"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: lanterns
+      DATE: "2027-05-19"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: pongal-sun
+      DATE: "2027-01-15"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: avurudu-before-nakath
+      DATE: "2027-04-05T10:00"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: avurudu-after-nakath
+      DATE: "2027-04-14T19:00"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: lotus
+      DATE: "2027-06-18"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: torches
+      DATE: "2027-07-18"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: crescent
+      DATE: "2027-03-10"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: lamps
+      DATE: "2027-10-28"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: bunting
+      DATE: "2027-02-04"
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: poya-moon
+      DATE: "2027-02-20"
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
+- tapOn: Seasonal effects
+- assertVisible:
+    text: Seasonal effects
+- runFlow:
+    file: seasonal-theme.yaml
+    env:
+      SCHEME: dark
+      NAME: switched-off
+      DATE: "2027-05-19"
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
+- tapOn: Seasonal effects
+- tapOn: System

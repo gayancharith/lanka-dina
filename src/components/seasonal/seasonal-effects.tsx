@@ -2,8 +2,17 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState, View } from 'react-native';
 
-import { Snowfall } from '@/components/seasonal/snowfall';
+import { AvuruduTable } from '@/components/seasonal/avurudu-table';
+import { CrescentAndStars } from '@/components/seasonal/crescent-stars';
+import { DriftingParticles } from '@/components/seasonal/drifting-particles';
+import { EsalaTorches } from '@/components/seasonal/esala-torches';
+import { IndependenceBunting } from '@/components/seasonal/independence-bunting';
+import { OilLamps } from '@/components/seasonal/oil-lamps';
+import { PongalSun } from '@/components/seasonal/pongal-sun';
+import { PoyaMoon } from '@/components/seasonal/poya-moon';
 import { VesakLanterns } from '@/components/seasonal/vesak-lanterns';
+import { useThemeColors } from '@/hooks/use-theme-colors';
+import type { SeasonalEffect } from '@/seasonal/theme-rules';
 import { useSeasonalEffect } from '@/seasonal/use-seasonal-effect';
 
 function useAppActive(): boolean {
@@ -19,8 +28,10 @@ function useAppActive(): boolean {
   return active;
 }
 
-export function SeasonalEffects({ date, height }: { date: Date; height: number }) {
-  const display = useSeasonalEffect(date);
+type SeasonalEffectsProps = { now: Date; height: number; widthBesideDate: number };
+
+export function SeasonalEffects({ now, height, widthBesideDate }: SeasonalEffectsProps) {
+  const display = useSeasonalEffect(now);
   const isFocused = useIsFocused();
   const appActive = useAppActive();
 
@@ -34,11 +45,88 @@ export function SeasonalEffects({ date, height }: { date: Date; height: number }
       importantForAccessibility="no-hide-descendants"
       style={{ position: 'absolute', top: 0, left: 0, right: 0, height, overflow: 'hidden' }}
     >
-      {display.effect === 'snow' ? (
-        <Snowfall height={height} running={moving} />
-      ) : (
-        <VesakLanterns moving={moving} />
-      )}
+      <EffectView
+        effect={display.effect}
+        moving={moving}
+        lit={display.lit}
+        height={height}
+        widthBesideDate={widthBesideDate}
+      />
     </View>
   );
+}
+
+type EffectViewProps = {
+  effect: SeasonalEffect;
+  moving: boolean;
+  lit: boolean;
+  height: number;
+  widthBesideDate: number;
+};
+
+function EffectView({ effect, moving, lit, height, widthBesideDate }: EffectViewProps) {
+  const colors = useThemeColors();
+  const falling = { height, running: moving, shape: 'petal' as const, minSize: 6, maxSize: 9 };
+
+  switch (effect) {
+    case 'snow':
+      return (
+        <DriftingParticles
+          {...falling}
+          count={18}
+          colors={[colors['season-snow']]}
+          shape="dot"
+          minSize={3}
+          maxSize={7}
+          spinDegrees={0}
+        />
+      );
+    case 'blossoms':
+      return (
+        <DriftingParticles
+          {...falling}
+          count={12}
+          colors={[colors['blossom-red'], colors['blossom-coral']]}
+          spinDegrees={200}
+        />
+      );
+    case 'avurudu-table':
+      return (
+        <>
+          {moving && (
+            <DriftingParticles
+              {...falling}
+              count={6}
+              colors={[colors['blossom-red'], colors['blossom-coral']]}
+              spinDegrees={200}
+              maxOpacity={0.4}
+            />
+          )}
+          <AvuruduTable moving={moving} lit={lit} widthBesideDate={widthBesideDate} />
+        </>
+      );
+    case 'lotus-petals':
+      return (
+        <DriftingParticles
+          {...falling}
+          count={12}
+          colors={[colors['lotus-pink'], colors['lotus-blush']]}
+          spinDegrees={120}
+        />
+      );
+    case 'lanterns':
+      return <VesakLanterns moving={moving} />;
+    case 'sun-rays':
+      return <PongalSun moving={moving} />;
+    case 'torches':
+      return <EsalaTorches moving={moving} />;
+    case 'crescent':
+      return <CrescentAndStars moving={moving} />;
+    case 'oil-lamps':
+      return <OilLamps moving={moving} />;
+    case 'bunting':
+      return <IndependenceBunting moving={moving} />;
+    case 'full-moon':
+      return <PoyaMoon moving={moving} />;
+  }
 }
