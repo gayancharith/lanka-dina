@@ -1,0 +1,4 @@
+appId: com.gayanwitharana.lankadina
+name: Restore the emulator after the store video
+---
+- setAirplaneMode: disabled
