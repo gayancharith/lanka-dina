@@ -112,6 +112,13 @@ describe('Calendar screen', () => {
     expect(screen.getByText('Christmas Day')).toBeOnTheScreen();
   });
 
+  it('follows the dev date link, so store screenshots can show any festival day', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/?now=2027-04-14T19:00' });
+
+    expect(screen.getByRole('header', { name: 'April 14' })).toBeOnTheScreen();
+    expect(screen.getByText('April')).toBeOnTheScreen();
+  });
+
   it('pages to the next month', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/' });

@@ -1,0 +1,10 @@
+appId: com.gayanwitharana.lankadina
+---
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: ${LINK}
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../subflows/assert-no-errors.yaml
+- takeScreenshot: ${SCHEME}-${NAME}

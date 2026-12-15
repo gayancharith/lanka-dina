@@ -1,6 +1,9 @@
 #!/bin/sh
-# Takes the Play Store screenshots on the running Android emulator at 1080×2160 (Play allows at most 2:1)
-# with a clean status bar, then restores the emulator. Needs Metro running and the development build installed.
+# Takes the Play Store screenshots, light and dark, on the running Android emulator at 1080×2160 (Play allows
+# at most 2:1) with a clean status bar, then restores the emulator. Needs the development build installed and
+# Metro started with the ad banner switched off:
+#   EXPO_PUBLIC_STORE_SCREENSHOTS=true npx expo start --dev-client -c
+# The launch screen images come from design/store/render.sh.
 set -e
 cd "$(dirname "$0")/.."
 OUTPUT=.maestro/output/store
@@ -27,6 +30,8 @@ demo network -e wifi show -e level 4 -e mobile hide
 demo notifications -e visible false
 
 rm -rf "$OUTPUT"
-maestro test .maestro/store/screenshots.yaml --test-output-dir "$OUTPUT"
+for scheme in Light Dark; do
+  maestro test .maestro/store/screenshots.yaml -e SCHEME="$scheme" --test-output-dir "$OUTPUT/$scheme"
+done
 find "$OUTPUT" -name '*.png' -exec mv {} "$OUTPUT" \;
 ls "$OUTPUT"/*.png
