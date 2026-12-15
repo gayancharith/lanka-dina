@@ -1,0 +1,19 @@
+appId: com.gayanwitharana.lankadina
+name: Prepare the emulator for the store video
+---
+- setAirplaneMode: enabled
+- runFlow:
+    file: ../subflows/open-route.yaml
+    env:
+      ROUTE: settings
+- extendedWaitUntil:
+    visible: Appearance
+    timeout: 30000
+- tapOn: System
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://?now=2026-12-15T09:00"
+- extendedWaitUntil:
+    visible: December 15
+    timeout: 10000
