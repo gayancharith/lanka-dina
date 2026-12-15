@@ -1,5 +1,5 @@
 appId: com.gayanwitharana.lankadina
-name: Screenshots for the Play Store listing (English, light)
+name: Screenshots for the Play Store listing (English, ${SCHEME})
 ---
 - setAirplaneMode: enabled
 - runFlow:
@@ -9,50 +9,43 @@ name: Screenshots for the Play Store listing (English, light)
 - extendedWaitUntil:
     visible: Appearance
     timeout: 30000
-- tapOn: Light
+- tapOn: ${SCHEME}
 - runFlow:
-    file: ../subflows/open-link.yaml
+    file: screenshot.yaml
     env:
-      LINK: "lankadina://lagna"
-- tapOn: Simha
+      LINK: "lankadina://?now=2026-12-15T09:00"
+      NAME: 1-calendar-snow
 - runFlow:
-    file: ../subflows/open-link.yaml
+    file: screenshot.yaml
     env:
-      LINK: "lankadina://settings"
-- tapOn: Calendar
-- waitForAnimationToEnd
-- takeScreenshot: 1-calendar
+      LINK: "lankadina://?now=2027-04-14T19:00"
+      NAME: 2-calendar-avurudu
 - runFlow:
-    file: ../subflows/open-link.yaml
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://?now=2027-05-19T09:00"
+      NAME: 3-calendar-vesak
+- runFlow:
+    file: screenshot.yaml
     env:
       LINK: "lankadina://nakath?view=avurudu"
-- waitForAnimationToEnd
+      NAME: 4-nakath-avurudu
 - assertNotVisible: .*Ministry.*
-- takeScreenshot: 2-nakath-avurudu
 - runFlow:
-    file: ../subflows/open-link.yaml
+    file: screenshot.yaml
     env:
       LINK: "lankadina://nakath?view=today"
-- waitForAnimationToEnd
-- takeScreenshot: 3-nakath-today
+      NAME: 5-nakath-today
 - runFlow:
-    file: ../subflows/open-link.yaml
+    file: screenshot.yaml
     env:
       LINK: "lankadina://upcoming"
-- waitForAnimationToEnd
-- takeScreenshot: 4-upcoming
+      NAME: 6-upcoming
 - runFlow:
-    file: ../subflows/open-link.yaml
-    env:
-      LINK: "lankadina://reminders"
-- waitForAnimationToEnd
-- takeScreenshot: 5-reminders
-- runFlow:
-    file: ../subflows/open-link.yaml
+    file: screenshot.yaml
     env:
       LINK: "lankadina://day/2026-12-23"
-- waitForAnimationToEnd
-- takeScreenshot: 6-day-poya
+      NAME: 7-day-poya
 - runFlow:
     file: ../subflows/open-link.yaml
     env:

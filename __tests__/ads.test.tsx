@@ -119,3 +119,14 @@ describe('privacy choices', () => {
     expect(banner()).not.toBeOnTheScreen();
   });
 });
+
+describe('store screenshot builds', () => {
+  it('leave the ad banner out', () => {
+    jest.isolateModules(() => {
+      process.env.EXPO_PUBLIC_STORE_SCREENSHOTS = 'true';
+      const { AdBanner } = require('@/components/ads/ad-banner');
+      expect(AdBanner()).toBeNull();
+    });
+    delete process.env.EXPO_PUBLIC_STORE_SCREENSHOTS;
+  });
+});

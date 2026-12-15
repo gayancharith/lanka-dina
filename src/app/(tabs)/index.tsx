@@ -21,20 +21,22 @@ import { useSettings } from '@/settings/settings-context';
 import { getMonthName, monthsBetween, shiftMonth, type YearMonth } from '@/utils/calendar';
 
 export default function CalendarScreen() {
+  const { now } = useLocalSearchParams();
+  const clockOffsetMs = useDevClockOffset(now);
+
   return (
     <DataScope>
-      <CalendarContent />
+      <CalendarContent key={clockOffsetMs} clockOffsetMs={clockOffsetMs} />
     </DataScope>
   );
 }
 
-function CalendarContent() {
+function CalendarContent({ clockOffsetMs }: { clockOffsetMs: number }) {
   const { i18n } = useTranslation();
   const locale = i18n.language;
   const { weekStartsOn } = useSettings();
-  const today = useToday();
-  const { now } = useLocalSearchParams();
-  const themeTime = new Date(useNow().getTime() + useDevClockOffset(now));
+  const today = new Date(useToday().getTime() + clockOffsetMs);
+  const themeTime = new Date(useNow().getTime() + clockOffsetMs);
   const [header, setHeader] = useState({ width: 0, height: 0 });
   const [dateWidth, setDateWidth] = useState(0);
   const widthBesideDate = header.width - TODAY_HEADER_PADDING - dateWidth;
