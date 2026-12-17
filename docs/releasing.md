@@ -17,14 +17,16 @@ Data changes (holidays, nakath, traditional rules) don't need a release. They re
 ## Steps
 
 1. On a branch, raise `version` in `app.json` and `package.json`. Commit it as "Release 1.0.1", open a PR and merge it once `npm run check` passes.
-2. From an up-to-date `main`, build the bundle:
+2. Run `npx expo install --check` and update any package it lists (then rebuild the development build and run `npm run e2e`).
+3. On an up-to-date `main`, with the Android emulator booted and free, run `npm run release:smoke`. It builds the release variant, fails if the build asks for an Android permission not in `docs/android-permissions.txt`, and runs `.maestro/release/smoke.yaml` (fresh install, language, swipe, Nakath, a saved reminder). Dev builds hide release-only breakage such as ProGuard stripping classes. A new permission needs a decision: check it against Play policy and `site/privacy.html`, then add it to the list. Afterwards, reinstall the development build with `npm run android`.
+4. From an up-to-date `main`, build the bundle:
    ```bash
    npx eas-cli@latest build --profile production --platform android
    ```
    This build shows real ads (`EXPO_PUBLIC_REAL_ADS=true`). Never tap them.
-3. Download the `.aab` from the build page on expo.dev.
-4. In Play Console, open Testing → Internal testing → Create new release, upload the `.aab`, and keep Play's suggested release name (`3 (1.0.0)`).
-5. Install it on your phone from the internal testing link and check the main screens. Register the phone as an AdMob test device first.
-6. Promote the release to closed testing or production.
+5. Download the `.aab` from the build page on expo.dev.
+6. In Play Console, open Testing → Internal testing → Create new release, upload the `.aab`, and keep Play's suggested release name (`3 (1.0.0)`).
+7. Install it on your phone from the internal testing link and check the main screens. Register the phone as an AdMob test device first.
+8. Promote the release to closed testing or production.
 
 Phones on an earlier version that came from Google Play get Play's update prompt the next time they open the app (at most once a day). It only appears for installs from Play: to see it, install an older version from a testing track, then publish a newer one to that track.
