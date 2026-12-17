@@ -35,7 +35,7 @@ function CalendarContent({ clockOffsetMs }: { clockOffsetMs: number }) {
   const { i18n } = useTranslation();
   const locale = i18n.language;
   const { weekStartsOn } = useSettings();
-  const today = new Date(useToday().getTime() + clockOffsetMs);
+  const today = useToday(clockOffsetMs);
   const themeTime = new Date(useNow().getTime() + clockOffsetMs);
   const [header, setHeader] = useState({ width: 0, height: 0 });
   const [dateWidth, setDateWidth] = useState(0);
@@ -53,7 +53,12 @@ function CalendarContent({ clockOffsetMs }: { clockOffsetMs: number }) {
           setHeader({ width: layout.width, height: layout.height })
         }
       >
-        <SeasonalEffects now={themeTime} height={header.height} widthBesideDate={widthBesideDate} />
+        <SeasonalEffects
+          now={themeTime}
+          width={header.width}
+          height={header.height}
+          widthBesideDate={widthBesideDate}
+        />
         <View className="z-10">
           <TodayHeader today={today} locale={locale} onDateWidth={setDateWidth} />
         </View>

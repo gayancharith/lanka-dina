@@ -28,9 +28,9 @@ function useAppActive(): boolean {
   return active;
 }
 
-type SeasonalEffectsProps = { now: Date; height: number; widthBesideDate: number };
+type SeasonalEffectsProps = { now: Date; width: number; height: number; widthBesideDate: number };
 
-export function SeasonalEffects({ now, height, widthBesideDate }: SeasonalEffectsProps) {
+export function SeasonalEffects({ now, width, height, widthBesideDate }: SeasonalEffectsProps) {
   const display = useSeasonalEffect(now);
   const isFocused = useIsFocused();
   const appActive = useAppActive();
@@ -49,6 +49,7 @@ export function SeasonalEffects({ now, height, widthBesideDate }: SeasonalEffect
         effect={display.effect}
         moving={moving}
         lit={display.lit}
+        width={width}
         height={height}
         widthBesideDate={widthBesideDate}
       />
@@ -60,13 +61,15 @@ type EffectViewProps = {
   effect: SeasonalEffect;
   moving: boolean;
   lit: boolean;
+  width: number;
   height: number;
   widthBesideDate: number;
 };
 
-function EffectView({ effect, moving, lit, height, widthBesideDate }: EffectViewProps) {
+function EffectView({ effect, moving, lit, width, height, widthBesideDate }: EffectViewProps) {
   const colors = useThemeColors();
-  const falling = { height, running: moving, shape: 'petal' as const, minSize: 6, maxSize: 9 };
+  const falling = { width, height, running: moving, shape: 'petal' as const, minSize: 6, maxSize: 9 };
+  const petals = { ...falling, rightOnlyWidth: widthBesideDate };
 
   switch (effect) {
     case 'snow':
@@ -84,7 +87,7 @@ function EffectView({ effect, moving, lit, height, widthBesideDate }: EffectView
     case 'blossoms':
       return (
         <DriftingParticles
-          {...falling}
+          {...petals}
           count={12}
           colors={[colors['blossom-red'], colors['blossom-coral']]}
           spinDegrees={200}
@@ -95,7 +98,7 @@ function EffectView({ effect, moving, lit, height, widthBesideDate }: EffectView
         <>
           {moving && (
             <DriftingParticles
-              {...falling}
+              {...petals}
               count={6}
               colors={[colors['blossom-red'], colors['blossom-coral']]}
               spinDegrees={200}
@@ -108,7 +111,7 @@ function EffectView({ effect, moving, lit, height, widthBesideDate }: EffectView
     case 'lotus-petals':
       return (
         <DriftingParticles
-          {...falling}
+          {...petals}
           count={12}
           colors={[colors['lotus-pink'], colors['lotus-blush']]}
           spinDegrees={120}

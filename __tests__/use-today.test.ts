@@ -40,4 +40,16 @@ describe('useToday', () => {
 
     expect(toIsoDate(result.current)).toBe('2026-11-09');
   });
+
+  it('moves to the next day at the previewed clock’s midnight', async () => {
+    const previewMinuteBeforeMidnight = new Date(2027, 3, 14, 23, 59).getTime() - Date.now();
+    const { result } = await renderHook(() => useToday(previewMinuteBeforeMidnight));
+    expect(toIsoDate(result.current)).toBe('2027-04-14');
+
+    await act(async () => {
+      jest.advanceTimersByTime(2 * 60 * 1000);
+    });
+
+    expect(toIsoDate(result.current)).toBe('2027-04-15');
+  });
 });

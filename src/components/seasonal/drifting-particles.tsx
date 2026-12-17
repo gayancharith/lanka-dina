@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useWindowDimensions } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -15,9 +14,12 @@ import { createSeededRandom } from '@/utils/seeded-random';
 
 const START_ABOVE = 12;
 const SIDE_MARGIN = 20;
+const MAX_DRIFT = 15;
 
 export type DriftingParticlesProps = {
+  width: number;
   height: number;
+  rightOnlyWidth?: number;
   running: boolean;
   count: number;
   colors: string[];
@@ -39,17 +41,26 @@ type Particle = {
   spin: number;
 };
 
-function createParticles(
-  width: number,
-  { count, colors, minSize, maxSize, spinDegrees, maxOpacity = 1 }: DriftingParticlesProps,
-): Particle[] {
+export function createParticles({
+  width,
+  rightOnlyWidth = width,
+  count,
+  colors,
+  minSize,
+  maxSize,
+  spinDegrees,
+  maxOpacity = 1,
+}: DriftingParticlesProps): Particle[] {
   const random = createSeededRandom(7);
+  const regionLeft = width - Math.max(0, Math.min(width, rightOnlyWidth));
+  const firstLeft = regionLeft === 0 ? 0 : regionLeft + MAX_DRIFT;
+  const lastLeft = Math.max(firstLeft, width - SIDE_MARGIN);
   return Array.from({ length: count }, (_, index) => ({
     size: minSize + Math.round(random() * (maxSize - minSize)),
-    left: Math.round(random() * (width - SIDE_MARGIN)),
+    left: Math.round(firstLeft + random() * (lastLeft - firstLeft)),
     durationMs: (6 + random() * 5) * 1000,
     startProgress: random(),
-    drift: Math.round(random() * 30 - 15),
+    drift: Math.round(random() * MAX_DRIFT * 2 - MAX_DRIFT),
     opacity: (0.5 + random() * 0.5) * maxOpacity,
     color: colors[index % colors.length],
     spin: (random() > 0.5 ? 1 : -1) * spinDegrees,
@@ -57,9 +68,7 @@ function createParticles(
 }
 
 export function DriftingParticles(props: DriftingParticlesProps) {
-  const { width } = useWindowDimensions();
-
-  return createParticles(width, props).map((particle, index) => (
+  return createParticles(props).map((particle, index) => (
     <DriftingParticle
       key={index}
       particle={particle}

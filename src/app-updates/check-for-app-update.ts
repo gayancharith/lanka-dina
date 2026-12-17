@@ -12,8 +12,8 @@ export async function checkForAppUpdate(now = new Date()): Promise<void> {
 
   try {
     const update = await checkForUpdate();
-    Storage.setItemSync(LAST_CHECK_KEY, String(now.getTime()));
     if (update.updateAvailable && update.flexibleAllowed) await startUpdate(false);
+    Storage.setItemSync(LAST_CHECK_KEY, String(now.getTime()));
   } catch {
     // Offline, or not installed from Google Play: try again on the next launch.
   }
