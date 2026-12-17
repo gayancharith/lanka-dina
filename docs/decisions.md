@@ -1,0 +1,40 @@
+# Decisions
+
+Product decisions agreed with the owner, with the reason for each. The current behavior is in `AGENTS.md` (Screens); this file keeps why it is that way and what is still open. Add a section when a planning session settles something.
+
+## Reminders (Dec 5, 2026)
+
+- Each reminder has its own optional, single-line note (100 characters max). Reminders were useless without their own text.
+- A day can have several reminders. Editor at `/reminder/[id]`, or `/reminder/new?date=YYYY-MM-DD`; notification ids are `reminder-<id>`.
+- Notification title: the note, else the holiday name, else "Reminder · <date>". Body: the holiday and date, or just the date.
+- The day note is gone (no `/note` route, no "My note" section). A migration dropped the `notes` table without converting notes, because the app wasn't public yet.
+- Every calendar day opens Day detail, which lists that day's reminders and one "Add reminder" button (default 8:00 AM, hidden on past days). Non-holiday days had no way in before.
+- Editor field order: note, date, time. The Reminders tab row stays title, then date · time.
+- Open: no calendar marker for days with reminders yet. The editor shows Cancel and Save even for a saved, unchanged reminder; a "Close until something changes" fix was discussed but not built. Ask before changing either.
+
+## Avurudu read aloud (Dec 7, 2026)
+
+- Version 1 covers Avurudu mode only: no Read buttons on Day detail or Today, and no settings (default voice and speed). Voice commands are deferred.
+- The toggle sits in the Avurudu countdown card next to Share. It shows from the day before the first timed nakath until the last one passes. It stays on only while that screen is open and keeps the screen awake (`expo-keep-awake`), because `expo-speech` only speaks in the foreground.
+- It speaks 15 minutes before each nakath (name, time, direction, color, notes) and at the time (name, direction, color). Ranges such as Punya kalaya: the start only. Date-only rows are skipped.
+- Turning it on announces the next nakath straight away (the full warning if it's within 15 minutes). After the last nakath it says so, switches off and hides.
+- Without a voice for the UI language, it speaks the English text with an English voice; with no voice at all, the toggle hides. Tamil speaks what the screen shows (English names where `nameTa` is missing).
+- Spoken times in all three languages use the 12-hour clock plus the time of day (morning 4–12, afternoon 12–16, evening 16–19, night 19–4), for example "6:18 in the evening" or "සවස හයයි දහඅටට". The owner, a native Sinhala speaker, confirmed the Sinhala wording.
+- Google's Sinhala voice (si-LK) reads digit times like "6.18" with its own පස්වරු wording, so Sinhala times are spoken as number words. The Tamil voice hasn't been checked for the same problem.
+- Check on a real device: Sinhala and Tamil voices, and the iOS silent switch.
+
+## Seasonal effects (Dec 9, 2026)
+
+- Themes follow festivals, not seasons, because Sri Lanka has no four seasons. They're data (`data/themes.json`), so a moved Poya date needs no app change.
+- The owner overrode the original "play 8 seconds, then settle" spec: effects move slowly and continuously while Calendar is visible, and pause when the tab or app isn't.
+- Reduce motion hides falling effects (snow, petals) and keeps the rest still, lanterns included with a steady glow. Settings has a "Seasonal effects" switch, on by default.
+- The theme follows today's date, not the month paged to.
+- Setting names chosen by the owner: Sinhala "සෘතුමය ප්‍රයෝග", Tamil "பருவகால விளைவுகள்".
+- `manifest.json` lists only holidays, nakath, traditional and aya-waya, because apps up to 1.2.0 reject the whole manifest on an unknown dataset. New datasets go only in `manifest-v2.json`.
+
+## Review and checks (Dec 17, 2026)
+
+- The owner reviews behavior on devices, not diffs. Code review is CodeRabbit plus checks in CI; every CodeRabbit thread gets a fix or a reasoned reply before merging.
+- A rule that matters becomes a check (`__tests__/project-rules.test.ts`, CI), so it holds whatever tool writes the code.
+- Instructions live in `AGENTS.md` and decisions here, not in one AI tool's own files or memory, so the project can change tools without losing them.
+- Open: on a phone outside Sri Lanka, Rahu kalaya and kala horawa show Colombo's times in the phone's clock. Tests that assume a phone in Sri Lanka say so in their name.

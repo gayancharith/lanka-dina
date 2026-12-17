@@ -215,3 +215,25 @@ describe('Play Store listings', () => {
     expect(listings[0].fullDescription).not.toMatch(/official/i);
   });
 });
+
+describe('agent instructions', () => {
+  const agents = fs.readFileSync(path.join(rootDirectory, 'AGENTS.md'), 'utf8');
+  const claude = fs.readFileSync(path.join(rootDirectory, 'CLAUDE.md'), 'utf8');
+
+  it('keep CLAUDE.md a thin import of AGENTS.md, so every tool reads the same rules', () => {
+    expect(claude.startsWith('@AGENTS.md\n')).toBe(true);
+    expect(claude.split('\n').length).toBeLessThanOrEqual(15);
+  });
+
+  it('use no @ imports in AGENTS.md, which only Claude Code follows', () => {
+    expect(agents.match(/^@\S+/gm)).toBeNull();
+  });
+
+  it('point only at files that exist', () => {
+    const repoPath = /`((?:docs|scripts|data|src|\.maestro|\.github|__tests__|jest|site)\/[^`*{}[\]<> ]+\.\w+)`/g;
+    const missing = [...agents.matchAll(repoPath)]
+      .map(([, file]) => file)
+      .filter((file) => !fs.existsSync(path.join(rootDirectory, file)));
+    expect(missing).toEqual([]);
+  });
+});
