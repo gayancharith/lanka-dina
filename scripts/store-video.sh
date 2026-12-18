@@ -12,10 +12,11 @@ DEVICE_FILE=/sdcard/lankadina-store.mp4
 
 restore() {
   adb shell pkill -INT screenrecord 2>/dev/null || true
-  adb shell cmd uimode night no >/dev/null
-  adb shell wm size reset
-  adb shell wm density reset
-  adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null
+  adb shell cmd connectivity airplane-mode disable >/dev/null 2>&1 || true
+  adb shell cmd uimode night no >/dev/null || true
+  adb shell wm size reset || true
+  adb shell wm density reset || true
+  adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null || true
 }
 trap restore EXIT
 

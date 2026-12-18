@@ -76,4 +76,10 @@ describe('applyDataFile for traditional rules', () => {
     expect(applyDataFile({ ...rules, version: rules.version + 1, maru })).toBe(true);
     expect(getMaruDirection(0)).toBe('north');
   });
+
+  it('keeps Maru hidden while a weekday has an empty direction', () => {
+    const maru = ['north', 'east', 'west', 'south', 'north', 'south-east', ''];
+    expect(applyDataFile({ ...rules, version: rules.version + 2, maru })).toBe(true);
+    expect(getMaruDirection(0)).toBeNull();
+  });
 });

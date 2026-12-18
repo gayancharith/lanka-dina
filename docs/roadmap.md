@@ -55,7 +55,7 @@ Production builds (EAS `production` profile) show real Android ads; every other 
 
 1. Link the app in AdMob to its store listing. That starts AdMob's app readiness review, which typically takes 2-3 days. Until it's approved and `app-ads.txt` is verified (up to 24 hours), ad serving is limited.
 2. Add payment details. Identity and address verification start at US$10 of earnings; payouts start at US$100.
-3. Test the European consent message and the "Privacy choices" row on the emulator. Until the AdMob app is approved, Google's consent service answers "not required" even with the EEA forced (checked Nov 30, 2026). To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
+3. Test the European consent message and the "Privacy choices" row on the emulator. On Nov 30, 2026, Google's consent service answered "not required" even with the EEA forced; the cause is unconfirmed. Check that the European message is assigned to the Android app in AdMob, and that `AdsConsent.gatherConsent()` succeeds (`src/ads/ads.ts` falls back to the saved consent on any error, which can look like "not required"; to see the error, temporarily log it in the `catch` of `gatherConsent` and watch `npx expo start` or `adb logcat`). To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
 
 **Rules**
 

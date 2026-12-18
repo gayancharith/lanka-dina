@@ -1,6 +1,7 @@
 appId: com.gayanwitharana.lankadina
 name: Seasonal effects for every theme, in light and dark (screenshots for review)
 ---
+- clearState
 - runFlow:
     file: ../subflows/open-route.yaml
     env:

@@ -5,8 +5,10 @@ No permission is granted to copy, modify, distribute, publish, sublicense or
 sell this software, its translations or its design, in whole or in part,
 without prior written permission from the copyright holder.
 
-The holiday and nakath data in data/ are transcribed from public sources
-(Central Bank of Sri Lanka and the Ministry of Buddhasasana, Religious and
-Cultural Affairs). This notice claims no rights in those sources.
+The holiday dates and English holiday names in data/ are transcribed from
+the Central Bank of Sri Lanka, and the nakath from the Ministry of
+Buddhasasana, Religious and Cultural Affairs. This notice claims no rights in
+those sources. The Sinhala and Tamil holiday names are this project's own
+translations, not the Central Bank's wording.
 
 Third-party libraries used by this project remain under their own licenses.
