@@ -160,7 +160,7 @@ describe('Calendar screen', () => {
 async function swipeToMonth(monthsFromToday: number) {
   const pageWidth = Dimensions.get('window').width;
   await act(async () => {
-    fireEvent(screen.getByTestId('month-pager'), 'momentumScrollEnd', {
+    fireEvent(screen.getByLabelText('Months'), 'momentumScrollEnd', {
       nativeEvent: { contentOffset: { x: (MONTHS_EACH_WAY + monthsFromToday) * pageWidth, y: 0 } },
     });
   });
@@ -177,7 +177,7 @@ describe('Day detail screen', () => {
     expect(screen.getByText('This month')).toBeOnTheScreen();
   });
 
-  it("shows the Rahu kalaya from that day's sunrise and sunset, without an incomplete Maru", async () => {
+  it("shows the Rahu kalaya from that day's sunrise and sunset, without an incomplete Maru, on a phone in Sri Lanka", async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-24' });
 
     expect(screen.getByText('2:53 PM – 4:22 PM')).toBeOnTheScreen();
@@ -571,7 +571,7 @@ describe('Nakath share screen', () => {
     expect(share).toHaveBeenCalled();
   });
 
-  it("shows today's Rahu kalaya and kala horawa, without an incomplete Maru", async () => {
+  it("shows today's Rahu kalaya and kala horawa, without an incomplete Maru, on a phone in Sri Lanka", async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 

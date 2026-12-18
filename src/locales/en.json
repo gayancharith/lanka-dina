@@ -7,6 +7,7 @@
     "settings": "Settings"
   },
   "calendar": {
+    "months": "Months",
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
     "publicHoliday": "Public holiday",

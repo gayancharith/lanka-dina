@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import {
   FlatList,
   useWindowDimensions,
@@ -24,6 +25,7 @@ export function MonthPager({
   onMonthChange,
   renderMonth,
 }: MonthPagerProps) {
+  const { t } = useTranslation();
   const [firstMonth] = useState(() => shiftMonth(month, -MONTHS_EACH_WAY));
   const [months] = useState(() =>
     Array.from({ length: MONTHS_EACH_WAY * 2 + 1 }, (_, index) =>
@@ -56,7 +58,7 @@ export function MonthPager({
   return (
     <FlatList
       ref={list}
-      testID="month-pager"
+      accessibilityLabel={t('calendar.months')}
       data={months}
       horizontal
       pagingEnabled

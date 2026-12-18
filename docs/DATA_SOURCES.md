@@ -63,7 +63,7 @@ No government body publishes these. They are traditional rules or yearly tables.
 ## How to change data
 
 1. Edit the file in `data/` (on GitHub's website or locally), for example add an amended holiday to `holidays-2027.json`.
-2. Increase its `version` by 1, and set `retrievedAt` to the day you read the source. Update `source` and `sourceUrl` if the source changed.
+2. Increase its `version` by 1 (CI fails a PR that changes a file without a higher version, because phones would skip it), and set `retrievedAt` to the day you read the source. Update `source` and `sourceUrl` if the source changed.
 3. Open a PR. CI checks the file; merge when it passes.
 4. The `Publish data` workflow deploys it. Phones pick it up the next time the app opens (at most an hour later if it's already open), and reschedule their reminders.
 

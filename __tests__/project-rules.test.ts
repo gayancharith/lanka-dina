@@ -114,3 +114,104 @@ describe('source code', () => {
     expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
   });
 });
+
+const rootDirectory = path.join(__dirname, '..');
+const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(rootDirectory, file), 'utf8'));
+
+describe('app config', () => {
+  const { expo } = readJson('app.json');
+
+  it('keeps the published app ID, which can never change', () => {
+    expect(expo.android.package).toBe('com.gayanwitharana.lankadina');
+    expect(expo.ios.bundleIdentifier).toBe('com.gayanwitharana.lankadina');
+  });
+
+  it('shows the same version as package.json', () => {
+    expect(expo.version).toBe(readJson('package.json').version);
+  });
+
+  it('turns on real ads only in production builds', () => {
+    const profilesWithRealAds = Object.entries(readJson('eas.json').build)
+      .filter(([, profile]) => (profile as { env?: Record<string, string> }).env?.EXPO_PUBLIC_REAL_ADS)
+      .map(([name]) => name);
+    expect(profilesWithRealAds).toEqual(['production']);
+  });
+
+  it('shows the ad banner only on Calendar, Upcoming and Nakath', () => {
+    const screensWithAds = componentFiles
+      .filter((file) => file.includes(`${path.sep}app${path.sep}`))
+      .filter((file) => fs.readFileSync(file, 'utf8').includes('<AdBanner'))
+      .map((file) => path.relative(path.join(sourceDirectory, 'app'), file))
+      .sort();
+    expect(screensWithAds).toEqual(['(tabs)/index.tsx', '(tabs)/nakath.tsx', '(tabs)/upcoming.tsx']);
+  });
+});
+
+describe('tests', () => {
+  it('find elements by role, label or text, not by test ID', () => {
+    const testFiles = fs.readdirSync(__dirname).filter((file) => /\.tsx?$/.test(file));
+    const offenders = testFiles.filter((file) =>
+      /ByTestId\(/.test(fs.readFileSync(path.join(__dirname, file), 'utf8')),
+    );
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe('scripts', () => {
+  it('can run every shell script directly', () => {
+    const scriptsDirectory = path.join(rootDirectory, 'scripts');
+    const notExecutable = fs
+      .readdirSync(scriptsDirectory)
+      .filter((file) => file.endsWith('.sh'))
+      .filter((file) => (fs.statSync(path.join(scriptsDirectory, file)).mode & 0o111) === 0);
+    expect(notExecutable).toEqual([]);
+  });
+});
+
+describe('Play Store listings', () => {
+  const listingDoc = fs.readFileSync(path.join(rootDirectory, 'docs', 'store-listing.md'), 'utf8');
+  const listings = listingDoc
+    .split(/^## /m)
+    .filter((section) => /^(Main store listing|\w+ listing) \(/.test(section))
+    .map((section) => {
+      const [name, shortDescription, fullDescription] = [
+        ...section.matchAll(/```\n([\s\S]*?)\n```/g),
+      ].map(([, text]) => text);
+      return { title: section.split('\n')[0], name, shortDescription, fullDescription };
+    });
+  const holidaySourceUrls = fs
+    .readdirSync(path.join(rootDirectory, 'data'))
+    .filter((file) => file.startsWith('holidays-'))
+    .map((file) => readJson(path.join('data', file)).sourceUrl as string);
+
+  it('has the English, Sinhala and Tamil listings', () => {
+    expect(listings.map(({ title }) => title.split(' (')[0])).toEqual([
+      'Main store listing',
+      'Sinhala listing',
+      'Tamil listing',
+    ]);
+  });
+
+  it.each(listings.map((listing) => [listing.title, listing]))(
+    '%s fits within Play limits',
+    (_, { name, shortDescription, fullDescription }) => {
+      expect(name.length).toBeLessThanOrEqual(30);
+      expect(shortDescription.length).toBeLessThanOrEqual(80);
+      expect(fullDescription.length).toBeLessThanOrEqual(4000);
+    },
+  );
+
+  it.each(listings.map((listing) => [listing.title, listing]))(
+    '%s links the source of every holiday year and closes with the independence statement',
+    (_, { fullDescription }) => {
+      const missingSources = holidaySourceUrls.filter((url) => !fullDescription.includes(url));
+      expect(missingSources).toEqual([]);
+      const lastParagraph = fullDescription.trim().split(/\n\s*\n/).at(-1) ?? '';
+      expect(lastParagraph).toMatch(/^Lankadina /);
+    },
+  );
+
+  it('never calls the English listing official', () => {
+    expect(listings[0].fullDescription).not.toMatch(/official/i);
+  });
+});

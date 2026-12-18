@@ -24,7 +24,7 @@ describe('traditional rules file', () => {
   });
 });
 
-describe('getDaytime', () => {
+describe('getDaytime on a phone in Sri Lanka', () => {
   it('uses the real Colombo sunrise and sunset for the date', () => {
     const daytime = getDaytime(sunday(12), rules.location)!;
     expect(toClockTime(daytime.start)).toBe('06:03');
@@ -32,13 +32,13 @@ describe('getDaytime', () => {
   });
 });
 
-describe('getRahuKalaya', () => {
+describe('getRahuKalaya on a phone in Sri Lanka', () => {
   it("takes the weekday's eighth of the time between sunrise and sunset", () => {
     expect(getRahuKalaya(new Date(2026, 10, 24))).toEqual({ start: '14:53', end: '16:22' });
   });
 });
 
-describe('getKalaHorawaAt', () => {
+describe('getKalaHorawaAt on a phone in Sri Lanka', () => {
   it("starts the day at sunrise with the day's ruling planet", () => {
     expect(getKalaHorawaAt(sunday(6, 4), rules)).toBe('sun');
     expect(getKalaHorawaAt(monday(6, 4), rules)).toBe('moon');
@@ -59,7 +59,7 @@ describe('getKalaHorawaAt', () => {
 });
 
 describe('traditional data from the database', () => {
-  it('reads the stored rules', () => {
+  it('reads the stored rules on a phone in Sri Lanka', () => {
     expect(getKalaHorawa(sunday(6, 4))).toBe('sun');
     expect(getCalculationPlace('si')).toBe('කොළඹ');
   });
