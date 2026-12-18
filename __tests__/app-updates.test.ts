@@ -59,6 +59,17 @@ describe('checkForAppUpdate', () => {
     expect(mocked.startUpdate).toHaveBeenCalledTimes(2);
   });
 
+  it('tries again on the next launch when Play declines to start the update', async () => {
+    const update = { updateAvailable: true, flexibleAllowed: true };
+    mocked.checkForUpdate.mockResolvedValueOnce(update).mockResolvedValueOnce(update);
+    mocked.startUpdate.mockResolvedValueOnce(false);
+
+    await checkForAppUpdate(morning);
+    await checkForAppUpdate(sameEvening);
+
+    expect(mocked.checkForUpdate).toHaveBeenCalledTimes(2);
+  });
+
   it('skips iOS, which has no in-app updates', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
 
