@@ -1,5 +1,5 @@
 appId: com.gayanwitharana.lankadina
-name: Release build opens, swipes, reads data and schedules a reminder
+name: Release build opens, swipes, reads data and saves a future reminder
 ---
 - launchApp:
     clearState: true
@@ -33,15 +33,31 @@ name: Release build opens, swipes, reads data and schedules a reminder
 - extendedWaitUntil:
     visible: Rahu kalaya|Avurudu
     timeout: 10000
-- tapOn: Reminders
-- tapOn: New reminder
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://day/2030-01-08"
 - extendedWaitUntil:
-    visible: Save
+    visible: Add reminder
     timeout: 10000
+- tapOn: Add reminder
+- extendedWaitUntil:
+    visible: New reminder
+    timeout: 10000
+- tapOn: Note
+- inputText: Release smoke
+- tapOn: New reminder
 - tapOn: Save
 - runFlow: ../subflows/allow-notifications.yaml
 - extendedWaitUntil:
-    visible: Every Poya day
+    visible: .*Release smoke
+    timeout: 10000
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://reminders"
+- extendedWaitUntil:
+    visible: .*Release smoke.*
     timeout: 10000
 - takeScreenshot: release-reminder-saved
 - tapOn: Settings
