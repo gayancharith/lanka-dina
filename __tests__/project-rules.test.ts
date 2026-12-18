@@ -126,6 +126,16 @@ describe('app config', () => {
     expect(expo.ios.bundleIdentifier).toBe('com.gayanwitharana.lankadina');
   });
 
+  it('blocks Android permissions the app never uses', () => {
+    expect(expo.android.blockedPermissions).toEqual(
+      expect.arrayContaining([
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+        'android.permission.SYSTEM_ALERT_WINDOW',
+      ]),
+    );
+  });
+
   it('shows the same version as package.json', () => {
     expect(expo.version).toBe(readJson('package.json').version);
   });

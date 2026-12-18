@@ -1,5 +1,5 @@
 appId: com.gayanwitharana.lankadina
-name: Release build opens, swipes, reads data and saves a future reminder
+name: Release build opens, swipes, reads data, saves a future reminder and shares an image
 ---
 - launchApp:
     clearState: true
@@ -60,7 +60,29 @@ name: Release build opens, swipes, reads data and saves a future reminder
     visible: .*Release smoke.*
     timeout: 10000
 - takeScreenshot: release-reminder-saved
-- tapOn: Settings
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://nakath?view=avurudu"
+- extendedWaitUntil:
+    visible: Dawn of the New Year in
+    timeout: 10000
+- tapOn: Share
+- scrollUntilVisible:
+    element: Share image
+- tapOn: Share image
+- extendedWaitUntil:
+    visible: Sharing image
+    timeout: 15000
+- takeScreenshot: release-share-sheet
+- back
+- extendedWaitUntil:
+    visible: Share as text
+    timeout: 10000
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
 - extendedWaitUntil:
     visible: Appearance
     timeout: 10000
