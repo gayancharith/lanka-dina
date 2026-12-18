@@ -6,15 +6,13 @@ android.permission.FOREGROUND_SERVICE
 android.permission.INTERNET
 android.permission.POST_NOTIFICATIONS
 android.permission.READ_APP_BADGE
+android.permission.READ_EXTERNAL_STORAGE
 android.permission.RECEIVE_BOOT_COMPLETED
 android.permission.SYSTEM_ALERT_WINDOW
 android.permission.VIBRATE
 android.permission.WAKE_LOCK
+android.permission.WRITE_EXTERNAL_STORAGE
 com.anddoes.launcher.permission.UPDATE_COUNT
-com.android.launcher.permission.INSTALL_SHORTCUT
-com.android.launcher.permission.READ_SETTINGS
-com.android.launcher.permission.UNINSTALL_SHORTCUT
-com.android.launcher.permission.WRITE_SETTINGS
 com.gayanwitharana.lankadina.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 com.google.android.c2dm.permission.RECEIVE
 com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE

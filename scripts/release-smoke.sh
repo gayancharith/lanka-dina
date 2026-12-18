@@ -14,7 +14,7 @@ npx expo run:android --variant release --no-bundler
 
 mkdir -p .maestro/output
 [ -f "$MANIFEST" ] || { echo "No release manifest at $MANIFEST"; exit 1; }
-grep -o 'uses-permission[^>]*android:name="[^"]*"' "$MANIFEST" | sed 's/.*android:name="//;s/"$//' | sort -u > "$PERMISSIONS"
+node scripts/list-android-permissions.mjs "$MANIFEST" > "$PERMISSIONS"
 if ! diff -u "$ALLOWED" "$PERMISSIONS"; then
   echo "The release build asks for different Android permissions than $ALLOWED."
   echo "Check each new one against Play policy and site/privacy.html, then update $ALLOWED."
