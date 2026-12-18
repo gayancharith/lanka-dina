@@ -32,6 +32,11 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - Setting names chosen by the owner: Sinhala "සෘතුමය ප්‍රයෝග", Tamil "பருவகால விளைவுகள்".
 - `manifest.json` lists only holidays, nakath, traditional and aya-waya, because apps up to 1.2.0 reject the whole manifest on an unknown dataset. New datasets go only in `manifest-v2.json`.
 
+## Android permissions (Dec 18, 2026)
+
+- The release build blocks `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` (added to every Expo app by `expo-file-system`'s plugin) and `SYSTEM_ALERT_WINDOW` (Expo's template, for developer tools). The app never reads shared storage: the nakath share image is written to the app's cache and shared through a FileProvider.
+- `docs/android-permissions.txt` lists what the release build asks for; `npm run release:smoke` fails on any change, so each new permission is checked against Play policy and `site/privacy.html` first.
+
 ## Review and checks (Dec 17, 2026)
 
 - The owner reviews behavior on devices, not diffs. Code review is CodeRabbit plus checks in CI; every CodeRabbit thread gets a fix or a reasoned reply before merging.
