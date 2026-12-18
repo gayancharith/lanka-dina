@@ -70,6 +70,14 @@ First launch: `/language` asks for the language (සිංහල, தமிழ�
 - End-to-end: `npm run e2e` runs the Maestro flows in `.maestro/` against the installed development build (`com.gayanwitharana.lankadina`) on the booted iOS simulator; add `--device emulator-5554` to run them on Android. Flows must pass on both; use `runFlow: when: platform:` for platform-specific steps such as the share sheet. On the Android emulator, run `adb reverse tcp:8081 tcp:8081` first, and turn off Gboard's stylus handwriting (`adb shell settings put secure stylus_handwriting_enabled 0`), or its tutorial interrupts typing. Metro must be running on port 8081. Each flow starts with `subflows/open-route.yaml` (fresh launch through the dev-build link, switch to English, then a `lankadina://` deep link). Open every link with `subflows/open-link.yaml`, which confirms iOS's "Open in Lankadina?" dialog and ends with `subflows/assert-no-errors.yaml`. `open-route` also picks English on the first-launch language picker and answers the ads consent screen on a fresh install (`subflows/allow-ads-consent.yaml`). Run `subflows/allow-notifications.yaml` after any step that can trigger the notification permission prompt. Match times with `.` before AM/PM (iOS formats them with a narrow no-break space). Screenshots land in `.maestro/output/` (gitignored)
 - Translation review: `npm run screenshots:si` and `npm run screenshots:ta` screenshot every screen in that language, light and dark, for checking text overflow (flows in `.maestro/review/`, not part of `npm run e2e`)
 
+## Pull requests and review
+
+- PR body: the four lines of `.github/pull_request_template.md`: why, decisions (mark the ones you made without asking), evidence (checks, Maestro flows, devices) and what wasn't verified
+- `main` requires a passing CI `check` job and resolved review threads, so `gh pr merge` fails until both hold
+- CodeRabbit reviews each PR. Before merging, wait for its review, then answer every thread: fix it (a bug fix comes with a failing test), or reply why not (an accepted risk, or a follow-up added to `docs/roadmap.md`), then resolve the thread (GraphQL `resolveReviewThread`). Tell the user about any finding you didn't fix
+- If CodeRabbit skips the PR (review limit), run `/code-review` on the branch and handle its findings the same way
+- Before every production build, run `npm run release:smoke` (see `docs/releasing.md`)
+
 ## Rules
 
 @docs/DATA_SOURCES.md

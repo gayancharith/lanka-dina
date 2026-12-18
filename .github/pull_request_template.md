@@ -1,0 +1,4 @@
+- **Why:** 
+- **Decisions:** (mark any made without asking)
+- **Evidence:** (checks, Maestro flows, devices)
+- **Not verified:** 

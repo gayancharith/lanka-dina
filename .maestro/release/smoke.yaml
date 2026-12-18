@@ -1,0 +1,67 @@
+appId: com.gayanwitharana.lankadina
+name: Release build opens, swipes, reads data and saves a future reminder
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Choose your language
+    timeout: 60000
+- tapOn: English
+- runFlow: ../subflows/allow-notifications.yaml
+- extendedWaitUntil:
+    visible: Calendar|Our app wants to stay free for you
+    timeout: 60000
+- waitForAnimationToEnd
+- runFlow: ../subflows/allow-ads-consent.yaml
+- extendedWaitUntil:
+    visible: This month
+    timeout: 30000
+- evalScript: |
+    ${
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+        'August', 'September', 'October', 'November', 'December'];
+      output.nextMonth = months[(new Date().getMonth() + 1) % 12];
+    }
+- swipe:
+    start: 85%, 30%
+    end: 15%, 30%
+- extendedWaitUntil:
+    visible: ${output.nextMonth}
+    timeout: 5000
+- takeScreenshot: release-calendar-swiped
+- tapOn: Nakath
+- extendedWaitUntil:
+    visible: Rahu kalaya|Avurudu
+    timeout: 10000
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://day/2030-01-08"
+- extendedWaitUntil:
+    visible: Add reminder
+    timeout: 10000
+- tapOn: Add reminder
+- extendedWaitUntil:
+    visible: New reminder
+    timeout: 10000
+- tapOn: Note
+- inputText: Release smoke
+- tapOn: New reminder
+- tapOn: Save
+- runFlow: ../subflows/allow-notifications.yaml
+- extendedWaitUntil:
+    visible: .*Release smoke
+    timeout: 10000
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://reminders"
+- extendedWaitUntil:
+    visible: .*Release smoke.*
+    timeout: 10000
+- takeScreenshot: release-reminder-saved
+- tapOn: Settings
+- extendedWaitUntil:
+    visible: Appearance
+    timeout: 10000
+- runFlow: ../subflows/assert-no-errors.yaml
