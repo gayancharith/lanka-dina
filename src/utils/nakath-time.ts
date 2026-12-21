@@ -26,7 +26,7 @@ export function getNakathDate(sriLankaDateTime: string): string {
 
 export function getNakathMoment(sriLankaDateTime: string): Date {
   const [isoDate, sriLankaClockTime] = sriLankaDateTime.split('T');
-  return fromSriLankaTime(isoDate, sriLankaClockTime);
+  return sriLankaClockTime ? fromSriLankaTime(isoDate, sriLankaClockTime) : parseIsoDate(isoDate);
 }
 
 export function toPhoneClock(sriLankaDateTime: string): { date: Date; clockTime?: string } {

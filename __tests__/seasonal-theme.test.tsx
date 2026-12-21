@@ -74,9 +74,9 @@ describe('the Avurudu milk pot', () => {
     expect(getSeasonalTheme(at(2027, 4, 17, 9, 0))?.lit).toBe(true);
   });
 
-  it('boils over from New Year day in a year without nakath data', () => {
-    expect(getSeasonalTheme(at(2026, 4, 13, 23, 59))?.lit).toBe(false);
-    expect(getSeasonalTheme(at(2026, 4, 14, 0, 0))?.lit).toBe(true);
+  it("boils over from New Year day on the phone's own date in a year without nakath data", () => {
+    expect(getSeasonalTheme(new Date(2026, 3, 13, 23, 59))?.lit).toBe(false);
+    expect(getSeasonalTheme(new Date(2026, 3, 14, 0, 0))?.lit).toBe(true);
   });
 });
 
