@@ -135,9 +135,13 @@ describe('nakath reminders', () => {
     startsAt: '2027-04-14T10:15',
   };
 
-  it('fires 15 minutes before a timed nakath, on a phone in Sri Lanka', () => {
+  it('fires 15 minutes before the nakath moment, wherever the phone is', () => {
     const [notification] = plan({ nakathReminders: [hearth] });
     expect(notification.date).toEqual(fromSriLankaTime('2027-04-14', '10:00'));
+  });
+
+  it('names the nakath and its time, on a phone in Sri Lanka', () => {
+    const [notification] = plan({ nakathReminders: [hearth] });
     expect(notification.title).toBe('Lighting the hearth in 15 minutes');
     expect(notification.body).toBe('Nakath time 10:15 AM');
     expect(notification.url).toBe('/nakath');
