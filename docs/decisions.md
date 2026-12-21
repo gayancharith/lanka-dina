@@ -38,6 +38,8 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - Rahu kalaya and kala horawa are calculated from Colombo's sunrise and sunset, so they stay on the Sri Lanka clock with "Times are Sri Lanka time" when the phone is on another time zone. Showing them converted would suggest they apply where the phone is.
 - Not built: Rahu kalaya from the phone's own sunrise. It needs location permission (privacy policy and Play's data safety form), so it waits until after launch.
 - The seasonal decoration follows the phone's own date.
+- The share image and share text use Sri Lanka time, since they often go to family in Sri Lanka; shared from abroad, they add "Times are Sri Lanka time".
+- The Reminders list sorts and hides past items by the phone's clock, like the times it shows.
 
 ## Android permissions (Dec 18, 2026)
 

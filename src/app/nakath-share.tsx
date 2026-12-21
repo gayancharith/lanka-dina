@@ -11,6 +11,7 @@ import { useNakathFormat } from '@/components/nakath/use-nakath-format';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
 import { getLatestAvurudu, type AvuruduNakath } from '@/data/nakath';
+import { getSriLankaClockOffsetMs } from '@/utils/sri-lanka-time';
 
 function close() {
   if (router.canGoBack()) {
@@ -58,7 +59,7 @@ function NakathShareContent() {
 function SharePreview({ avurudu }: { avurudu: AvuruduNakath }) {
   const { t } = useTranslation();
   const cardRef = useRef<ComponentRef<typeof View>>(null);
-  const { formatDate, formatTime, describe } = useNakathFormat();
+  const { formatDate, formatTime, describe } = useNakathFormat('sriLanka');
   const title = t('nakath.newYearTitle', { year: avurudu.year });
 
   function shareText() {
@@ -67,7 +68,10 @@ function SharePreview({ avurudu }: { avurudu: AvuruduNakath }) {
         .filter(Boolean)
         .join(' · '),
     );
-    Share.share({ message: [title, ...lines, avurudu.source?.name].filter(Boolean).join('\n') });
+    const timeNote = getSriLankaClockOffsetMs() !== 0 && t('nakath.sriLankaTime');
+    Share.share({
+      message: [title, ...lines, timeNote, avurudu.source?.name].filter(Boolean).join('\n'),
+    });
   }
 
   async function shareImage() {

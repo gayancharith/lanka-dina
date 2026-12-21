@@ -550,7 +550,7 @@ describe('Nakath share screen', () => {
   const source =
     'Department of Cultural Affairs · Ministry of Buddhasasana, Religious and Cultural Affairs';
 
-  it('previews the image with every nakath, the source and the app name, on a phone in Sri Lanka', async () => {
+  it('previews the image with every nakath in Sri Lanka time, the source and the app name', async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath-share' });
 
     expect(screen.getByText('Sinhala & Tamil New Year 2027')).toBeOnTheScreen();
@@ -579,7 +579,7 @@ describe('Nakath share screen', () => {
     });
   });
 
-  it('shares the list as text, on a phone in Sri Lanka', async () => {
+  it('shares the list as text in Sri Lanka time', async () => {
     const share = jest
       .spyOn(Share, 'share')
       .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
@@ -594,6 +594,20 @@ describe('Nakath share screen', () => {
       'Apr 14 6:18 PM · Lighting the hearth and cooking · Face north · Wear green',
     );
     expect(message).toContain(source);
+  });
+
+  it('says the shared times are Sri Lanka time when shared from abroad', async () => {
+    jest.spyOn(sriLankaTime, 'getSriLankaClockOffsetMs').mockReturnValue(-12.5 * 60 * 60_000);
+    const share = jest
+      .spyOn(Share, 'share')
+      .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath-share' });
+
+    expect(screen.getByText('Times are Sri Lanka time')).toBeOnTheScreen();
+    await user.press(screen.getByRole('button', { name: 'Share as text' }));
+    const { message } = share.mock.calls[0][0] as { message: string };
+    expect(message).toContain('Times are Sri Lanka time');
   });
 
   it('falls back to text when the phone cannot share files', async () => {

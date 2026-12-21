@@ -29,6 +29,11 @@ export function getNakathMoment(sriLankaDateTime: string): Date {
   return sriLankaClockTime ? fromSriLankaTime(isoDate, sriLankaClockTime) : parseIsoDate(isoDate);
 }
 
+export function toSriLankaWallClock(sriLankaDateTime: string): { date: Date; clockTime?: string } {
+  const [isoDate, clockTime] = sriLankaDateTime.split('T');
+  return { date: parseIsoDate(isoDate), clockTime };
+}
+
 export function toPhoneClock(sriLankaDateTime: string): { date: Date; clockTime?: string } {
   if (!sriLankaDateTime.includes('T')) return { date: parseIsoDate(sriLankaDateTime) };
   const moment = getNakathMoment(sriLankaDateTime);
