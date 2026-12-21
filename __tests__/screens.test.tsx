@@ -697,6 +697,30 @@ describe('Reminders screen', () => {
     expect(screen.getByText('Wed, Apr 14 · 6:18 PM')).toBeOnTheScreen();
   });
 
+  it('lists a nakath and a day reminder in the order they happen on the phone', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+    await user.press(
+      screen.getByRole('switch', { name: 'Remind me: Work, transactions, first meal' }),
+    );
+
+    await act(() => router.push('/day/2027-04-14'));
+    await user.press(screen.getByRole('button', { name: 'Add reminder' }));
+    await user.type(screen.getByLabelText('Note'), 'Call home');
+    await user.press(screen.getByRole('button', { name: 'Save' }));
+    await act(() => router.navigate('/reminders'));
+
+    const nakathFirst = fromSriLankaTime('2027-04-14', '20:18') < new Date(2027, 3, 14, 8, 0);
+    const titles = screen
+      .getAllByText(/^(Work, transactions, first meal|Call home)$/)
+      .map((title) => title.props.children);
+    expect(titles).toEqual(
+      nakathFirst
+        ? ['Work, transactions, first meal', 'Call home']
+        : ['Call home', 'Work, transactions, first meal'],
+    );
+  });
+
   it('creates a reminder from the + button', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/reminders' });
