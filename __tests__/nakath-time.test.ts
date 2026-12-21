@@ -2,11 +2,13 @@ import {
   formatClockTime,
   getDaysUntil,
   isWithinRange,
-  splitDateTime,
+  toPhoneClock,
   toMinutes,
 } from '@/utils/nakath-time';
+import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
-const sunday = (hour: number, minute = 0) => new Date(2026, 10, 8, hour, minute);
+const sunday = (hour: number, minute = 0) =>
+  fromSriLankaTime('2026-11-08', `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`);
 
 describe('toMinutes', () => {
   it('converts a clock time to minutes after midnight', () => {
@@ -16,7 +18,7 @@ describe('toMinutes', () => {
 });
 
 describe('isWithinRange', () => {
-  it('includes the start minute and excludes the end minute', () => {
+  it('includes the start minute and excludes the end minute, on the Sri Lanka clock', () => {
     expect(isWithinRange(sunday(16, 30), '16:30', '18:00')).toBe(true);
     expect(isWithinRange(sunday(17, 59), '16:30', '18:00')).toBe(true);
     expect(isWithinRange(sunday(18, 0), '16:30', '18:00')).toBe(false);
@@ -31,21 +33,21 @@ describe('formatClockTime', () => {
   });
 });
 
-describe('splitDateTime', () => {
-  it('splits a date with a time', () => {
-    expect(splitDateTime('2027-04-14T09:00')).toEqual({
-      date: new Date(2027, 3, 14),
-      clockTime: '09:00',
-    });
+describe('toPhoneClock', () => {
+  it('shows a timed nakath at the same moment on the phone clock', () => {
+    const { date, clockTime } = toPhoneClock('2027-04-14T15:29');
+    const [hours, minutes] = clockTime!.split(':').map(Number);
+    const onPhone = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes);
+    expect(onPhone).toEqual(fromSriLankaTime('2027-04-14', '15:29'));
   });
 
-  it('leaves out the time for an all-day date', () => {
-    expect(splitDateTime('2027-04-13')).toEqual({ date: new Date(2027, 3, 13) });
+  it('keeps an all-day nakath on its date', () => {
+    expect(toPhoneClock('2027-04-13')).toEqual({ date: new Date(2027, 3, 13) });
   });
 });
 
 describe('getDaysUntil', () => {
-  it('counts whole days to the date part of a date and time', () => {
+  it('counts whole days to the date part of a date and time, on a phone in Sri Lanka', () => {
     expect(getDaysUntil(new Date(2027, 3, 13, 23, 0), '2027-04-14T09:00')).toBe(1);
     expect(getDaysUntil(new Date(2027, 3, 14, 10, 0), '2027-04-14T09:00')).toBe(0);
   });

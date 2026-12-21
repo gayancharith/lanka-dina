@@ -1,7 +1,9 @@
 import type { Nakath } from '@/data/nakath';
+import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
 export const WARNING_MINUTES = 15;
 export const ONE_MINUTE = 60_000;
+const ONE_DAY = 24 * 60 * ONE_MINUTE;
 
 export type Announcement = {
   at: Date;
@@ -11,9 +13,7 @@ export type Announcement = {
 
 export function getStartTime(nakath: Nakath): Date {
   const [isoDate, clockTime] = nakath.startsAt.split('T');
-  const [year, month, day] = isoDate.split('-').map(Number);
-  const [hours, minutes] = clockTime.split(':').map(Number);
-  return new Date(year, month - 1, day, hours, minutes);
+  return fromSriLankaTime(isoDate, clockTime);
 }
 
 function getTimedNakath(items: Nakath[]): Nakath[] {
@@ -30,12 +30,8 @@ export function isReadAloudWindow(items: Nakath[], now: Date): boolean {
   const timed = getTimedNakath(items);
   if (timed.length === 0) return false;
 
-  const firstStart = getStartTime(timed[0]);
-  const dayBeforeFirst = new Date(
-    firstStart.getFullYear(),
-    firstStart.getMonth(),
-    firstStart.getDate() - 1,
-  );
+  const [firstDate] = timed[0].startsAt.split('T');
+  const dayBeforeFirst = new Date(fromSriLankaTime(firstDate).getTime() - ONE_DAY);
   return now >= dayBeforeFirst && now < getStartTime(timed[timed.length - 1]);
 }
 

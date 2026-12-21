@@ -14,6 +14,8 @@ import { notifyDataUpdated } from '@/data/data-updates';
 import i18n from '@/i18n';
 import { applyDataFile } from '@/db/apply-data-file';
 import { loadSettings, saveSettings } from '@/settings/settings-storage';
+import * as sriLankaTime from '@/utils/sri-lanka-time';
+import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
 const APP_DIRECTORY = {
   appDir: 'src/app',
@@ -28,6 +30,7 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.useRealTimers();
+  jest.restoreAllMocks();
 });
 
 describe('Language picker', () => {
@@ -177,7 +180,7 @@ describe('Day detail screen', () => {
     expect(screen.getByText('This month')).toBeOnTheScreen();
   });
 
-  it("shows the Rahu kalaya from that day's sunrise and sunset, without an incomplete Maru, on a phone in Sri Lanka", async () => {
+  it("shows the Rahu kalaya from that day's sunrise and sunset in Sri Lanka time, without an incomplete Maru", async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-24' });
 
     expect(screen.getByText('2:53 PM – 4:22 PM')).toBeOnTheScreen();
@@ -351,6 +354,14 @@ describe('Nakath screen', () => {
     ).toBeOnTheScreen();
   });
 
+  it('shows each nakath at the same moment on the phone clock, wherever the phone is', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    const dawn = fromSriLankaTime('2027-04-14', '15:29');
+    const onPhone = new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' }).format(dawn);
+    expect(screen.getAllByText(onPhone).length).toBeGreaterThan(0);
+  });
+
   it('names the nakath source after the last nakath, as plain text', async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
     const source =
@@ -393,7 +404,7 @@ describe('Avurudu read aloud', () => {
   const readAloud = () => screen.getByRole('switch', { name: 'Read aloud' });
 
   beforeEach(() => {
-    jest.setSystemTime(new Date(2027, 3, 14, 18, 0));
+    jest.setSystemTime(fromSriLankaTime('2027-04-14', '18:00'));
     jest.mocked(Speech.speak).mockClear();
   });
 
@@ -404,7 +415,7 @@ describe('Avurudu read aloud', () => {
     expect(screen.queryByRole('switch', { name: 'Read aloud' })).not.toBeOnTheScreen();
   });
 
-  it('names the next nakath, warns 15 minutes before and speaks again on time', async () => {
+  it('names the next nakath, warns 15 minutes before and speaks again on time, on a phone in Sri Lanka', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 
@@ -438,8 +449,8 @@ describe('Avurudu read aloud', () => {
     expect(deactivateKeepAwake).toHaveBeenCalled();
   });
 
-  it('reads the full warning when turned on less than 15 minutes before a nakath', async () => {
-    jest.setSystemTime(new Date(2027, 3, 14, 18, 10));
+  it('reads the full warning when turned on less than 15 minutes before a nakath, on a phone in Sri Lanka', async () => {
+    jest.setSystemTime(fromSriLankaTime('2027-04-14', '18:10'));
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 
@@ -451,7 +462,7 @@ describe('Avurudu read aloud', () => {
   });
 
   it('says when the last nakath has passed and switches itself off', async () => {
-    jest.setSystemTime(new Date(2027, 3, 22, 11, 30));
+    jest.setSystemTime(fromSriLankaTime('2027-04-22', '11:30'));
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 
@@ -465,7 +476,7 @@ describe('Avurudu read aloud', () => {
     expect(screen.queryByRole('switch', { name: 'Read aloud' })).not.toBeOnTheScreen();
   });
 
-  it('reads Sinhala times on a 12-hour clock with the time of day', async () => {
+  it('reads Sinhala times on a 12-hour clock with the time of day, on a phone in Sri Lanka', async () => {
     jest.mocked(Speech.getAvailableVoicesAsync).mockResolvedValueOnce([
       { identifier: 'si-lk-voice', name: 'si-lk-voice', quality: 'Default', language: 'si-LK' },
     ] as Speech.Voice[]);
@@ -485,7 +496,7 @@ describe('Avurudu read aloud', () => {
     }
   });
 
-  it('reads in English when the phone has no Sinhala voice', async () => {
+  it('reads in English when the phone has no Sinhala voice, on a phone in Sri Lanka', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await act(() => i18n.changeLanguage('si'));
     try {
@@ -511,7 +522,7 @@ describe('Nakath share screen', () => {
   const source =
     'Department of Cultural Affairs · Ministry of Buddhasasana, Religious and Cultural Affairs';
 
-  it('previews the image with every nakath, the source and the app name', async () => {
+  it('previews the image with every nakath, the source and the app name, on a phone in Sri Lanka', async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath-share' });
 
     expect(screen.getByText('Sinhala & Tamil New Year 2027')).toBeOnTheScreen();
@@ -540,7 +551,7 @@ describe('Nakath share screen', () => {
     });
   });
 
-  it('shares the list as text', async () => {
+  it('shares the list as text, on a phone in Sri Lanka', async () => {
     const share = jest
       .spyOn(Share, 'share')
       .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
@@ -571,7 +582,8 @@ describe('Nakath share screen', () => {
     expect(share).toHaveBeenCalled();
   });
 
-  it("shows today's Rahu kalaya and kala horawa, without an incomplete Maru, on a phone in Sri Lanka", async () => {
+  it("shows Sri Lanka's Rahu kalaya and kala horawa for today, without an incomplete Maru", async () => {
+    jest.setSystemTime(fromSriLankaTime('2026-11-07', '09:00'));
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 
@@ -583,6 +595,22 @@ describe('Nakath share screen', () => {
     expect(screen.getByText('Calculated from Colombo sunrise and sunset')).toBeOnTheScreen();
     expect(screen.queryByText('Maru direction')).not.toBeOnTheScreen();
     expect(screen.getByText('Sun')).toBeOnTheScreen();
+  });
+
+  it('says Rahu kalaya is Sri Lanka time on a phone abroad', async () => {
+    const losAngelesBehindSriLanka = 13.5 * 60 * 60 * 1000;
+    jest.spyOn(sriLankaTime, 'getSriLankaClockOffsetMs').mockReturnValue(losAngelesBehindSriLanka);
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-24' });
+
+    expect(screen.getByText('2:53 PM – 4:22 PM')).toBeOnTheScreen();
+    expect(screen.getByText('Times are Sri Lanka time')).toBeOnTheScreen();
+  });
+
+  it('leaves the Sri Lanka time note out when the phone is on Sri Lanka time', async () => {
+    jest.spyOn(sriLankaTime, 'getSriLankaClockOffsetMs').mockReturnValue(0);
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/day/2026-11-24' });
+
+    expect(screen.queryByText('Times are Sri Lanka time')).not.toBeOnTheScreen();
   });
 
   it('shows aya-waya once a lagna is set', async () => {
@@ -623,7 +651,7 @@ describe('Reminders screen', () => {
     });
   });
 
-  it('lists reminders set on days and nakath, soonest first', async () => {
+  it('lists reminders set on days and nakath, soonest first, on a phone in Sri Lanka', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
     await user.press(

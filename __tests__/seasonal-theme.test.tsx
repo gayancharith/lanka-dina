@@ -8,6 +8,7 @@ import type { ThemeRule } from '@/seasonal/theme-rules';
 import { useSeasonalEffect } from '@/seasonal/use-seasonal-effect';
 import { SettingsProvider } from '@/settings/settings-context';
 import { saveSettings, loadSettings } from '@/settings/settings-storage';
+import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
 const day = (year: number, month: number, date: number) => new Date(year, month - 1, date);
 
@@ -61,7 +62,10 @@ describe('getSeasonalEffect, from the bundled holidays and themes', () => {
 
 describe('the Avurudu milk pot', () => {
   const at = (year: number, month: number, date: number, hours: number, minutes: number) =>
-    new Date(year, month - 1, date, hours, minutes);
+    fromSriLankaTime(
+      `${year}-${String(month).padStart(2, '0')}-${String(date).padStart(2, '0')}`,
+      `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`,
+    );
 
   it('stays calm until the hearth-lighting nakath, then boils over for the rest of the window', () => {
     expect(getSeasonalTheme(at(2027, 4, 5, 10, 0))?.lit).toBe(false);

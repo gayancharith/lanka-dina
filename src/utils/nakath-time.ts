@@ -1,4 +1,5 @@
 import { getDaysBetween, parseIsoDate } from '@/utils/calendar';
+import { fromSriLankaTime, toSriLankaClock } from '@/utils/sri-lanka-time';
 
 const MINUTES_PER_HOUR = 60;
 export function toMinutes(clockTime: string): number {
@@ -7,7 +8,7 @@ export function toMinutes(clockTime: string): number {
 }
 
 export function isWithinRange(now: Date, start: string, end: string): boolean {
-  const minutesNow = now.getHours() * MINUTES_PER_HOUR + now.getMinutes();
+  const minutesNow = toMinutes(toSriLankaClock(now).clockTime);
   return minutesNow >= toMinutes(start) && minutesNow < toMinutes(end);
 }
 
@@ -19,11 +20,18 @@ export function formatClockTime(clockTime: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(time);
 }
 
-export function splitDateTime(isoDateTime: string): { date: Date; clockTime?: string } {
-  const [isoDate, clockTime] = isoDateTime.split('T');
-  return { date: parseIsoDate(isoDate), ...(clockTime ? { clockTime } : {}) };
+export function toPhoneClock(sriLankaDateTime: string): { date: Date; clockTime?: string } {
+  const [isoDate, sriLankaClockTime] = sriLankaDateTime.split('T');
+  if (!sriLankaClockTime) return { date: parseIsoDate(isoDate) };
+  const moment = fromSriLankaTime(isoDate, sriLankaClockTime);
+  const hours = String(moment.getHours()).padStart(2, '0');
+  const minutes = String(moment.getMinutes()).padStart(2, '0');
+  return {
+    date: new Date(moment.getFullYear(), moment.getMonth(), moment.getDate()),
+    clockTime: `${hours}:${minutes}`,
+  };
 }
 
-export function getDaysUntil(today: Date, isoDateTime: string): number {
-  return getDaysBetween(today, splitDateTime(isoDateTime).date);
+export function getDaysUntil(today: Date, sriLankaDateTime: string): number {
+  return getDaysBetween(today, toPhoneClock(sriLankaDateTime).date);
 }

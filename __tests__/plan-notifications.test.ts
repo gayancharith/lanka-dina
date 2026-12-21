@@ -6,6 +6,7 @@ import {
   planNotifications,
   type PlannedNotification,
 } from '@/notifications/plan-notifications';
+import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
 const poya: Holiday = {
   id: 'poya',
@@ -134,9 +135,9 @@ describe('nakath reminders', () => {
     startsAt: '2027-04-14T10:15',
   };
 
-  it('fires 15 minutes before a timed nakath', () => {
+  it('fires 15 minutes before a timed nakath, on a phone in Sri Lanka', () => {
     const [notification] = plan({ nakathReminders: [hearth] });
-    expect(notification.date).toEqual(new Date(2027, 3, 14, 10, 0));
+    expect(notification.date).toEqual(fromSriLankaTime('2027-04-14', '10:00'));
     expect(notification.title).toBe('Lighting the hearth in 15 minutes');
     expect(notification.body).toBe('Nakath time 10:15 AM');
     expect(notification.url).toBe('/nakath');
