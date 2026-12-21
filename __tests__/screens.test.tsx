@@ -437,6 +437,34 @@ describe('Avurudu read aloud', () => {
     expect(spoken()[2]).toBe("It's time: Lighting the hearth and cooking. Face north. Wear green.");
   });
 
+  it('warns 15 minutes before a nakath and speaks again on time, wherever the phone is', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    await user.press(await screen.findByRole('switch', { name: 'Read aloud' }));
+    await act(async () => jest.advanceTimersByTime(3 * 60_000 - 1_000));
+    expect(spoken()).toHaveLength(1);
+
+    await act(async () => jest.advanceTimersByTime(1_000));
+    expect(spoken()[1]).toMatch(/^In 15 minutes: Lighting the hearth and cooking /);
+
+    await act(async () => jest.advanceTimersByTime(15 * 60_000 - 1_000));
+    expect(spoken()).toHaveLength(2);
+
+    await act(async () => jest.advanceTimersByTime(1_000));
+    expect(spoken()[2]).toMatch(/^It's time: Lighting the hearth and cooking\./);
+  });
+
+  it('counts the minutes left when turned on less than 15 minutes before, wherever the phone is', async () => {
+    jest.setSystemTime(fromSriLankaTime('2027-04-14', '18:10'));
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+
+    await user.press(await screen.findByRole('switch', { name: 'Read aloud' }));
+
+    expect(spoken()[0]).toMatch(/^In 8 minutes: Lighting the hearth and cooking /);
+  });
+
   it('stops speaking and lets the screen sleep when turned off', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });

@@ -12,7 +12,7 @@ import {
   type ThemeRule,
 } from '@/seasonal/theme-rules';
 import { getDaysBetween, parseIsoDate, toIsoDate } from '@/utils/calendar';
-import { fromSriLankaTime } from '@/utils/sri-lanka-time';
+import { getNakathMoment } from '@/utils/nakath-time';
 
 export type NearbyHoliday = { id: string; date: string; type: string };
 
@@ -120,17 +120,12 @@ function getCountdownNakathStart(year: number): string | undefined {
   return countdownKey ? getNakathStart(year, countdownKey) : undefined;
 }
 
-function toMoment(sriLankaDateTime: string): Date {
-  const [isoDate, clockTime] = sriLankaDateTime.split('T');
-  return fromSriLankaTime(isoDate, clockTime);
-}
-
 function isLit({ rule, holiday }: HolidayMatch, now: Date): boolean {
   if (!('litFromNakath' in rule) || !rule.litFromNakath) return true;
   const year = Number(holiday.date.slice(0, 4));
   const litFrom =
     getNakathStart(year, rule.litFromNakath) ?? getCountdownNakathStart(year) ?? holiday.date;
-  return now >= toMoment(litFrom);
+  return now >= getNakathMoment(litFrom);
 }
 
 export type SeasonalTheme = { effect: SeasonalEffect; lit: boolean };

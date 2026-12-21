@@ -20,10 +20,18 @@ export function formatClockTime(clockTime: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(time);
 }
 
-export function toPhoneClock(sriLankaDateTime: string): { date: Date; clockTime?: string } {
+export function getNakathDate(sriLankaDateTime: string): string {
+  return sriLankaDateTime.split('T')[0];
+}
+
+export function getNakathMoment(sriLankaDateTime: string): Date {
   const [isoDate, sriLankaClockTime] = sriLankaDateTime.split('T');
-  if (!sriLankaClockTime) return { date: parseIsoDate(isoDate) };
-  const moment = fromSriLankaTime(isoDate, sriLankaClockTime);
+  return fromSriLankaTime(isoDate, sriLankaClockTime);
+}
+
+export function toPhoneClock(sriLankaDateTime: string): { date: Date; clockTime?: string } {
+  if (!sriLankaDateTime.includes('T')) return { date: parseIsoDate(sriLankaDateTime) };
+  const moment = getNakathMoment(sriLankaDateTime);
   const hours = String(moment.getHours()).padStart(2, '0');
   const minutes = String(moment.getMinutes()).padStart(2, '0');
   return {
