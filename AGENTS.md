@@ -122,7 +122,7 @@ First launch: `/language` asks for the language (සිංහල, தமிழ�
 - PR body: the four lines of `.github/pull_request_template.md`: why, decisions (mark the ones you made without asking), evidence (checks, Maestro flows, devices) and what wasn't verified
 - `main` requires a passing CI `check` job and resolved review threads, so `gh pr merge` fails until both hold
 - CodeRabbit reviews each PR. Before merging, wait for its review, then answer every thread: fix it (a bug fix comes with a failing test), or reply why not (an accepted risk, or a follow-up added to `docs/roadmap.md`), then resolve the thread (GraphQL `resolveReviewThread`). Tell the user about any finding you didn't fix
-- If CodeRabbit skips the PR (review limit), run an AI code review of the branch with your own tool and handle its findings the same way
+- If CodeRabbit skips the PR (review limit), the `CodeRabbit skip` workflow labels it `needs-own-review`. Before merging, check the labels (`gh pr view --json labels`); with that label, run an AI code review of the branch with your own tool, handle its findings the same way, then remove the label
 - Before every production build, run `npm run release:smoke` (see `docs/releasing.md`)
 
 ## Rules
