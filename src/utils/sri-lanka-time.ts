@@ -7,11 +7,15 @@ const ONE_MINUTE = 60_000;
 export function fromSriLankaTime(isoDate: string, clockTime = '00:00'): Date {
   const [year, month, day] = isoDate.split('-').map(Number);
   const [hours, minutes] = clockTime.split(':').map(Number);
-  return new Date(Date.UTC(year, month - 1, day, hours, minutes) - SRI_LANKA_OFFSET_MINUTES * ONE_MINUTE);
+  return new Date(
+    Date.UTC(year, month - 1, day, hours, minutes) - SRI_LANKA_OFFSET_MINUTES * ONE_MINUTE,
+  );
 }
 
 export function toSriLankaClock(moment: Date): { isoDate: string; clockTime: string } {
-  const wallClock = new Date(moment.getTime() + SRI_LANKA_OFFSET_MINUTES * ONE_MINUTE).toISOString();
+  const wallClock = new Date(
+    moment.getTime() + SRI_LANKA_OFFSET_MINUTES * ONE_MINUTE,
+  ).toISOString();
   return { isoDate: wallClock.slice(0, 10), clockTime: wallClock.slice(11, 16) };
 }
 

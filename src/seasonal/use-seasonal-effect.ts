@@ -6,16 +6,16 @@ import { useSettings } from '@/settings/settings-context';
 export type SeasonalDisplay = { effect: SeasonalEffect; moving: boolean; lit: boolean };
 
 const hasStillVersion: Record<SeasonalEffect, boolean> = {
-  snow: false,
-  blossoms: false,
+  'snow': false,
+  'blossoms': false,
   'avurudu-table': true,
   'lotus-petals': false,
-  lanterns: true,
+  'lanterns': true,
   'sun-rays': true,
-  torches: true,
-  crescent: true,
+  'torches': true,
+  'crescent': true,
   'oil-lamps': true,
-  bunting: true,
+  'bunting': true,
   'full-moon': true,
 };
 

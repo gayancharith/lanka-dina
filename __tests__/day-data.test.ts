@@ -38,7 +38,12 @@ describe('day reminders', () => {
     addDayReminder({ ...christmas, time: '09:00', note: 'Call mum' });
     const [flowers, call] = getDayRemindersOn('2026-12-25');
 
-    updateDayReminder(flowers.id, { date: '2026-12-26', time: '10:00', note: ' ', holidayId: null });
+    updateDayReminder(flowers.id, {
+      date: '2026-12-26',
+      time: '10:00',
+      note: ' ',
+      holidayId: null,
+    });
     expect(getDayReminder(flowers.id)).toEqual({
       id: flowers.id,
       date: '2026-12-26',

@@ -14,7 +14,10 @@ const rules = bundledDataFiles.find(
 )!;
 
 const atSriLankaTime = (isoDate: string, hours: number, minutes: number) =>
-  fromSriLankaTime(isoDate, `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`);
+  fromSriLankaTime(
+    isoDate,
+    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`,
+  );
 const sunday = (hours: number, minutes = 0) => atSriLankaTime('2026-11-22', hours, minutes);
 const monday = (hours: number, minutes = 0) => atSriLankaTime('2026-11-23', hours, minutes);
 

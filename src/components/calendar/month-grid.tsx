@@ -1,13 +1,9 @@
-import { Link } from "expo-router";
-import { Pressable, View } from "react-native";
+import { Link } from 'expo-router';
+import { Pressable, View } from 'react-native';
 
-import { HolidayDot } from "@/components/calendar/holiday-dot";
-import { Text } from "@/components/text";
-import {
-  getDotTypeByDay,
-  type Holiday,
-  type HolidayType,
-} from "@/data/holidays";
+import { HolidayDot } from '@/components/calendar/holiday-dot';
+import { Text } from '@/components/text';
+import { getDotTypeByDay, type Holiday, type HolidayType } from '@/data/holidays';
 import {
   getMonthGridWeeks,
   getWeekdayLabels,
@@ -15,16 +11,13 @@ import {
   toIsoDate,
   type WeekStart,
   type YearMonth,
-} from "@/utils/calendar";
+} from '@/utils/calendar';
 
 const DAY_ROW_HEIGHT = 48;
 const DAY_ROW_GAP = 4;
 const SUNDAY = 0;
 
-export function getMonthGridHeight(
-  yearMonth: YearMonth,
-  weekStartsOn: WeekStart,
-): number {
+export function getMonthGridHeight(yearMonth: YearMonth, weekStartsOn: WeekStart): number {
   const weekCount = getMonthGridWeeks(yearMonth, weekStartsOn).length;
   return weekCount * DAY_ROW_HEIGHT + (weekCount - 1) * DAY_ROW_GAP;
 }
@@ -41,9 +34,7 @@ export function WeekdayHeader({ weekStartsOn, locale }: WeekdayHeaderProps) {
         <Text
           key={position}
           className={`flex-1 py-2 text-center text-xs font-semibold ${
-            (weekStartsOn + position) % 7 === SUNDAY
-              ? "text-sunday"
-              : "text-text-muted"
+            (weekStartsOn + position) % 7 === SUNDAY ? 'text-sunday' : 'text-text-muted'
           }`}
         >
           {label}
@@ -61,13 +52,7 @@ type MonthGridProps = {
   locale: string;
 };
 
-export function MonthGrid({
-  yearMonth,
-  weekStartsOn,
-  today,
-  holidays,
-  locale,
-}: MonthGridProps) {
+export function MonthGrid({ yearMonth, weekStartsOn, today, holidays, locale }: MonthGridProps) {
   const weeks = getMonthGridWeeks(yearMonth, weekStartsOn);
   const holidayTypeByDay = getDotTypeByDay(holidays);
 
@@ -83,9 +68,7 @@ export function MonthGrid({
                 day={day}
                 locale={locale}
                 isToday={day !== null && isSameDay(today, yearMonth, day)}
-                holidayType={
-                  day === null ? undefined : holidayTypeByDay.get(day)
-                }
+                holidayType={day === null ? undefined : holidayTypeByDay.get(day)}
               />
             ))}
           </View>
@@ -95,7 +78,6 @@ export function MonthGrid({
   );
 }
 
-
 type DayCellProps = {
   yearMonth: YearMonth;
   day: number | null;
@@ -104,44 +86,34 @@ type DayCellProps = {
   holidayType?: HolidayType;
 };
 
-function DayCell({
-  yearMonth,
-  day,
-  locale,
-  isToday,
-  holidayType,
-}: DayCellProps) {
-  if (day === null)
-    return <View className="flex-1" style={{ height: DAY_ROW_HEIGHT }} />;
+function DayCell({ yearMonth, day, locale, isToday, holidayType }: DayCellProps) {
+  if (day === null) return <View className="flex-1" style={{ height: DAY_ROW_HEIGHT }} />;
 
   const date = new Date(yearMonth.year, yearMonth.monthIndex, day);
   const dateLabel = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
   }).format(date);
-  const isPoya = holidayType === "poya";
+  const isPoya = holidayType === 'poya';
   const isSunday = date.getDay() === SUNDAY;
   const dayTextStyle = isToday
-    ? "font-bold text-on-inverse"
+    ? 'font-bold text-on-inverse'
     : isPoya
-      ? "font-bold text-on-poya-fill"
-      : holidayType === "public"
-        ? "font-bold text-holiday"
+      ? 'font-bold text-on-poya-fill'
+      : holidayType === 'public'
+        ? 'font-bold text-holiday'
         : isSunday
-          ? "font-medium text-sunday"
-          : "font-medium text-text";
+          ? 'font-medium text-sunday'
+          : 'font-medium text-text';
   const highlightStyle = isToday
-    ? `bg-inverse ${isPoya ? "border-2 border-poya" : ""}`
+    ? `bg-inverse ${isPoya ? 'border-2 border-poya' : ''}`
     : isPoya
-      ? "bg-poya-fill"
-      : "";
+      ? 'bg-poya-fill'
+      : '';
 
   return (
-    <Link
-      href={{ pathname: "/day/[date]", params: { date: toIsoDate(date) } }}
-      asChild
-    >
+    <Link href={{ pathname: '/day/[date]', params: { date: toIsoDate(date) } }} asChild>
       <Pressable
         accessibilityLabel={dateLabel}
         className="flex-1 items-center justify-center gap-[2px]"
@@ -150,11 +122,11 @@ function DayCell({
         {({ pressed }) => (
           <>
             <View
-              className={`h-10 w-10 items-center justify-center rounded-full ${highlightStyle || (pressed ? "bg-subtle" : "")}`}
+              className={`h-10 w-10 items-center justify-center rounded-full ${highlightStyle || (pressed ? 'bg-subtle' : '')}`}
             >
               <Text className={`text-[15px] ${dayTextStyle}`}>{day}</Text>
             </View>
-            {holidayType === "public" ? (
+            {holidayType === 'public' ? (
               <HolidayDot type="public" size="small" />
             ) : (
               <View className="h-[5px] w-[5px]" />

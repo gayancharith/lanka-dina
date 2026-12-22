@@ -4,12 +4,7 @@ import type { Holiday } from '@/data/holidays';
 import type { DayReminder, NakathReminder } from '@/data/scheduled-reminders';
 import { findLongWeekends } from '@/notifications/long-weekends';
 import { parseIsoDate } from '@/utils/calendar';
-import {
-  formatClockTime,
-  getNakathDate,
-  getNakathMoment,
-  toPhoneClock,
-} from '@/utils/nakath-time';
+import { formatClockTime, getNakathDate, getNakathMoment, toPhoneClock } from '@/utils/nakath-time';
 
 export const POYA_REMINDER_TIME = '19:00';
 export const LONG_WEEKEND_REMINDER_TIME = '09:00';

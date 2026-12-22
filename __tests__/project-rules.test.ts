@@ -128,7 +128,8 @@ describe('source code', () => {
 });
 
 const rootDirectory = path.join(__dirname, '..');
-const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(rootDirectory, file), 'utf8'));
+const readJson = (file: string) =>
+  JSON.parse(fs.readFileSync(path.join(rootDirectory, file), 'utf8'));
 
 describe('app config', () => {
   const { expo } = readJson('app.json');
@@ -154,7 +155,9 @@ describe('app config', () => {
 
   it('turns on real ads only in production builds', () => {
     const profilesWithRealAds = Object.entries(readJson('eas.json').build)
-      .filter(([, profile]) => (profile as { env?: Record<string, string> }).env?.EXPO_PUBLIC_REAL_ADS)
+      .filter(
+        ([, profile]) => (profile as { env?: Record<string, string> }).env?.EXPO_PUBLIC_REAL_ADS,
+      )
       .map(([name]) => name);
     expect(profilesWithRealAds).toEqual(['production']);
   });
@@ -165,7 +168,11 @@ describe('app config', () => {
       .filter((file) => fs.readFileSync(file, 'utf8').includes('<AdBanner'))
       .map((file) => path.relative(path.join(sourceDirectory, 'app'), file))
       .sort();
-    expect(screensWithAds).toEqual(['(tabs)/index.tsx', '(tabs)/nakath.tsx', '(tabs)/upcoming.tsx']);
+    expect(screensWithAds).toEqual([
+      '(tabs)/index.tsx',
+      '(tabs)/nakath.tsx',
+      '(tabs)/upcoming.tsx',
+    ]);
   });
 });
 
@@ -228,7 +235,11 @@ describe('Play Store listings', () => {
     (_, { fullDescription }) => {
       const missingSources = holidaySourceUrls.filter((url) => !fullDescription.includes(url));
       expect(missingSources).toEqual([]);
-      const lastParagraph = fullDescription.trim().split(/\n\s*\n/).at(-1) ?? '';
+      const lastParagraph =
+        fullDescription
+          .trim()
+          .split(/\n\s*\n/)
+          .at(-1) ?? '';
       expect(lastParagraph).toMatch(/^Lankadina /);
     },
   );
@@ -252,7 +263,8 @@ describe('agent instructions', () => {
   });
 
   it('point only at files that exist', () => {
-    const repoPath = /`((?:docs|scripts|data|src|\.maestro|\.github|__tests__|jest|site)\/[^`*{}[\]<> ]+\.\w+)`/g;
+    const repoPath =
+      /`((?:docs|scripts|data|src|\.maestro|\.github|__tests__|jest|site)\/[^`*{}[\]<> ]+\.\w+)`/g;
     const missing = [...agents.matchAll(repoPath)]
       .map(([, file]) => file)
       .filter((file) => !fs.existsSync(path.join(rootDirectory, file)));

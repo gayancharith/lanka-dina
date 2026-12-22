@@ -51,7 +51,9 @@ export function DayReminders({ isoDate }: { isoDate: string }) {
               size={18}
               tintColor={colors['on-inverse']}
             />
-            <Text className="text-[15px] font-semibold text-on-inverse">{t('day.addReminder')}</Text>
+            <Text className="text-[15px] font-semibold text-on-inverse">
+              {t('day.addReminder')}
+            </Text>
           </Pressable>
         </View>
       )}

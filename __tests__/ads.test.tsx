@@ -123,7 +123,11 @@ describe('privacy choices', () => {
 describe('store screenshot builds', () => {
   function adBannerWithStoreScreenshots(isDevelopmentBuild: boolean) {
     jest.replaceProperty(process, 'env', { ...process.env, EXPO_PUBLIC_STORE_SCREENSHOTS: 'true' });
-    jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', isDevelopmentBuild);
+    jest.replaceProperty(
+      globalThis as unknown as { __DEV__: boolean },
+      '__DEV__',
+      isDevelopmentBuild,
+    );
     let banner: unknown;
     jest.isolateModules(() => {
       banner = require('@/components/ads/ad-banner').AdBanner();

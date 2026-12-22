@@ -8,7 +8,10 @@ import {
 import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
 const sunday = (hour: number, minute = 0) =>
-  fromSriLankaTime('2026-11-08', `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`);
+  fromSriLankaTime(
+    '2026-11-08',
+    `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+  );
 
 describe('toMinutes', () => {
   it('converts a clock time to minutes after midnight', () => {

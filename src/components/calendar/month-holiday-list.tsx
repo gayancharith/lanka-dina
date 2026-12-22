@@ -19,11 +19,7 @@ export function MonthHolidayList({ holidays }: MonthHolidayListProps) {
         <Text className="text-[13px] text-text-secondary">{t('calendar.noHolidaysThisMonth')}</Text>
       ) : (
         holidays.map((holiday) => (
-          <HolidayCard
-            key={holiday.id}
-            holiday={holiday}
-            trailing={null}
-          />
+          <HolidayCard key={holiday.id} holiday={holiday} trailing={null} />
         ))
       )}
     </View>
