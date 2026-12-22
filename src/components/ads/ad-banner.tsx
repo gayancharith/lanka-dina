@@ -6,7 +6,7 @@ import { BannerAd, BannerAdSize, useForeground } from 'react-native-google-mobil
 import { BANNER_AD_UNIT_ID } from '@/ads/ad-units';
 import { useAdsReady } from '@/ads/ads';
 
-const hiddenForStoreScreenshots = process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === 'true';
+const hiddenForStoreScreenshots = __DEV__ && process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === 'true';
 
 export function AdBanner() {
   return hiddenForStoreScreenshots ? null : <LoadedBanner />;

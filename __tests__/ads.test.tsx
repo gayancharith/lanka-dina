@@ -121,12 +121,23 @@ describe('privacy choices', () => {
 });
 
 describe('store screenshot builds', () => {
-  it('leave the ad banner out', () => {
+  function adBannerWithStoreScreenshots(isDevelopmentBuild: boolean) {
+    jest.replaceProperty(process, 'env', { ...process.env, EXPO_PUBLIC_STORE_SCREENSHOTS: 'true' });
+    jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', isDevelopmentBuild);
+    let banner: unknown;
     jest.isolateModules(() => {
-      process.env.EXPO_PUBLIC_STORE_SCREENSHOTS = 'true';
-      const { AdBanner } = require('@/components/ads/ad-banner');
-      expect(AdBanner()).toBeNull();
+      banner = require('@/components/ads/ad-banner').AdBanner();
     });
-    delete process.env.EXPO_PUBLIC_STORE_SCREENSHOTS;
+    return banner;
+  }
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it('leave the ad banner out of development builds', () => {
+    expect(adBannerWithStoreScreenshots(true)).toBeNull();
+  });
+
+  it('keep the ad banner in release builds', () => {
+    expect(adBannerWithStoreScreenshots(false)).not.toBeNull();
   });
 });
