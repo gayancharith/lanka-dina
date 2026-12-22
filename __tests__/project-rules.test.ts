@@ -264,8 +264,17 @@ describe('agent instructions', () => {
 
   it('point only at files that exist', () => {
     const repoPath =
-      /`((?:docs|scripts|data|src|\.maestro|\.github|__tests__|jest|site)\/[^`*{}[\]<> ]+\.\w+)`/g;
-    const missing = [...agents.matchAll(repoPath)]
+      /`((?:docs|scripts|data|src|\.maestro|\.github|__tests__|jest|site)\/[^`*{}[\]<> ]+\.\w+|[A-Z_]+\.md)`/g;
+    const instructions = [
+      'AGENTS.md',
+      'docs/screens.md',
+      'docs/data-model.md',
+      'docs/design-tokens.md',
+      'docs/e2e.md',
+    ]
+      .map((file) => fs.readFileSync(path.join(rootDirectory, file), 'utf8'))
+      .join('\n');
+    const missing = [...instructions.matchAll(repoPath)]
       .map(([, file]) => file)
       .filter((file) => !fs.existsSync(path.join(rootDirectory, file)));
     expect(missing).toEqual([]);
