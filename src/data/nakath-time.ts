@@ -1,7 +1,7 @@
 import { getDaysBetween, parseIsoDate } from '@/utils/calendar';
 import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
-export type ClockReading = { date: Date; clockTime?: string };
+type ClockReading = { date: Date; clockTime?: string };
 
 export type NakathTime = {
   readonly isTimed: boolean;
