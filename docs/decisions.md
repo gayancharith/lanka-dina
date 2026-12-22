@@ -1,6 +1,6 @@
 # Decisions
 
-Product decisions agreed with the owner, with the reason for each. The current behavior is in `AGENTS.md` (Screens); this file keeps why it is that way and what is still open. Add a section when a planning session settles something.
+Product decisions agreed with the owner, with the reason for each. The current behavior is in `docs/screens.md`; this file keeps why it is that way and what is still open. Add a section when a planning session settles something.
 
 ## Reminders (Dec 5, 2026)
 
@@ -53,3 +53,4 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - Formatting is Prettier with the repo's `.prettierrc`, checked in `npm run check` and CI, so no agent's default formatter rewrites whole files. (Dec 22, 2026)
 - A PR whose CodeRabbit review was skipped gets the `needs-own-review` label from a workflow; the agent runs its own review and removes the label. The label doesn't block merging. (Dec 22, 2026)
 - Instructions live in `AGENTS.md` and decisions here, not in one AI tool's own files or memory, so the project can change tools without losing them.
+- `AGENTS.md` stays short and points to docs (`docs/screens.md`, `docs/data-model.md`, `docs/design-tokens.md`, `docs/e2e.md`) so every agent's context holds only what most tasks need. Judgement rules for reviewers live in `CODING_STANDARDS.md`. (Dec 22, 2026)
