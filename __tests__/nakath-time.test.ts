@@ -1,57 +1,60 @@
-import {
-  formatClockTime,
-  getDaysUntil,
-  isWithinRange,
-  toPhoneClock,
-  toMinutes,
-} from '@/utils/nakath-time';
+import { parseNakathTime } from '@/data/nakath-time';
 import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
-const sunday = (hour: number, minute = 0) =>
-  fromSriLankaTime(
-    '2026-11-08',
-    `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
-  );
+describe('a timed nakath', () => {
+  const hearth = parseNakathTime('2027-04-14T15:29');
 
-describe('toMinutes', () => {
-  it('converts a clock time to minutes after midnight', () => {
-    expect(toMinutes('00:00')).toBe(0);
-    expect(toMinutes('16:30')).toBe(990);
+  it('happens at its Sri Lanka time, wherever the phone is', () => {
+    expect(hearth.isTimed).toBe(true);
+    expect(hearth.moment()).toEqual(fromSriLankaTime('2027-04-14', '15:29'));
   });
-});
 
-describe('isWithinRange', () => {
-  it('includes the start minute and excludes the end minute, on the Sri Lanka clock', () => {
-    expect(isWithinRange(sunday(16, 30), '16:30', '18:00')).toBe(true);
-    expect(isWithinRange(sunday(17, 59), '16:30', '18:00')).toBe(true);
-    expect(isWithinRange(sunday(18, 0), '16:30', '18:00')).toBe(false);
-    expect(isWithinRange(sunday(16, 29), '16:30', '18:00')).toBe(false);
-  });
-});
-
-describe('formatClockTime', () => {
-  it('formats a 24-hour clock time for the locale', () => {
-    expect(formatClockTime('15:00', 'en')).toBe('3:00 PM');
-    expect(formatClockTime('09:05', 'en')).toBe('9:05 AM');
-  });
-});
-
-describe('toPhoneClock', () => {
-  it('shows a timed nakath at the same moment on the phone clock', () => {
-    const { date, clockTime } = toPhoneClock('2027-04-14T15:29');
+  it('shows the same moment on the phone clock', () => {
+    const { date, clockTime } = hearth.phoneClock();
     const [hours, minutes] = clockTime!.split(':').map(Number);
     const onPhone = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes);
-    expect(onPhone).toEqual(fromSriLankaTime('2027-04-14', '15:29'));
+    expect(onPhone).toEqual(hearth.moment());
   });
 
-  it('keeps an all-day nakath on its date', () => {
-    expect(toPhoneClock('2027-04-13')).toEqual({ date: new Date(2027, 3, 13) });
+  it('keeps its Sri Lanka date and clock for sharing', () => {
+    expect(hearth.sriLankaClock()).toEqual({ date: new Date(2027, 3, 14), clockTime: '15:29' });
+  });
+
+  it('starts its Sri Lanka day at Sri Lanka midnight', () => {
+    expect(hearth.sriLankaDayStart()).toEqual(fromSriLankaTime('2027-04-14'));
+  });
+
+  it('counts whole days to its date, on a phone in Sri Lanka', () => {
+    expect(hearth.daysUntil(new Date(2027, 3, 13, 23, 0))).toBe(1);
+    expect(hearth.daysUntil(new Date(2027, 3, 14, 16, 0))).toBe(0);
   });
 });
 
-describe('getDaysUntil', () => {
-  it('counts whole days to the date part of a date and time, on a phone in Sri Lanka', () => {
-    expect(getDaysUntil(new Date(2027, 3, 13, 23, 0), '2027-04-14T09:00')).toBe(1);
-    expect(getDaysUntil(new Date(2027, 3, 14, 10, 0), '2027-04-14T09:00')).toBe(0);
+describe('an all-day nakath', () => {
+  const bath = parseNakathTime('2027-04-13');
+
+  it('keeps its date and has no clock time', () => {
+    expect(bath.isTimed).toBe(false);
+    expect(bath.phoneClock()).toEqual({ date: new Date(2027, 3, 13) });
+    expect(bath.sriLankaClock()).toEqual({ date: new Date(2027, 3, 13) });
+  });
+
+  it('starts at midnight on the phone', () => {
+    expect(bath.moment()).toEqual(new Date(2027, 3, 13));
+  });
+});
+
+describe('nakath order', () => {
+  it('follows the Sri Lanka timeline, all-day before timed on the same date', () => {
+    const times = ['2027-04-14T09:05', '2027-04-14', '2027-04-13T23:59', '2027-04-14T05:00'].map(
+      parseNakathTime,
+    );
+    const sorted = [...times].sort((first, second) => first.compare(second));
+    expect(sorted.map((time) => time.sriLankaClock())).toEqual([
+      { date: new Date(2027, 3, 13), clockTime: '23:59' },
+      { date: new Date(2027, 3, 14) },
+      { date: new Date(2027, 3, 14), clockTime: '05:00' },
+      { date: new Date(2027, 3, 14), clockTime: '09:05' },
+    ]);
   });
 });

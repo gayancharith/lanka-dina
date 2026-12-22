@@ -40,6 +40,7 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - The seasonal decoration follows the phone's own date.
 - The share image and share text use Sri Lanka time, since they often go to family in Sri Lanka; shared from abroad, they add "Times are Sri Lanka time".
 - The Reminders list sorts and hides past items by the phone's clock, like the times it shows.
+- Code outside `src/data/` and `src/db/` gets nakath times only as a `NakathTime` value, never the Sri Lanka time text, so these rules live in one place. It answers time facts only (moment, phone and Sri Lanka clocks, days until, timeline order); reminder and read-aloud rules stay in their own modules. Timeline order follows Sri Lanka time, so an all-day nakath stays before the timed ones on its date wherever the phone is. Rahu kalaya and kala horawa keep their own clock text for now. (Dec 22, 2026)
 
 ## Android permissions (Dec 18, 2026)
 

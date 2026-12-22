@@ -9,7 +9,7 @@ import { getDayRemindersOn, type SavedDayReminder } from '@/data/day-reminders';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useToday } from '@/hooks/use-today';
 import { toIsoDate } from '@/utils/calendar';
-import { formatClockTime } from '@/utils/nakath-time';
+import { formatClockTime } from '@/utils/clock-time';
 
 export function DayReminders({ isoDate }: { isoDate: string }) {
   const { t } = useTranslation();

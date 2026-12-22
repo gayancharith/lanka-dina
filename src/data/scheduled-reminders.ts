@@ -1,6 +1,7 @@
 import { and, asc, eq, gte, isNull } from 'drizzle-orm';
 
 import { getHolidaysByDate, type HolidayType } from '@/data/holidays';
+import { parseNakathTime, type NakathTime } from '@/data/nakath-time';
 import { pickTranslation } from '@/data/translations';
 import { db } from '@/db/client';
 import { nakath, reminders } from '@/db/schema';
@@ -19,7 +20,7 @@ export type NakathReminder = {
   kind: 'nakath';
   nakathId: string;
   name: string;
-  startsAt: string;
+  starts: NakathTime;
 };
 
 export type ScheduledReminder = DayReminder | NakathReminder;
@@ -61,6 +62,6 @@ export function getNakathReminders(language: string): NakathReminder[] {
       kind: 'nakath',
       nakathId: row.id,
       name: pickTranslation(language, { en: row.nameEn, si: row.nameSi, ta: row.nameTa }),
-      startsAt: row.startsAt,
+      starts: parseNakathTime(row.startsAt),
     }));
 }

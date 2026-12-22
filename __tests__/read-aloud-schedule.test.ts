@@ -2,27 +2,28 @@ import type { Nakath } from '@/data/nakath';
 import { getAnnouncementsAfter, isReadAloudWindow } from '@/read-aloud/read-aloud-schedule';
 import { toSinhalaNumberWords } from '@/read-aloud/sinhala-number-words';
 import { fromSriLankaTime, toSriLankaClock } from '@/utils/sri-lanka-time';
+import { parseNakathTime } from '@/data/nakath-time';
 
 const items: Nakath[] = [
-  { id: 'moon', key: 'moon', name: 'New moon', startsAt: '2027-04-09' },
+  { id: 'moon', key: 'moon', name: 'New moon', starts: parseNakathTime('2027-04-09') },
   {
     id: 'hearth',
     key: 'hearth',
     name: 'Lighting the hearth',
-    startsAt: '2027-04-14T18:18',
+    starts: parseNakathTime('2027-04-14T18:18'),
   },
   {
     id: 'punya',
     key: 'punya',
     name: 'Punya kalaya',
-    startsAt: '2027-04-14T09:05',
-    endsAt: '2027-04-14T21:53',
+    starts: parseNakathTime('2027-04-14T09:05'),
+    ends: parseNakathTime('2027-04-14T21:53'),
   },
   {
     id: 'planting',
     key: 'planting',
     name: 'Planting',
-    startsAt: '2027-04-22T11:38',
+    starts: parseNakathTime('2027-04-22T11:38'),
   },
 ];
 
