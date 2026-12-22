@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 
 import type { Holiday } from '@/data/holidays';
-import type { DayReminder, NakathReminder } from '@/data/scheduled-reminders';
+import type { DayReminder, NakathReminder } from '@/data/reminders';
 import { findLongWeekends } from '@/notifications/long-weekends';
 import { parseIsoDate } from '@/utils/calendar';
 import { formatClockTime } from '@/utils/clock-time';

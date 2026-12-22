@@ -9,31 +9,14 @@ import { AutomaticReminderRow } from '@/components/reminders/automatic-reminder-
 import { ScheduledReminderRow } from '@/components/reminders/scheduled-reminder-row';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
-import {
-  getDayReminders,
-  getNakathReminders,
-  type ScheduledReminder,
-} from '@/data/scheduled-reminders';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useToday } from '@/hooks/use-today';
 import { LONG_WEEKEND_REMINDER_TIME, POYA_REMINDER_TIME } from '@/notifications/plan-notifications';
 import { syncNotifications } from '@/notifications/sync-notifications';
+import { getScheduledReminders } from '@/reminders/reminders';
 import { useSettings } from '@/settings/settings-context';
 import { toIsoDate } from '@/utils/calendar';
 import { formatClockTime } from '@/utils/clock-time';
-
-function reminderStart(reminder: ScheduledReminder): string {
-  if (reminder.kind === 'day') return `${reminder.date}T${reminder.time}`;
-  const { date, clockTime } = reminder.starts.phoneClock();
-  return clockTime ? `${toIsoDate(date)}T${clockTime}` : toIsoDate(date);
-}
-
-function loadScheduledReminders(today: string, language: string): ScheduledReminder[] {
-  return [
-    ...getDayReminders(today, language),
-    ...getNakathReminders(language).filter((reminder) => reminderStart(reminder) >= today),
-  ].sort((first, second) => reminderStart(first).localeCompare(reminderStart(second)));
-}
 
 export default function RemindersScreen() {
   return (
@@ -48,11 +31,11 @@ function RemindersContent() {
   const colors = useThemeColors();
   const today = toIsoDate(useToday());
   const { poyaReminders, longWeekendReminders, updateSettings } = useSettings();
-  const [scheduled, setScheduled] = useState(() => loadScheduledReminders(today, i18n.language));
+  const [scheduled, setScheduled] = useState(() => getScheduledReminders(today, i18n.language));
 
   useFocusEffect(
     useCallback(() => {
-      setScheduled(loadScheduledReminders(today, i18n.language));
+      setScheduled(getScheduledReminders(today, i18n.language));
     }, [today, i18n.language]),
   );
 

@@ -4,14 +4,7 @@ import type { Lagna } from '@/constants/lagnas';
 import { getDataSource, type DataSource } from '@/data/data-sources';
 import { pickTranslation } from '@/data/translations';
 import { db } from '@/db/client';
-import { toIsoDate } from '@/utils/calendar';
-import {
-  ayaWaya,
-  dataSources,
-  nakath as nakathTable,
-  reminders,
-  type NakathRow,
-} from '@/db/schema';
+import { ayaWaya, dataSources, nakath as nakathTable, type NakathRow } from '@/db/schema';
 import { parseNakathTime, type NakathTime } from '@/data/nakath-time';
 
 export type Nakath = {
@@ -120,19 +113,4 @@ export function getAyaWaya(year: number, lagna: Lagna): { aya: number; waya: num
     .where(and(eq(ayaWaya.year, year), eq(ayaWaya.lagna, lagna)))
     .get();
   return row ? { aya: row.aya, waya: row.waya } : null;
-}
-
-export function getNakathReminderIds(): Set<string> {
-  const rows = db.select({ nakathId: reminders.nakathId }).from(reminders).all();
-  return new Set(rows.flatMap((row) => (row.nakathId ? [row.nakathId] : [])));
-}
-
-export function setNakathReminder(nakath: Nakath, enabled: boolean): void {
-  db.delete(reminders).where(eq(reminders.nakathId, nakath.id)).run();
-  if (!enabled) return;
-
-  const { date, clockTime: time = '00:00' } = nakath.starts.sriLankaClock();
-  db.insert(reminders)
-    .values({ nakathId: nakath.id, date: toIsoDate(date), time, kind: 'custom' })
-    .run();
 }

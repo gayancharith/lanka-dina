@@ -3,7 +3,7 @@ import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { getHolidaysFrom } from '@/data/holidays';
-import { getDayReminders, getNakathReminders } from '@/data/scheduled-reminders';
+import { getDayReminders, getNakathReminders } from '@/data/reminders';
 import i18n from '@/i18n';
 import { planNotifications } from '@/notifications/plan-notifications';
 import { loadSettings } from '@/settings/settings-storage';

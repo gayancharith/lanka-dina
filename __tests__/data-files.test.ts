@@ -4,7 +4,8 @@ import { lagnas } from '@/constants/lagnas';
 import type { AyaWayaFile, HolidayFile, NakathFile } from '@/data/data-files';
 import { getDataSource, getDataSources } from '@/data/data-sources';
 import { getHolidaysFrom } from '@/data/holidays';
-import { getAyaWaya, getCountdownNakath, getLatestAvurudu, setNakathReminder } from '@/data/nakath';
+import { getAyaWaya, getCountdownNakath, getLatestAvurudu } from '@/data/nakath';
+import { saveNakathReminder } from '@/data/reminders';
 import { applyDataFile } from '@/db/apply-data-file';
 import { db } from '@/db/client';
 import { reminders } from '@/db/schema';
@@ -136,8 +137,8 @@ describe('applyDataFile for nakath', () => {
       ]),
     );
     const avurudu = getLatestAvurudu('en')!;
-    setNakathReminder(avurudu.items[0], true);
-    setNakathReminder(avurudu.items[1], true);
+    saveNakathReminder(avurudu.items[0], true);
+    saveNakathReminder(avurudu.items[1], true);
 
     applyDataFile(nakathFile(2, [nakathItem('2031-dawn', '2031-04-14T09:30', 1)]));
 

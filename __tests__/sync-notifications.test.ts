@@ -1,7 +1,7 @@
 import Storage from 'expo-sqlite/kv-store';
 import * as Notifications from 'expo-notifications';
 
-import { addDayReminder, deleteDayReminder, getDayRemindersOn } from '@/data/day-reminders';
+import { insertDayReminderRow, deleteDayReminderRow, getDayRemindersOn } from '@/data/reminders';
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { saveSettings, loadSettings } from '@/settings/settings-storage';
 
@@ -19,7 +19,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  getDayRemindersOn('2026-12-25').forEach((reminder) => deleteDayReminder(reminder.id));
+  getDayRemindersOn('2026-12-25').forEach((reminder) => deleteDayReminderRow(reminder.id));
   jest.useRealTimers();
 });
 
@@ -34,7 +34,7 @@ describe('syncNotifications', () => {
   });
 
   it('replaces every scheduled notification with the current plan', async () => {
-    addDayReminder({ date: '2026-12-25', time: '07:00', note: '', holidayId: null });
+    insertDayReminderRow({ date: '2026-12-25', time: '07:00', note: '', holidayId: null });
     const [christmasReminder] = getDayRemindersOn('2026-12-25');
 
     await syncNotifications();

@@ -10,14 +10,13 @@ import { Text } from '@/components/text';
 import {
   getCountdownNakath,
   getLatestAvurudu,
-  getNakathReminderIds,
-  setNakathReminder,
   type AvuruduNakath,
   type Nakath,
 } from '@/data/nakath';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useToday } from '@/hooks/use-today';
 import { useReadAloud } from '@/read-aloud/use-read-aloud';
+import { getNakathReminderIds, setNakathReminder } from '@/reminders/reminders';
 
 export function AvuruduView({ clockOffsetMs }: { clockOffsetMs: number }) {
   const { t, i18n } = useTranslation();
