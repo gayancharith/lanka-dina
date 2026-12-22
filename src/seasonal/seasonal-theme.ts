@@ -1,7 +1,8 @@
-import { and, eq, gte, lte } from 'drizzle-orm';
+import { and, gte, lte } from 'drizzle-orm';
 
 import { db } from '@/db/client';
-import { dataSources, holidays, nakath, seasonalThemes } from '@/db/schema';
+import { holidays, seasonalThemes } from '@/db/schema';
+import { getCountdownNakathStart, getNakathStart } from '@/data/nakath';
 import {
   MAX_DAYS_AROUND_HOLIDAY,
   SEASONAL_EFFECTS,
@@ -12,7 +13,6 @@ import {
   type ThemeRule,
 } from '@/seasonal/theme-rules';
 import { getDaysBetween, parseIsoDate, toIsoDate } from '@/utils/calendar';
-import { getNakathMoment } from '@/utils/nakath-time';
 
 export type NearbyHoliday = { id: string; date: string; type: string };
 
@@ -103,29 +103,11 @@ function getNearbyHolidays(date: Date): NearbyHoliday[] {
     .all();
 }
 
-function getNakathStart(year: number, key: string): string | undefined {
-  return db
-    .select({ startsAt: nakath.startsAt })
-    .from(nakath)
-    .where(and(eq(nakath.year, year), eq(nakath.key, key)))
-    .get()?.startsAt;
-}
-
-function getCountdownNakathStart(year: number): string | undefined {
-  const countdownKey = db
-    .select({ countdownKey: dataSources.countdownKey })
-    .from(dataSources)
-    .where(and(eq(dataSources.dataset, 'nakath'), eq(dataSources.year, year)))
-    .get()?.countdownKey;
-  return countdownKey ? getNakathStart(year, countdownKey) : undefined;
-}
-
 function isLit({ rule, holiday }: HolidayMatch, now: Date): boolean {
   if (!('litFromNakath' in rule) || !rule.litFromNakath) return true;
   const year = Number(holiday.date.slice(0, 4));
-  const litFrom =
-    getNakathStart(year, rule.litFromNakath) ?? getCountdownNakathStart(year) ?? holiday.date;
-  return now >= getNakathMoment(litFrom);
+  const litFrom = getNakathStart(year, rule.litFromNakath) ?? getCountdownNakathStart(year);
+  return now >= (litFrom ? litFrom.moment() : parseIsoDate(holiday.date));
 }
 
 export type SeasonalTheme = { effect: SeasonalEffect; lit: boolean };

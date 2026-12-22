@@ -16,7 +16,7 @@ import {
 import { useNow } from '@/hooks/use-now';
 import { useSettings } from '@/settings/settings-context';
 import { getWeekdayName } from '@/utils/calendar';
-import { isWithinRange } from '@/utils/nakath-time';
+import { isWithinRange } from '@/utils/clock-time';
 import { getSriLankaDate } from '@/utils/sri-lanka-time';
 
 export function TodayView() {

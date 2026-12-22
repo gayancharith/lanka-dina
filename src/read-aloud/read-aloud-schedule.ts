@@ -1,6 +1,4 @@
 import type { Nakath } from '@/data/nakath';
-import { getNakathDate, getNakathMoment } from '@/utils/nakath-time';
-import { fromSriLankaTime } from '@/utils/sri-lanka-time';
 
 export const WARNING_MINUTES = 15;
 export const ONE_MINUTE = 60_000;
@@ -13,12 +11,12 @@ export type Announcement = {
 };
 
 export function getStartTime(nakath: Nakath): Date {
-  return getNakathMoment(nakath.startsAt);
+  return nakath.starts.moment();
 }
 
 function getTimedNakath(items: Nakath[]): Nakath[] {
   return items
-    .filter((nakath) => nakath.startsAt.includes('T'))
+    .filter((nakath) => nakath.starts.isTimed)
     .sort((first, second) => getStartTime(first).getTime() - getStartTime(second).getTime());
 }
 
@@ -30,9 +28,7 @@ export function isReadAloudWindow(items: Nakath[], now: Date): boolean {
   const timed = getTimedNakath(items);
   if (timed.length === 0) return false;
 
-  const dayBeforeFirst = new Date(
-    fromSriLankaTime(getNakathDate(timed[0].startsAt)).getTime() - ONE_DAY,
-  );
+  const dayBeforeFirst = new Date(timed[0].starts.sriLankaDayStart().getTime() - ONE_DAY);
   return now >= dayBeforeFirst && now < getStartTime(timed[timed.length - 1]);
 }
 

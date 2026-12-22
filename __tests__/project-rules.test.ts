@@ -104,23 +104,12 @@ describe('source code', () => {
     expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
   });
 
-  it('reads Sri Lanka nakath times only through the time helpers', () => {
-    const timeText = String.raw`\b(?:startsAt|endsAt|\w*DateTime)\b`;
-    const reference = String.raw`[\w.?\[\]]*`;
-    const readsSriLankaTimeText = [
-      new RegExp(
-        String.raw`${timeText}\)*\s*[?!]?\.(split|slice|substr|substring|match|localeCompare|sort)\(`,
-      ),
-      new RegExp(String.raw`${timeText}!?\s*[<>]|(?<!=)[<>]=?\s*${reference}${timeText}`),
-      new RegExp(String.raw`(new Date|Date\.parse)\(\s*${reference}${timeText}`),
-    ];
-    const storesSriLankaText = ['utils', 'db', 'data'].map((folder) =>
-      path.join(sourceDirectory, folder),
-    );
+  it('keeps nakath time text inside data and db, behind the nakath time value', () => {
+    const storesSriLankaText = ['db', 'data'].map((folder) => path.join(sourceDirectory, folder));
     const offenders = componentFiles.filter(
       (file) =>
         !storesSriLankaText.some((folder) => file.startsWith(folder + path.sep)) &&
-        readsSriLankaTimeText.some((pattern) => pattern.test(fs.readFileSync(file, 'utf8'))),
+        /\b(parseNakathTime|startsAt|endsAt)\b/.test(fs.readFileSync(file, 'utf8')),
     );
     expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
   });

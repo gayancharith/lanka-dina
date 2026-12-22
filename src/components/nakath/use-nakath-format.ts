@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 
 import type en from '@/locales/en.json';
 import type { Nakath } from '@/data/nakath';
-import { formatClockTime, toPhoneClock, toSriLankaWallClock } from '@/utils/nakath-time';
+import type { NakathTime } from '@/data/nakath-time';
+import { formatClockTime } from '@/utils/clock-time';
 
 type Direction = keyof typeof en.directions;
 type NakathColor = keyof typeof en.nakathColors;
@@ -12,20 +13,21 @@ type NakathClock = 'phone' | 'sriLanka';
 export function useNakathFormat(clock: NakathClock = 'phone') {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
-  const toClock = clock === 'phone' ? toPhoneClock : toSriLankaWallClock;
+  const toClock = (time: NakathTime) =>
+    clock === 'phone' ? time.phoneClock() : time.sriLankaClock();
 
   function formatDate(nakath: Nakath): string {
-    const { date } = toClock(nakath.startsAt);
+    const { date } = toClock(nakath.starts);
     return new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(date);
   }
 
   function formatTime(nakath: Nakath): string {
-    const { clockTime } = toClock(nakath.startsAt);
+    const { clockTime } = toClock(nakath.starts);
     return clockTime ? formatClockTime(clockTime, locale) : t('nakath.allDay');
   }
 
   function describe(nakath: Nakath): string {
-    const endTime = nakath.endsAt && toClock(nakath.endsAt).clockTime;
+    const endTime = nakath.ends && toClock(nakath.ends).clockTime;
     return [
       endTime && t('nakath.until', { time: formatClockTime(endTime, locale) }),
       nakath.direction &&

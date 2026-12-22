@@ -20,11 +20,11 @@ import { LONG_WEEKEND_REMINDER_TIME, POYA_REMINDER_TIME } from '@/notifications/
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { useSettings } from '@/settings/settings-context';
 import { toIsoDate } from '@/utils/calendar';
-import { formatClockTime, toPhoneClock } from '@/utils/nakath-time';
+import { formatClockTime } from '@/utils/clock-time';
 
 function reminderStart(reminder: ScheduledReminder): string {
   if (reminder.kind === 'day') return `${reminder.date}T${reminder.time}`;
-  const { date, clockTime } = toPhoneClock(reminder.startsAt);
+  const { date, clockTime } = reminder.starts.phoneClock();
   return clockTime ? `${toIsoDate(date)}T${clockTime}` : toIsoDate(date);
 }
 

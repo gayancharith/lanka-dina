@@ -4,6 +4,7 @@ import type { Lagna } from '@/constants/lagnas';
 import { getDataSource, type DataSource } from '@/data/data-sources';
 import { pickTranslation } from '@/data/translations';
 import { db } from '@/db/client';
+import { toIsoDate } from '@/utils/calendar';
 import {
   ayaWaya,
   dataSources,
@@ -11,14 +12,14 @@ import {
   reminders,
   type NakathRow,
 } from '@/db/schema';
-import { getDaysUntil } from '@/utils/nakath-time';
+import { parseNakathTime, type NakathTime } from '@/data/nakath-time';
 
 export type Nakath = {
   id: string;
   key: string;
   name: string;
-  startsAt: string;
-  endsAt?: string;
+  starts: NakathTime;
+  ends?: NakathTime;
   direction?: string;
   color?: string;
   notes?: string;
@@ -71,8 +72,8 @@ export function getCountdownNakath(
   const named = items.find((nakath) => nakath.key === countdownKey);
   if (named) return named;
   const upcoming = items
-    .filter((nakath) => getDaysUntil(today, nakath.startsAt) >= 0)
-    .sort((first, second) => first.startsAt.localeCompare(second.startsAt));
+    .filter((nakath) => nakath.starts.daysUntil(today) >= 0)
+    .sort((first, second) => first.starts.compare(second.starts));
   return upcoming[0] ?? null;
 }
 
@@ -82,12 +83,30 @@ function toNakath(row: NakathRow, language: string): Nakath {
     id: row.id,
     key: row.key,
     name: pickTranslation(language, { en: row.nameEn, si: row.nameSi, ta: row.nameTa }),
-    startsAt: row.startsAt,
-    ...(row.endsAt ? { endsAt: row.endsAt } : {}),
+    starts: parseNakathTime(row.startsAt),
+    ...(row.endsAt ? { ends: parseNakathTime(row.endsAt) } : {}),
     ...(row.direction ? { direction: row.direction } : {}),
     ...(row.color ? { color: row.color } : {}),
     ...(notes ? { notes } : {}),
   };
+}
+
+export function getNakathStart(year: number, key: string): NakathTime | undefined {
+  const row = db
+    .select({ startsAt: nakathTable.startsAt })
+    .from(nakathTable)
+    .where(and(eq(nakathTable.year, year), eq(nakathTable.key, key)))
+    .get();
+  return row && parseNakathTime(row.startsAt);
+}
+
+export function getCountdownNakathStart(year: number): NakathTime | undefined {
+  const countdownKey = db
+    .select({ countdownKey: dataSources.countdownKey })
+    .from(dataSources)
+    .where(and(eq(dataSources.dataset, 'nakath'), eq(dataSources.year, year)))
+    .get()?.countdownKey;
+  return countdownKey ? getNakathStart(year, countdownKey) : undefined;
 }
 
 export function hasAyaWaya(year: number): boolean {
@@ -112,6 +131,8 @@ export function setNakathReminder(nakath: Nakath, enabled: boolean): void {
   db.delete(reminders).where(eq(reminders.nakathId, nakath.id)).run();
   if (!enabled) return;
 
-  const [date, time = '00:00'] = nakath.startsAt.split('T');
-  db.insert(reminders).values({ nakathId: nakath.id, date, time, kind: 'custom' }).run();
+  const { date, clockTime: time = '00:00' } = nakath.starts.sriLankaClock();
+  db.insert(reminders)
+    .values({ nakathId: nakath.id, date: toIsoDate(date), time, kind: 'custom' })
+    .run();
 }

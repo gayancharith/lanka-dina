@@ -7,7 +7,7 @@ import { Text } from '@/components/text';
 import type { ScheduledReminder } from '@/data/scheduled-reminders';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { parseIsoDate } from '@/utils/calendar';
-import { formatClockTime, toPhoneClock } from '@/utils/nakath-time';
+import { formatClockTime } from '@/utils/clock-time';
 
 export function ScheduledReminderRow({ reminder }: { reminder: ScheduledReminder }) {
   const { t, i18n } = useTranslation();
@@ -30,7 +30,7 @@ export function ScheduledReminderRow({ reminder }: { reminder: ScheduledReminder
     when = t('reminders.when', { date: day, time: formatClockTime(reminder.time, locale) });
     open = () => router.push({ pathname: '/reminder/[id]', params: { id: String(reminder.id) } });
   } else {
-    const { date, clockTime } = toPhoneClock(reminder.startsAt);
+    const { date, clockTime } = reminder.starts.phoneClock();
     title = reminder.name;
     when = t('reminders.when', {
       date: formatDay(date),

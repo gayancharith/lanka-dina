@@ -18,7 +18,6 @@ import {
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useToday } from '@/hooks/use-today';
 import { useReadAloud } from '@/read-aloud/use-read-aloud';
-import { getDaysUntil } from '@/utils/nakath-time';
 
 export function AvuruduView({ clockOffsetMs }: { clockOffsetMs: number }) {
   const { t, i18n } = useTranslation();
@@ -63,7 +62,7 @@ function CountdownCard({
   const today = useToday();
   const { formatDate, formatTime } = useNakathFormat();
   const countdown = getCountdownNakath(avurudu, today);
-  const daysUntil = countdown ? Math.max(0, getDaysUntil(today, countdown.startsAt)) : null;
+  const daysUntil = countdown ? Math.max(0, countdown.starts.daysUntil(today)) : null;
   const title = t('nakath.newYearTitle', { year: avurudu.year });
   const { nextNakath } = readAloud;
 
