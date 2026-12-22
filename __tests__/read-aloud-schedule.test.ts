@@ -1,6 +1,7 @@
 import type { Nakath } from '@/data/nakath';
 import { getAnnouncementsAfter, isReadAloudWindow } from '@/read-aloud/read-aloud-schedule';
 import { toSinhalaNumberWords } from '@/read-aloud/sinhala-number-words';
+import { fromSriLankaTime, toSriLankaClock } from '@/utils/sri-lanka-time';
 
 const items: Nakath[] = [
   { id: 'moon', key: 'moon', name: 'New moon', startsAt: '2027-04-09' },
@@ -27,23 +28,23 @@ const items: Nakath[] = [
 
 describe('isReadAloudWindow', () => {
   it('opens the day before the first timed nakath and closes at the last one', () => {
-    expect(isReadAloudWindow(items, new Date(2027, 3, 12, 23, 59))).toBe(false);
-    expect(isReadAloudWindow(items, new Date(2027, 3, 13, 0, 0))).toBe(true);
-    expect(isReadAloudWindow(items, new Date(2027, 3, 22, 11, 37))).toBe(true);
-    expect(isReadAloudWindow(items, new Date(2027, 3, 22, 11, 38))).toBe(false);
+    expect(isReadAloudWindow(items, fromSriLankaTime('2027-04-12', '23:59'))).toBe(false);
+    expect(isReadAloudWindow(items, fromSriLankaTime('2027-04-13', '00:00'))).toBe(true);
+    expect(isReadAloudWindow(items, fromSriLankaTime('2027-04-22', '11:37'))).toBe(true);
+    expect(isReadAloudWindow(items, fromSriLankaTime('2027-04-22', '11:38'))).toBe(false);
   });
 
   it('stays closed for a year without timed nakath', () => {
-    expect(isReadAloudWindow([items[0]], new Date(2027, 3, 9))).toBe(false);
+    expect(isReadAloudWindow([items[0]], fromSriLankaTime('2027-04-09', '00:00'))).toBe(false);
   });
 });
 
 describe('getAnnouncementsAfter', () => {
   it('warns 15 minutes before and at the start of each timed nakath, skipping date-only rows', () => {
-    const announcements = getAnnouncementsAfter(items, new Date(2027, 3, 14, 18, 5));
+    const announcements = getAnnouncementsAfter(items, fromSriLankaTime('2027-04-14', '18:05'));
 
     expect(
-      announcements.map(({ at, kind, nakath }) => [at.toTimeString().slice(0, 5), kind, nakath.id]),
+      announcements.map(({ at, kind, nakath }) => [toSriLankaClock(at).clockTime, kind, nakath.id]),
     ).toEqual([
       ['18:18', 'start', 'hearth'],
       ['11:23', 'warning', 'planting'],

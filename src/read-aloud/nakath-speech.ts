@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 import type { Nakath } from '@/data/nakath';
 import type en from '@/locales/en.json';
 import { toSinhalaNumberWords } from '@/read-aloud/sinhala-number-words';
-import { splitDateTime } from '@/utils/nakath-time';
+import { toPhoneClock } from '@/utils/nakath-time';
 
 type Direction = keyof typeof en.directions;
 type NakathColor = keyof typeof en.nakathColors;
@@ -18,7 +18,7 @@ function getDayPeriod(hours: number): DayPeriod {
 
 export function createNakathSpeech(t: TFunction, locale: string) {
   function time(nakath: Nakath): string {
-    const clockTime = splitDateTime(nakath.startsAt).clockTime ?? '00:00';
+    const clockTime = toPhoneClock(nakath.startsAt).clockTime ?? '00:00';
     const [hours, minutes] = clockTime.split(':').map(Number);
     const inWords = locale === 'si';
     const hour = hours % 12 || 12;
@@ -36,7 +36,7 @@ export function createNakathSpeech(t: TFunction, locale: string) {
     return new Intl.DateTimeFormat(locale, {
       month: 'long',
       day: 'numeric',
-    }).format(splitDateTime(nakath.startsAt).date);
+    }).format(toPhoneClock(nakath.startsAt).date);
   }
 
   function sentences(parts: (string | false | undefined)[]): string {

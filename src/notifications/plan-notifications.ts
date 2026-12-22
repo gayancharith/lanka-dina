@@ -4,7 +4,12 @@ import type { Holiday } from '@/data/holidays';
 import type { DayReminder, NakathReminder } from '@/data/scheduled-reminders';
 import { findLongWeekends } from '@/notifications/long-weekends';
 import { parseIsoDate } from '@/utils/calendar';
-import { formatClockTime, splitDateTime } from '@/utils/nakath-time';
+import {
+  formatClockTime,
+  getNakathDate,
+  getNakathMoment,
+  toPhoneClock,
+} from '@/utils/nakath-time';
 
 export const POYA_REMINDER_TIME = '19:00';
 export const LONG_WEEKEND_REMINDER_TIME = '09:00';
@@ -108,11 +113,10 @@ function planDayReminderNotifications({
 
 function planNakathNotifications({ nakathReminders, t, locale }: PlanInput): PlannedNotification[] {
   return nakathReminders.map((reminder) => {
-    const { clockTime } = splitDateTime(reminder.startsAt);
-    const [isoDate] = reminder.startsAt.split('T');
+    const { clockTime } = toPhoneClock(reminder.startsAt);
     const date = clockTime
-      ? new Date(atTime(isoDate, clockTime).getTime() - NAKATH_LEAD_MINUTES * 60_000)
-      : atTime(isoDate, ALL_DAY_NAKATH_REMINDER_TIME);
+      ? new Date(getNakathMoment(reminder.startsAt).getTime() - NAKATH_LEAD_MINUTES * 60_000)
+      : atTime(getNakathDate(reminder.startsAt), ALL_DAY_NAKATH_REMINDER_TIME);
     return {
       id: `nakath-${reminder.nakathId}`,
       date,

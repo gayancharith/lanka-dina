@@ -20,16 +20,18 @@ import { LONG_WEEKEND_REMINDER_TIME, POYA_REMINDER_TIME } from '@/notifications/
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { useSettings } from '@/settings/settings-context';
 import { toIsoDate } from '@/utils/calendar';
-import { formatClockTime } from '@/utils/nakath-time';
+import { formatClockTime, toPhoneClock } from '@/utils/nakath-time';
 
 function reminderStart(reminder: ScheduledReminder): string {
-  return reminder.kind === 'day' ? `${reminder.date}T${reminder.time}` : reminder.startsAt;
+  if (reminder.kind === 'day') return `${reminder.date}T${reminder.time}`;
+  const { date, clockTime } = toPhoneClock(reminder.startsAt);
+  return clockTime ? `${toIsoDate(date)}T${clockTime}` : toIsoDate(date);
 }
 
 function loadScheduledReminders(today: string, language: string): ScheduledReminder[] {
   return [
     ...getDayReminders(today, language),
-    ...getNakathReminders(language).filter((reminder) => reminder.startsAt >= today),
+    ...getNakathReminders(language).filter((reminder) => reminderStart(reminder) >= today),
   ].sort((first, second) => reminderStart(first).localeCompare(reminderStart(second)));
 }
 

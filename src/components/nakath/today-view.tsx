@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import { SriLankaTimeNote } from '@/components/nakath/sri-lanka-time-note';
 import { useNakathFormat } from '@/components/nakath/use-nakath-format';
 import { Text } from '@/components/text';
 import { getAyaWaya, getLatestAvuruduYear, hasAyaWaya } from '@/data/nakath';
@@ -16,13 +17,15 @@ import { useNow } from '@/hooks/use-now';
 import { useSettings } from '@/settings/settings-context';
 import { getWeekdayName } from '@/utils/calendar';
 import { isWithinRange } from '@/utils/nakath-time';
+import { getSriLankaDate } from '@/utils/sri-lanka-time';
 
 export function TodayView() {
   const { t, i18n } = useTranslation();
   const now = useNow();
   const { formatRange, formatDirection } = useNakathFormat();
-  const weekday = now.getDay();
-  const rahuKalaya = getRahuKalaya(now);
+  const sriLankaToday = getSriLankaDate(now);
+  const weekday = sriLankaToday.getDay();
+  const rahuKalaya = getRahuKalaya(sriLankaToday);
   const maruDirection = getMaruDirection(weekday);
   const kalaHorawa = getKalaHorawa(now);
   const place = getCalculationPlace(i18n.language);
@@ -51,6 +54,7 @@ export function TodayView() {
         {place && (
           <Text className="text-xs text-text-muted">{t('nakath.calculatedFrom', { place })}</Text>
         )}
+        <SriLankaTimeNote />
       </Card>
 
       <View className="flex-row gap-3">

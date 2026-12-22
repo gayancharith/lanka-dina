@@ -32,6 +32,15 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - Setting names chosen by the owner: Sinhala "සෘතුමය ප්‍රයෝග", Tamil "பருவகால விளைவுகள்".
 - `manifest.json` lists only holidays, nakath, traditional and aya-waya, because apps up to 1.2.0 reject the whole manifest on an unknown dataset. New datasets go only in `manifest-v2.json`.
 
+## Times on phones outside Sri Lanka (Dec 21, 2026)
+
+- Nakath show on the phone's own clock, at the same moment as in Sri Lanka: Sri Lankans abroad observe them at that moment in their local time. The data keeps the official Sri Lanka times, and the list, countdown, read-aloud and bell reminders all convert them, so a reminder and the screen never disagree. All-day nakath keep their date, and their reminders fire at 8:00 AM on the phone's clock.
+- Rahu kalaya and kala horawa are calculated from Colombo's sunrise and sunset, so they stay on the Sri Lanka clock with "Times are Sri Lanka time" when the phone is on another time zone. Showing them converted would suggest they apply where the phone is.
+- Not built: Rahu kalaya from the phone's own sunrise. It needs location permission (privacy policy and Play's data safety form), so it waits until after launch.
+- The seasonal decoration follows the phone's own date.
+- The share image and share text use Sri Lanka time, since they often go to family in Sri Lanka; shared from abroad, they add "Times are Sri Lanka time".
+- The Reminders list sorts and hides past items by the phone's clock, like the times it shows.
+
 ## Android permissions (Dec 18, 2026)
 
 - The release build blocks `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` (added to every Expo app by `expo-file-system`'s plugin) and `SYSTEM_ALERT_WINDOW` (Expo's template, for developer tools). The app never reads shared storage: the nakath share image is written to the app's cache and shared through a FileProvider.
@@ -42,4 +51,3 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - The owner reviews behavior on devices, not diffs. Code review is CodeRabbit plus checks in CI; every CodeRabbit thread gets a fix or a reasoned reply before merging.
 - A rule that matters becomes a check (`__tests__/project-rules.test.ts`, CI), so it holds whatever tool writes the code.
 - Instructions live in `AGENTS.md` and decisions here, not in one AI tool's own files or memory, so the project can change tools without losing them.
-- Open: on a phone outside Sri Lanka, Rahu kalaya and kala horawa show Colombo's times in the phone's clock. Tests that assume a phone in Sri Lanka say so in their name.

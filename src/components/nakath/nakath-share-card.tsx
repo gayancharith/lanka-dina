@@ -2,6 +2,7 @@ import type { ComponentRef, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { SriLankaTimeNote } from '@/components/nakath/sri-lanka-time-note';
 import { useNakathFormat } from '@/components/nakath/use-nakath-format';
 import { Text } from '@/components/text';
 import { getCountdownNakath, type AvuruduNakath } from '@/data/nakath';
@@ -12,7 +13,7 @@ type NakathShareCardProps = { avurudu: AvuruduNakath; ref?: Ref<ComponentRef<typ
 export function NakathShareCard({ avurudu, ref }: NakathShareCardProps) {
   const { t } = useTranslation();
   const today = useToday();
-  const { formatDate, formatTime, describe } = useNakathFormat();
+  const { formatDate, formatTime, describe } = useNakathFormat('sriLanka');
   const highlight = getCountdownNakath(avurudu, today);
 
   return (
@@ -58,6 +59,7 @@ export function NakathShareCard({ avurudu, ref }: NakathShareCardProps) {
         </View>
 
         <View className="gap-1">
+          <SriLankaTimeNote />
           {avurudu.source && <Text className="text-xs text-text-muted">{avurudu.source.name}</Text>}
           <Text className="text-xs font-semibold text-poya">{t('nakath.sharedFrom')}</Text>
         </View>

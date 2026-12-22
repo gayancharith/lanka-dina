@@ -1,6 +1,8 @@
 import { getTimes } from 'suncalc';
 
 import type { Location, Planet, TraditionalRules } from '@/data/traditional-rules';
+import { toIsoDate } from '@/utils/calendar';
+import { fromSriLankaTime, getSriLankaDate, toSriLankaClock } from '@/utils/sri-lanka-time';
 
 const PARTS_OF_DAYTIME = 8;
 const HORAWAS_PER_HALF_DAY = 12;
@@ -8,7 +10,7 @@ const HORAWAS_PER_HALF_DAY = 12;
 export type TimeSpan = { start: Date; end: Date };
 
 export function getDaytime(date: Date, { latitude, longitude }: Location): TimeSpan | null {
-  const noon = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+  const noon = fromSriLankaTime(toIsoDate(date), '12:00');
   const { sunrise, sunset } = getTimes(noon, latitude, longitude);
   return sunrise && sunset ? { start: sunrise, end: sunset } : null;
 }
@@ -23,27 +25,27 @@ export function getRahuKalayaSpan(date: Date, rules: TraditionalRules): TimeSpan
 }
 
 export function getKalaHorawaAt(now: Date, rules: TraditionalRules): Planet | null {
-  const yesterday = shiftDays(now, -1);
+  const sriLankaDate = getSriLankaDate(now);
+  const yesterday = shiftDays(sriLankaDate, -1);
   const previous = getDaytime(yesterday, rules.location);
-  const today = getDaytime(now, rules.location);
-  const next = getDaytime(shiftDays(now, 1), rules.location);
+  const today = getDaytime(sriLankaDate, rules.location);
+  const next = getDaytime(shiftDays(sriLankaDate, 1), rules.location);
   if (!previous || !today || !next) return null;
 
+  const weekday = sriLankaDate.getDay();
   if (now < today.start) {
     const night = { start: previous.end, end: today.start };
     return horawaOf(rules, yesterday.getDay(), HORAWAS_PER_HALF_DAY + horawaIndex(now, night));
   }
   if (now >= today.end) {
     const night = { start: today.end, end: next.start };
-    return horawaOf(rules, now.getDay(), HORAWAS_PER_HALF_DAY + horawaIndex(now, night));
+    return horawaOf(rules, weekday, HORAWAS_PER_HALF_DAY + horawaIndex(now, night));
   }
-  return horawaOf(rules, now.getDay(), horawaIndex(now, today));
+  return horawaOf(rules, weekday, horawaIndex(now, today));
 }
 
 export function toClockTime(time: Date): string {
-  const hours = String(time.getHours()).padStart(2, '0');
-  const minutes = String(time.getMinutes()).padStart(2, '0');
-  return `${hours}:${minutes}`;
+  return toSriLankaClock(time).clockTime;
 }
 
 function horawaIndex(now: Date, span: TimeSpan): number {

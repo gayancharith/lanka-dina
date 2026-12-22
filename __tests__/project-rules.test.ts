@@ -104,6 +104,18 @@ describe('source code', () => {
     expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
   });
 
+  it('turns Sri Lanka nakath times into moments only through the time helpers', () => {
+    const storesSriLankaText = ['utils', 'db', 'data'].map((folder) =>
+      path.join(sourceDirectory, folder),
+    );
+    const offenders = componentFiles.filter(
+      (file) =>
+        !storesSriLankaText.some((folder) => file.startsWith(folder + path.sep)) &&
+        /(startsAt|endsAt|DateTime)\.split\(/.test(fs.readFileSync(file, 'utf8')),
+    );
+    expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
+  });
+
   it('uses the language-aware Text component', () => {
     const textFromReactNative = /import \{[^}]*\bText\b[^}]*\} from 'react-native'/;
     const offenders = componentFiles.filter(
