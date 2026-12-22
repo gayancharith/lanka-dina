@@ -31,6 +31,7 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - The owner overrode the original "play 8 seconds, then settle" spec: effects move slowly and continuously while Calendar is visible, and pause when the tab or app isn't.
 - Reduce motion hides falling effects (snow, petals) and keeps the rest still, lanterns included with a steady glow. Settings has a "Seasonal effects" switch, on by default.
 - The theme follows today's date, not the month paged to.
+- The Avurudu countdown and the milk pot read a year's nakath from one lookup. Their fallbacks stay different on purpose, as `docs/DATA_SOURCES.md` documents: the countdown falls back to the next upcoming nakath, which changes as nakath pass, while the pot's lighting moment must stay fixed. (Dec 22, 2026)
 - Setting names chosen by the owner: Sinhala "සෘතුමය ප්‍රයෝග", Tamil "பருவகால விளைவுகள்".
 - `manifest.json` lists only holidays, nakath, traditional and aya-waya, because apps up to 1.2.0 reject the whole manifest on an unknown dataset. New datasets go only in `manifest-v2.json`.
 

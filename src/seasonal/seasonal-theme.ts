@@ -2,7 +2,7 @@ import { and, gte, lte } from 'drizzle-orm';
 
 import { db } from '@/db/client';
 import { holidays, seasonalThemes } from '@/db/schema';
-import { getCountdownNakathStart, getNakathStart } from '@/data/nakath';
+import { getLitFromStart } from '@/data/nakath';
 import {
   MAX_DAYS_AROUND_HOLIDAY,
   SEASONAL_EFFECTS,
@@ -106,7 +106,7 @@ function getNearbyHolidays(date: Date): NearbyHoliday[] {
 function isLit({ rule, holiday }: HolidayMatch, now: Date): boolean {
   if (!('litFromNakath' in rule) || !rule.litFromNakath) return true;
   const year = Number(holiday.date.slice(0, 4));
-  const litFrom = getNakathStart(year, rule.litFromNakath) ?? getCountdownNakathStart(year);
+  const litFrom = getLitFromStart(year, rule.litFromNakath);
   return now >= (litFrom ? litFrom.moment() : parseIsoDate(holiday.date));
 }
 
