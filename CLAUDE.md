@@ -1,5 +1,4 @@
 @AGENTS.md
-@docs/DATA_SOURCES.md
 
 # Claude Code
 
