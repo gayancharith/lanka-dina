@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/text';
-import type { ScheduledReminder } from '@/data/scheduled-reminders';
+import type { ScheduledReminder } from '@/reminders/reminders';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { parseIsoDate } from '@/utils/calendar';
 import { formatClockTime } from '@/utils/clock-time';

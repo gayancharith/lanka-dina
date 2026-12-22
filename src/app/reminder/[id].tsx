@@ -14,11 +14,10 @@ import {
   MAX_REMINDER_NOTE_LENGTH,
   updateDayReminder,
   type SavedDayReminder,
-} from '@/data/day-reminders';
+} from '@/reminders/reminders';
 import { getHolidaysByDate } from '@/data/holidays';
 import { getLanguageFont } from '@/fonts';
 import { useThemeColors } from '@/hooks/use-theme-colors';
-import { syncNotifications } from '@/notifications/sync-notifications';
 import { isValidIsoDate, parseIsoDate, toIsoDate } from '@/utils/calendar';
 
 const NEW_REMINDER = 'new';
@@ -86,13 +85,11 @@ function ReminderEditor({ reminder, isoDate }: EditorStart) {
     } else {
       addDayReminder(changes);
     }
-    syncNotifications({ askPermission: true });
     close();
   }
 
   function remove() {
     if (reminder) deleteDayReminder(reminder.id);
-    syncNotifications();
     close();
   }
 

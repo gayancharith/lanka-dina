@@ -1,10 +1,6 @@
 import { lagnas } from '@/constants/lagnas';
-import {
-  getAyaWaya,
-  getLatestAvurudu,
-  getNakathReminderIds,
-  setNakathReminder,
-} from '@/data/nakath';
+import { getAyaWaya, getLatestAvurudu } from '@/data/nakath';
+import { getNakathReminderIds, saveNakathReminder } from '@/data/reminders';
 import { bundledDataFiles, type NakathFile } from '@/data/data-files';
 
 const bundledNakath = bundledDataFiles.filter(
@@ -72,11 +68,11 @@ describe('nakath reminders', () => {
   it('turns a reminder on once and off again', () => {
     const dawn = getLatestAvurudu('en')!.items[2];
 
-    setNakathReminder(dawn, true);
-    setNakathReminder(dawn, true);
+    saveNakathReminder(dawn, true);
+    saveNakathReminder(dawn, true);
     expect([...getNakathReminderIds()]).toEqual([dawn.id]);
 
-    setNakathReminder(dawn, false);
+    saveNakathReminder(dawn, false);
     expect(getNakathReminderIds().size).toBe(0);
   });
 });

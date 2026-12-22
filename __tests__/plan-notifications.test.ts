@@ -1,6 +1,6 @@
 import i18n from '@/i18n';
 import type { Holiday } from '@/data/holidays';
-import type { DayReminder, NakathReminder } from '@/data/scheduled-reminders';
+import type { DayReminder, NakathReminder } from '@/data/reminders';
 import {
   MAX_SCHEDULED_NOTIFICATIONS,
   planNotifications,

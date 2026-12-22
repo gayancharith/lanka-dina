@@ -114,6 +114,20 @@ describe('source code', () => {
     expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
   });
 
+  it('changes reminders only through the Reminders module, which reschedules notifications', () => {
+    const mayUseReminderRows = ['data', 'db', 'notifications', 'reminders'].map((folder) =>
+      path.join(sourceDirectory, folder),
+    );
+    const offenders = componentFiles.filter(
+      (file) =>
+        !mayUseReminderRows.some((folder) => file.startsWith(folder + path.sep)) &&
+        /from '@\/data\/reminders'|import \{[^}]*\breminders\b[^}]*\} from '@\/db\/schema'/.test(
+          fs.readFileSync(file, 'utf8'),
+        ),
+    );
+    expect(offenders.map((file) => path.relative(sourceDirectory, file))).toEqual([]);
+  });
+
   it('uses the language-aware Text component', () => {
     const textFromReactNative = /import \{[^}]*\bText\b[^}]*\} from 'react-native'/;
     const offenders = componentFiles.filter(

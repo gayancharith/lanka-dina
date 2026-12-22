@@ -10,6 +10,8 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - The day note is gone (no `/note` route, no "My note" section). A migration dropped the `notes` table without converting notes, because the app wasn't public yet.
 - Every calendar day opens Day detail, which lists that day's reminders and one "Add reminder" button (default 8:00 AM, hidden on past days). Non-holiday days had no way in before.
 - Editor field order: note, date, time. The Reminders tab row stays title, then date · time.
+- Every reminder change reschedules notifications by itself: screens change reminders only through `src/reminders/reminders.ts` (a rule test checks this), which also builds the Reminders list. Saving a day reminder or turning a bell on asks for notification permission; deleting or turning a bell off doesn't. Data updates, launch, foreground, language and the automatic toggles still reschedule from where they happen. (Dec 22, 2026)
+- Bell reminder rows keep a copy of the nakath's Sri Lanka date and time in `reminders.date` and `reminders.time`. Nothing reads them (the list and notifications use the nakath's own time), so they were left without a migration. (Dec 22, 2026)
 - Open: no calendar marker for days with reminders yet. The editor shows Cancel and Save even for a saved, unchanged reminder; a "Close until something changes" fix was discussed but not built. Ask before changing either.
 
 ## Avurudu read aloud (Dec 7, 2026)

@@ -1,7 +1,8 @@
 import { router, Slot } from 'expo-router';
 import Storage from 'expo-sqlite/kv-store';
 import { renderRouter, screen } from 'expo-router/testing-library';
-import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import * as Notifications from 'expo-notifications';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import * as Sharing from 'expo-sharing';
 import * as Speech from 'expo-speech';
@@ -390,6 +391,45 @@ describe('Nakath screen', () => {
 
     await user.press(bell());
     expect(bell()).not.toBeChecked();
+  });
+
+  it('schedules a nakath bell reminder, asking for permission, and cancels it', async () => {
+    const notifications = jest.mocked(Notifications);
+    type Permission = Awaited<ReturnType<typeof Notifications.getPermissionsAsync>>;
+    notifications.getPermissionsAsync.mockResolvedValue({
+      granted: false,
+      canAskAgain: true,
+    } as Permission);
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
+    const bell = () =>
+      screen.getByRole('switch', { name: 'Remind me: Lighting the hearth and cooking' });
+    const scheduledHearth = () =>
+      notifications.scheduleNotificationAsync.mock.calls.filter(
+        ([request]) => request.identifier === 'nakath-2027-lighting-the-hearth',
+      );
+
+    try {
+      jest.clearAllMocks();
+      await user.press(bell());
+      await waitFor(() => expect(scheduledHearth()).toHaveLength(1));
+      expect(notifications.requestPermissionsAsync).toHaveBeenCalled();
+
+      notifications.getPermissionsAsync.mockResolvedValue({
+        granted: true,
+        canAskAgain: true,
+      } as Permission);
+      jest.clearAllMocks();
+      await user.press(bell());
+      await waitFor(() => expect(notifications.scheduleNotificationAsync).toHaveBeenCalled());
+      expect(scheduledHearth()).toHaveLength(0);
+      expect(notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    } finally {
+      notifications.getPermissionsAsync.mockResolvedValue({
+        granted: true,
+        canAskAgain: true,
+      } as Permission);
+    }
   });
 
   it('opens the share preview from the countdown card', async () => {
