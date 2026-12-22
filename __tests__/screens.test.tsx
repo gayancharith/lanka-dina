@@ -123,6 +123,31 @@ describe('Calendar screen', () => {
     expect(screen.getByText('April')).toBeOnTheScreen();
   });
 
+  it('keeps a dev date preview on every screen until a link turns it off', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/?now=2027-04-10' });
+    expect(screen.getByRole('header', { name: 'April 10' })).toBeOnTheScreen();
+
+    await act(() => router.navigate('/nakath'));
+    expect(screen.getByText('4 days')).toBeOnTheScreen();
+
+    await act(() => router.navigate('/nakath?now=off'));
+    expect(screen.getByText('158 days')).toBeOnTheScreen();
+  });
+
+  it('keeps the preview off when going back to the screen that started it', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/?now=2027-04-10' });
+    await act(() => router.push('/day/2026-11-24?now=off'));
+    await act(() => router.back());
+
+    expect(screen.getByRole('header', { name: 'November 7' })).toBeOnTheScreen();
+  });
+
+  it('starts a new reminder on the previewed day', async () => {
+    await renderRouter(APP_DIRECTORY, { initialUrl: '/reminder/new?now=2027-01-10' });
+
+    expect(screen.getByText(/^date: 2027-01-10T/)).toBeOnTheScreen();
+  });
+
   it('pages to the next month', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/' });

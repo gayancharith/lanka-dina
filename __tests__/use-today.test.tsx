@@ -1,7 +1,8 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 
-import { useToday } from '@/hooks/use-today';
+import { ClockOffsetContext } from '@/clock/app-clock';
+import { useToday } from '@/clock/use-today';
 import { toIsoDate } from '@/utils/calendar';
 
 beforeEach(() => {
@@ -43,7 +44,13 @@ describe('useToday', () => {
 
   it('moves to the next day at the previewed clock’s midnight', async () => {
     const previewMinuteBeforeMidnight = new Date(2027, 3, 14, 23, 59).getTime() - Date.now();
-    const { result } = await renderHook(() => useToday(previewMinuteBeforeMidnight));
+    const { result } = await renderHook(() => useToday(), {
+      wrapper: ({ children }) => (
+        <ClockOffsetContext.Provider value={previewMinuteBeforeMidnight}>
+          {children}
+        </ClockOffsetContext.Provider>
+      ),
+    });
     expect(toIsoDate(result.current)).toBe('2027-04-14');
 
     await act(async () => {

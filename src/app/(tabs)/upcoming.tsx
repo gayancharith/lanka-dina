@@ -9,7 +9,7 @@ import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
 import { HolidayFilterChips, type HolidayFilter } from '@/components/upcoming/holiday-filter-chips';
 import { getHolidaysFrom, type Holiday } from '@/data/holidays';
-import { useToday } from '@/hooks/use-today';
+import { useToday } from '@/clock/use-today';
 import { getDaysBetween, parseIsoDate, toIsoDate } from '@/utils/calendar';
 
 type MonthGroup = {

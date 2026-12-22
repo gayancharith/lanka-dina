@@ -9,7 +9,6 @@ import { TodayView } from '@/components/nakath/today-view';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { SegmentedControl } from '@/components/segmented-control';
 import { Text } from '@/components/text';
-import { useDevClockOffset } from '@/read-aloud/use-dev-clock-offset';
 
 type NakathView = 'avurudu' | 'today';
 
@@ -29,8 +28,7 @@ export default function NakathScreen() {
 
 function NakathContent() {
   const { t } = useTranslation();
-  const { view, now } = useLocalSearchParams();
-  const clockOffsetMs = useDevClockOffset(now);
+  const { view } = useLocalSearchParams();
   const selectedView: NakathView = isNakathView(view) ? view : 'avurudu';
 
   return (
@@ -47,7 +45,7 @@ function NakathContent() {
         />
       </View>
       <View className="gap-3 px-5 pt-1">
-        {selectedView === 'avurudu' ? <AvuruduView clockOffsetMs={clockOffsetMs} /> : <TodayView />}
+        {selectedView === 'avurudu' ? <AvuruduView /> : <TodayView />}
       </View>
     </ScreenScrollView>
   );

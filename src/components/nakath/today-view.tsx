@@ -13,7 +13,7 @@ import {
   getMaruDirection,
   getRahuKalaya,
 } from '@/data/traditional';
-import { useNow } from '@/hooks/use-now';
+import { useNow } from '@/clock/use-now';
 import { useSettings } from '@/settings/settings-context';
 import { getWeekdayName } from '@/utils/calendar';
 import { isWithinRange } from '@/utils/clock-time';

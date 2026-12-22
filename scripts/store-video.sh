@@ -57,7 +57,7 @@ adb shell input keyevent KEYCODE_BACK
 sleep 1.5
 open "?now=2027-04-14T19:00" 6
 open "?now=2027-05-19T09:00" 5
-open "nakath?view=avurudu" 4.5
+open "nakath?view=avurudu&now=off" 4.5
 open "nakath?view=today" 4
 open "upcoming" 4.5
 open "?now=2026-12-15T09:00" 2.5

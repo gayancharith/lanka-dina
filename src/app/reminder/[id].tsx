@@ -3,6 +3,8 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { useNow } from '@/clock/use-now';
+import { useToday } from '@/clock/use-today';
 import { PickerField } from '@/components/reminders/picker-field';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
@@ -41,9 +43,9 @@ function atClockTime(day: Date, clockTime: string): Date {
   return new Date(day.getFullYear(), day.getMonth(), day.getDate(), hours, minutes);
 }
 
-function findEditorStart(id: unknown, date: unknown): EditorStart | null {
+function findEditorStart(id: unknown, date: unknown, today: Date): EditorStart | null {
   if (id === NEW_REMINDER) {
-    if (date === undefined) return { reminder: null, isoDate: toIsoDate(new Date()) };
+    if (date === undefined) return { reminder: null, isoDate: toIsoDate(today) };
     return isValidIsoDate(date) ? { reminder: null, isoDate: date } : null;
   }
   const reminder = typeof id === 'string' ? getDayReminder(Number(id)) : null;
@@ -53,7 +55,7 @@ function findEditorStart(id: unknown, date: unknown): EditorStart | null {
 export default function ReminderEditorScreen() {
   const { id, date } = useLocalSearchParams();
   const { t } = useTranslation();
-  const start = findEditorStart(id, date);
+  const start = findEditorStart(id, date, useToday());
 
   if (!start) {
     return (
@@ -70,6 +72,7 @@ export default function ReminderEditorScreen() {
 
 function ReminderEditor({ reminder, isoDate }: EditorStart) {
   const { t, i18n } = useTranslation();
+  const now = useNow();
   const colors = useThemeColors();
   const [note, setNote] = useState(reminder?.note ?? '');
   const [when, setWhen] = useState(() =>
@@ -128,7 +131,7 @@ function ReminderEditor({ reminder, isoDate }: EditorStart) {
             mode="date"
             label={t('reminderEditor.date')}
             value={when}
-            minimumDate={reminder ? undefined : new Date()}
+            minimumDate={reminder ? undefined : now}
             onChange={(date) => setWhen(atClockTime(date, toClockTime(when)))}
           />
         </PickerRow>

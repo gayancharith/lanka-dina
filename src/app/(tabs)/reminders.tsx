@@ -10,7 +10,7 @@ import { ScheduledReminderRow } from '@/components/reminders/scheduled-reminder-
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { Text } from '@/components/text';
 import { useThemeColors } from '@/hooks/use-theme-colors';
-import { useToday } from '@/hooks/use-today';
+import { useToday } from '@/clock/use-today';
 import { LONG_WEEKEND_REMINDER_TIME, POYA_REMINDER_TIME } from '@/notifications/plan-notifications';
 import { syncNotifications } from '@/notifications/sync-notifications';
 import { getScheduledReminders } from '@/reminders/reminders';

@@ -6,7 +6,7 @@ import { SriLankaTimeNote } from '@/components/nakath/sri-lanka-time-note';
 import { useNakathFormat } from '@/components/nakath/use-nakath-format';
 import { Text } from '@/components/text';
 import { getCountdownNakath, type AvuruduNakath } from '@/data/nakath';
-import { useToday } from '@/hooks/use-today';
+import { useToday } from '@/clock/use-today';
 
 type NakathShareCardProps = { avurudu: AvuruduNakath; ref?: Ref<ComponentRef<typeof View>> };
 

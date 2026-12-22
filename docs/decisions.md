@@ -44,6 +44,11 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - The Reminders list sorts and hides past items by the phone's clock, like the times it shows.
 - Code outside `src/data/` and `src/db/` gets nakath times only as a `NakathTime` value, never the Sri Lanka time text, so these rules live in one place. It answers time facts only (timed or all-day, moment, start of the Sri Lanka day, phone and Sri Lanka clocks, days until, timeline order); reminder and read-aloud rules stay in their own modules. Timeline order follows Sri Lanka time, so an all-day nakath stays before the timed ones on its date wherever the phone is. Rahu kalaya and kala horawa keep their own clock text for now. A rule test fails on `startsAt`, `endsAt` or `parseNakathTime` anywhere outside `src/data/` and `src/db/`, which also catches direct database queries. (Dec 22, 2026)
 
+## One app clock (Dec 22, 2026)
+
+- Screens read now and today only from the app clock (`src/clock/`). In development builds a `?now=` link previews that date or time on every screen (Calendar, Nakath, read-aloud, Upcoming, Reminders, Day detail, the share card) until the app restarts or a link has `?now=off`; links without `?now=` keep the preview. Release builds always use the real clock.
+- Notifications, data updates and in-app updates keep the real time, so a preview never schedules notifications or checks for updates at a fake time.
+
 ## Android permissions (Dec 18, 2026)
 
 - The release build blocks `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` (added to every Expo app by `expo-file-system`'s plugin) and `SYSTEM_ALERT_WINDOW` (Expo's template, for developer tools). The app never reads shared storage: the nakath share image is written to the app's cache and shared through a FileProvider.

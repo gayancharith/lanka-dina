@@ -28,7 +28,7 @@ name: Screenshots for the Play Store listing (English, ${SCHEME})
 - runFlow:
     file: screenshot.yaml
     env:
-      LINK: "lankadina://nakath?view=avurudu"
+      LINK: "lankadina://nakath?view=avurudu&now=off"
       NAME: 4-nakath-avurudu
 - assertNotVisible: .*Ministry.*
 - runFlow:

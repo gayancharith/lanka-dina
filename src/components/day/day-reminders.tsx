@@ -7,7 +7,7 @@ import { Pressable, View } from 'react-native';
 import { Text } from '@/components/text';
 import { getDayRemindersOn, type SavedDayReminder } from '@/reminders/reminders';
 import { useThemeColors } from '@/hooks/use-theme-colors';
-import { useToday } from '@/hooks/use-today';
+import { useToday } from '@/clock/use-today';
 import { toIsoDate } from '@/utils/calendar';
 import { formatClockTime } from '@/utils/clock-time';
 
