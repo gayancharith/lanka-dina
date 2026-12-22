@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
 import { getLatestAvurudu, type Nakath } from '@/data/nakath';
-import { useNow } from '@/hooks/use-now';
+import { previewedNow, useClockOffset } from '@/clock/app-clock';
+import { useNow } from '@/clock/use-now';
 import { createNakathSpeech } from '@/read-aloud/nakath-speech';
 import {
   getAnnouncementsAfter,
@@ -32,9 +33,10 @@ async function findSpeechLanguage(language: string): Promise<SpeechLanguage | nu
   return englishVoice ? { language: 'en', voiceLanguage: englishVoice } : null;
 }
 
-export function useReadAloud(items: Nakath[], clockOffsetMs: number) {
+export function useReadAloud(items: Nakath[]) {
   const { i18n } = useTranslation();
-  const now = new Date(useNow().getTime() + clockOffsetMs);
+  const clockOffsetMs = useClockOffset();
+  const now = useNow();
   const [speechLanguage, setSpeechLanguage] = useState<SpeechLanguage | null>(null);
   const [enabled, setEnabled] = useState(false);
 
@@ -58,7 +60,7 @@ export function useReadAloud(items: Nakath[], clockOffsetMs: number) {
     const spokenItems = getLatestAvurudu(language)?.items ?? [];
     const speech = createNakathSpeech(i18n.getFixedT(language), language);
     const say = (text: string) => Speech.speak(text, { language: voiceLanguage });
-    const getNow = () => new Date(Date.now() + clockOffsetMs);
+    const getNow = () => previewedNow(clockOffsetMs);
     let finished = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 

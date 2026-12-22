@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 
 import { prepareAds } from '@/ads/ads';
+import { AppClockProvider } from '@/clock/app-clock';
 import { checkForAppUpdate } from '@/app-updates/check-for-app-update';
 import { notifyDataUpdated } from '@/data/data-updates';
 import { updateRemoteData } from '@/data/remote-data';
@@ -112,18 +113,20 @@ function ThemedNavigation() {
   return (
     <ThemeProvider value={navigationTheme}>
       <StatusBar style="auto" />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={!languageChosen}>
-          <Stack.Screen name="language" />
-        </Stack.Protected>
-        <Stack.Protected guard={languageChosen}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="day/[date]" />
-          <Stack.Screen name="lagna" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="nakath-share" options={{ presentation: 'modal' }} />
-          <Stack.Screen name="reminder/[id]" options={{ presentation: 'modal' }} />
-        </Stack.Protected>
-      </Stack>
+      <AppClockProvider>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Protected guard={!languageChosen}>
+            <Stack.Screen name="language" />
+          </Stack.Protected>
+          <Stack.Protected guard={languageChosen}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="day/[date]" />
+            <Stack.Screen name="lagna" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="nakath-share" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="reminder/[id]" options={{ presentation: 'modal' }} />
+          </Stack.Protected>
+        </Stack>
+      </AppClockProvider>
     </ThemeProvider>
   );
 }

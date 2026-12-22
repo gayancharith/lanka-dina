@@ -1,4 +1,3 @@
-import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -11,32 +10,31 @@ import { MonthPager } from '@/components/calendar/month-pager';
 import { TODAY_HEADER_PADDING, TodayHeader } from '@/components/calendar/today-header';
 import { AdBanner } from '@/components/ads/ad-banner';
 import { DataScope } from '@/components/data-scope';
+import { useClockOffset } from '@/clock/app-clock';
 import { SeasonalEffects } from '@/components/seasonal/seasonal-effects';
 import { ScreenScrollView } from '@/components/screen-scroll-view';
 import { getHolidaysInMonth } from '@/data/holidays';
-import { useNow } from '@/hooks/use-now';
-import { useToday } from '@/hooks/use-today';
-import { useDevClockOffset } from '@/read-aloud/use-dev-clock-offset';
+import { useNow } from '@/clock/use-now';
+import { useToday } from '@/clock/use-today';
 import { useSettings } from '@/settings/settings-context';
 import { getMonthName, monthsBetween, shiftMonth, type YearMonth } from '@/utils/calendar';
 
 export default function CalendarScreen() {
-  const { now } = useLocalSearchParams();
-  const clockOffsetMs = useDevClockOffset(now);
+  const clockOffsetMs = useClockOffset();
 
   return (
     <DataScope>
-      <CalendarContent key={clockOffsetMs} clockOffsetMs={clockOffsetMs} />
+      <CalendarContent key={clockOffsetMs} />
     </DataScope>
   );
 }
 
-function CalendarContent({ clockOffsetMs }: { clockOffsetMs: number }) {
+function CalendarContent() {
   const { i18n } = useTranslation();
   const locale = i18n.language;
   const { weekStartsOn } = useSettings();
-  const today = useToday(clockOffsetMs);
-  const themeTime = new Date(useNow().getTime() + clockOffsetMs);
+  const today = useToday();
+  const themeTime = useNow();
   const [header, setHeader] = useState({ width: 0, height: 0 });
   const [dateWidth, setDateWidth] = useState(0);
   const widthBesideDate = header.width - TODAY_HEADER_PADDING - dateWidth;

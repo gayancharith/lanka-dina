@@ -14,15 +14,15 @@ import {
   type Nakath,
 } from '@/data/nakath';
 import { useThemeColors } from '@/hooks/use-theme-colors';
-import { useToday } from '@/hooks/use-today';
+import { useToday } from '@/clock/use-today';
 import { useReadAloud } from '@/read-aloud/use-read-aloud';
 import { getNakathReminderIds, setNakathReminder } from '@/reminders/reminders';
 
-export function AvuruduView({ clockOffsetMs }: { clockOffsetMs: number }) {
+export function AvuruduView() {
   const { t, i18n } = useTranslation();
   const avurudu = getLatestAvurudu(i18n.language);
   const [reminderIds, setReminderIds] = useState(getNakathReminderIds);
-  const readAloud = useReadAloud(avurudu?.items ?? [], clockOffsetMs);
+  const readAloud = useReadAloud(avurudu?.items ?? []);
 
   if (!avurudu) {
     return <Text className="text-[15px] text-text-secondary">{t('nakath.noAvurudu')}</Text>;
