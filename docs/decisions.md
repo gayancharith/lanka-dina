@@ -51,4 +51,5 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - The owner reviews behavior on devices, not diffs. Code review is CodeRabbit plus checks in CI; every CodeRabbit thread gets a fix or a reasoned reply before merging.
 - A rule that matters becomes a check (`__tests__/project-rules.test.ts`, CI), so it holds whatever tool writes the code.
 - Formatting is Prettier with the repo's `.prettierrc`, checked in `npm run check` and CI, so no agent's default formatter rewrites whole files. (Dec 22, 2026)
+- A PR whose CodeRabbit review was skipped gets the `needs-own-review` label from a workflow; the agent runs its own review and removes the label. The label doesn't block merging. (Dec 22, 2026)
 - Instructions live in `AGENTS.md` and decisions here, not in one AI tool's own files or memory, so the project can change tools without losing them.

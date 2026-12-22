@@ -1,0 +1,25 @@
+name: CodeRabbit skip
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == 'coderabbitai[bot]' &&
+      contains(github.event.comment.body, 'rate limited by coderabbit.ai')
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh label create needs-own-review --repo "$REPO" --color D93F0B --description "CodeRabbit skipped a review" --force
+          gh pr edit "$PR" --repo "$REPO" --add-label needs-own-review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
