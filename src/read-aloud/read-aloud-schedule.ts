@@ -19,7 +19,7 @@ export function getStartTime(nakath: Nakath): Date {
 function getTimedNakath(items: Nakath[]): Nakath[] {
   return items
     .filter((nakath) => nakath.startsAt.includes('T'))
-    .sort((first, second) => first.startsAt.localeCompare(second.startsAt));
+    .sort((first, second) => getStartTime(first).getTime() - getStartTime(second).getTime());
 }
 
 export function getNextNakath(items: Nakath[], now: Date): Nakath | undefined {
