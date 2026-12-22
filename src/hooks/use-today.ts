@@ -19,7 +19,10 @@ export function useToday(offsetMs = 0): Date {
     }
 
     const nextMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
-    const midnightTimer = setTimeout(refreshIfDayChanged, nextMidnight.getTime() - shiftedNow(offsetMs).getTime());
+    const midnightTimer = setTimeout(
+      refreshIfDayChanged,
+      nextMidnight.getTime() - shiftedNow(offsetMs).getTime(),
+    );
     const appStateSubscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') refreshIfDayChanged();
     });

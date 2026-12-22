@@ -68,7 +68,14 @@ type EffectViewProps = {
 
 function EffectView({ effect, moving, lit, width, height, widthBesideDate }: EffectViewProps) {
   const colors = useThemeColors();
-  const falling = { width, height, running: moving, shape: 'petal' as const, minSize: 6, maxSize: 9 };
+  const falling = {
+    width,
+    height,
+    running: moving,
+    shape: 'petal' as const,
+    minSize: 6,
+    maxSize: 9,
+  };
   const petals = { ...falling, rightOnlyWidth: widthBesideDate };
 
   switch (effect) {

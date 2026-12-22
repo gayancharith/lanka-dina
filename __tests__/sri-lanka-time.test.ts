@@ -13,7 +13,10 @@ describe('Sri Lanka time', () => {
 
   it('shows any moment on the Sri Lanka clock and calendar', () => {
     const lateEveningInUtc = new Date('2026-12-21T20:00:00Z');
-    expect(toSriLankaClock(lateEveningInUtc)).toEqual({ isoDate: '2026-12-22', clockTime: '01:30' });
+    expect(toSriLankaClock(lateEveningInUtc)).toEqual({
+      isoDate: '2026-12-22',
+      clockTime: '01:30',
+    });
     expect(toIsoDate(getSriLankaDate(lateEveningInUtc))).toBe('2026-12-22');
   });
 

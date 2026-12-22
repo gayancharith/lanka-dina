@@ -118,7 +118,9 @@ function replaceThemes(tx: Transaction, file: ThemesFile): void {
 function replaceAyaWaya(tx: Transaction, file: AyaWayaFile): void {
   tx.delete(ayaWaya).where(eq(ayaWaya.year, file.year)).run();
   for (const item of file.items) {
-    tx.insert(ayaWaya).values({ ...item, year: file.year }).run();
+    tx.insert(ayaWaya)
+      .values({ ...item, year: file.year })
+      .run();
   }
 }
 

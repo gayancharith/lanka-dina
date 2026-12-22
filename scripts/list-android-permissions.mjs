@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 
 const manifest = fs.readFileSync(process.argv[2], 'utf8').replace(/<!--[\s\S]*?-->/g, '');
-const permissions = [...manifest.matchAll(/<uses-permission(?:-sdk-23)?\b[^>]*?android:name="([^"]+)"/g)].map(
-  ([, name]) => name,
-);
+const permissions = [
+  ...manifest.matchAll(/<uses-permission(?:-sdk-23)?\b[^>]*?android:name="([^"]+)"/g),
+].map(([, name]) => name);
 console.log([...new Set(permissions)].sort().join('\n'));

@@ -33,7 +33,9 @@ export function HolidayCard({ holiday, trailing }: HolidayCardProps) {
         <View
           className={`h-[46px] w-[46px] items-center justify-center rounded-[13px] ${isPoya ? 'bg-poya-tint' : 'bg-holiday-tint'}`}
         >
-          <Text className={`text-lg font-bold leading-[20px] ${isPoya ? 'text-poya' : 'text-holiday'}`}>
+          <Text
+            className={`text-lg font-bold leading-[20px] ${isPoya ? 'text-poya' : 'text-holiday'}`}
+          >
             {holidayDate.getDate()}
           </Text>
           <Text

@@ -32,7 +32,9 @@ describe('database migrations', () => {
     await migrate(db, migrations);
 
     expect(
-      sqlite.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'notes'").all(),
+      sqlite
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'notes'")
+        .all(),
     ).toEqual([]);
     expect(sqlite.prepare('SELECT date, nakath_id, note FROM reminders').all()).toEqual([
       { date: '2026-11-08', nakath_id: null, note: null },

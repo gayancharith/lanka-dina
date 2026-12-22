@@ -1,4 +1,7 @@
-import { createParticles, type DriftingParticlesProps } from '@/components/seasonal/drifting-particles';
+import {
+  createParticles,
+  type DriftingParticlesProps,
+} from '@/components/seasonal/drifting-particles';
 
 const petals: DriftingParticlesProps = {
   width: 390,

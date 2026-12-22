@@ -32,6 +32,9 @@ function writeManifest(name, manifestFiles) {
   writeFileSync(path.join(siteDirectory, name), manifest);
 }
 
-writeManifest('manifest.json', files.filter((file) => FIRST_DATASETS.includes(file.dataset)));
+writeManifest(
+  'manifest.json',
+  files.filter((file) => FIRST_DATASETS.includes(file.dataset)),
+);
 writeManifest('manifest-v2.json', files);
 console.log(`Published ${files.length} data files to ${siteDirectory}`);

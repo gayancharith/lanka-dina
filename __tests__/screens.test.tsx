@@ -281,8 +281,12 @@ describe('Settings screen', () => {
   it('lists the source of each holiday year', async () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/settings' });
 
-    expect(screen.getByText('2026 · Central Bank of Sri Lanka · Bank holidays 2026')).toBeOnTheScreen();
-    expect(screen.getByText('2027 · Central Bank of Sri Lanka · Bank holidays 2027')).toBeOnTheScreen();
+    expect(
+      screen.getByText('2026 · Central Bank of Sri Lanka · Bank holidays 2026'),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByText('2027 · Central Bank of Sri Lanka · Bank holidays 2027'),
+    ).toBeOnTheScreen();
     expect(screen.getAllByText('Updated Nov 29, 2026')).toHaveLength(2);
   });
 
@@ -311,9 +315,7 @@ describe('Settings screen', () => {
 
     await user.press(screen.getByRole('link', { name: 'Privacy policy' }));
 
-    expect(openURL).toHaveBeenCalledWith(
-      'https://lankadina.gayanwitharana.com/privacy.html',
-    );
+    expect(openURL).toHaveBeenCalledWith('https://lankadina.gayanwitharana.com/privacy.html');
   });
 
   it('turns seasonal effects off and on', async () => {
@@ -358,7 +360,9 @@ describe('Nakath screen', () => {
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath' });
 
     const dawn = fromSriLankaTime('2027-04-14', '15:29');
-    const onPhone = new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' }).format(dawn);
+    const onPhone = new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' }).format(
+      dawn,
+    );
     expect(screen.getAllByText(onPhone).length).toBeGreaterThan(0);
   });
 
@@ -505,9 +509,11 @@ describe('Avurudu read aloud', () => {
   });
 
   it('reads Sinhala times on a 12-hour clock with the time of day, on a phone in Sri Lanka', async () => {
-    jest.mocked(Speech.getAvailableVoicesAsync).mockResolvedValueOnce([
-      { identifier: 'si-lk-voice', name: 'si-lk-voice', quality: 'Default', language: 'si-LK' },
-    ] as Speech.Voice[]);
+    jest
+      .mocked(Speech.getAvailableVoicesAsync)
+      .mockResolvedValueOnce([
+        { identifier: 'si-lk-voice', name: 'si-lk-voice', quality: 'Default', language: 'si-LK' },
+      ] as Speech.Voice[]);
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await act(() => i18n.changeLanguage('si'));
     try {
@@ -533,8 +539,8 @@ describe('Avurudu read aloud', () => {
       await user.press(await screen.findByRole('switch', { name: 'හඬින් කියවන්න' }));
 
       expect(spoken()).toEqual([
-      'Next: Lighting the hearth and cooking, April 14 at 6:18 in the evening.',
-    ]);
+        'Next: Lighting the hearth and cooking, April 14 at 6:18 in the evening.',
+      ]);
       expect(Speech.speak).toHaveBeenCalledWith(expect.any(String), { language: 'en-US' });
     } finally {
       await act(() => i18n.changeLanguage('en'));
@@ -777,7 +783,13 @@ describe('Nakath screen in a year without aya-waya', () => {
       source: { en: 'Ministry of Buddhasasana, Religious and Cultural Affairs' },
       retrievedAt: '2032-03-01',
       items: [
-        { id: '2032-dawn', key: 'dawn', sortOrder: 1, nameEn: 'Dawn', startsAt: '2032-04-14T09:00' },
+        {
+          id: '2032-dawn',
+          key: 'dawn',
+          sortOrder: 1,
+          nameEn: 'Dawn',
+          startsAt: '2032-04-14T09:00',
+        },
       ],
     });
     await renderRouter(APP_DIRECTORY, { initialUrl: '/nakath?view=today' });

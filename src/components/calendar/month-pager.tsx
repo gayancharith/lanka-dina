@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useTranslation } from "react-i18next";
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   useWindowDimensions,
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-} from "react-native";
+} from 'react-native';
 
-import { monthsBetween, shiftMonth, type YearMonth } from "@/utils/calendar";
+import { monthsBetween, shiftMonth, type YearMonth } from '@/utils/calendar';
 
 export const MONTHS_EACH_WAY = 120;
 
@@ -19,18 +19,11 @@ type MonthPagerProps = {
   renderMonth: (month: YearMonth) => ReactNode;
 };
 
-export function MonthPager({
-  month,
-  height,
-  onMonthChange,
-  renderMonth,
-}: MonthPagerProps) {
+export function MonthPager({ month, height, onMonthChange, renderMonth }: MonthPagerProps) {
   const { t } = useTranslation();
   const [firstMonth] = useState(() => shiftMonth(month, -MONTHS_EACH_WAY));
   const [months] = useState(() =>
-    Array.from({ length: MONTHS_EACH_WAY * 2 + 1 }, (_, index) =>
-      shiftMonth(firstMonth, index),
-    ),
+    Array.from({ length: MONTHS_EACH_WAY * 2 + 1 }, (_, index) => shiftMonth(firstMonth, index)),
   );
   const [width, setWidth] = useState(useWindowDimensions().width);
   const list = useRef<FlatList<YearMonth>>(null);
@@ -77,9 +70,7 @@ export function MonthPager({
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       onMomentumScrollEnd={settle}
       style={{ height, flexGrow: 0 }}
-      renderItem={({ item }) => (
-        <View style={{ width }}>{renderMonth(item)}</View>
-      )}
+      renderItem={({ item }) => <View style={{ width }}>{renderMonth(item)}</View>}
     />
   );
 }

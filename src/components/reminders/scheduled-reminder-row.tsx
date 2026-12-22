@@ -28,8 +28,7 @@ export function ScheduledReminderRow({ reminder }: { reminder: ScheduledReminder
     const day = formatDay(parseIsoDate(reminder.date));
     title = reminder.note ?? reminder.holidayName ?? t('reminders.reminderFor', { date: day });
     when = t('reminders.when', { date: day, time: formatClockTime(reminder.time, locale) });
-    open = () =>
-      router.push({ pathname: '/reminder/[id]', params: { id: String(reminder.id) } });
+    open = () => router.push({ pathname: '/reminder/[id]', params: { id: String(reminder.id) } });
   } else {
     const { date, clockTime } = toPhoneClock(reminder.startsAt);
     title = reminder.name;
