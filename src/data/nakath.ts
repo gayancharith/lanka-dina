@@ -35,23 +35,25 @@ export function getLatestAvuruduYear(): number | null {
 
 export function getLatestAvurudu(language: string): AvuruduNakath | null {
   const latestYear = getLatestAvuruduYear();
-  if (latestYear === null) return null;
+  return latestYear === null ? null : getAvurudu(latestYear, language);
+}
 
+function getAvurudu(year: number, language: string): AvuruduNakath {
   const items = db
     .select()
     .from(nakathTable)
-    .where(eq(nakathTable.year, latestYear))
+    .where(eq(nakathTable.year, year))
     .orderBy(asc(nakathTable.sortOrder))
     .all()
     .map((row) => toNakath(row, language));
   const countdownKey = db
     .select({ countdownKey: dataSources.countdownKey })
     .from(dataSources)
-    .where(and(eq(dataSources.dataset, 'nakath'), eq(dataSources.year, latestYear)))
+    .where(and(eq(dataSources.dataset, 'nakath'), eq(dataSources.year, year)))
     .get()?.countdownKey;
-  const source = getDataSource('nakath', latestYear, language);
+  const source = getDataSource('nakath', year, language);
   return {
-    year: latestYear,
+    year,
     items,
     ...(countdownKey ? { countdownKey } : {}),
     ...(source ? { source } : {}),
@@ -84,22 +86,11 @@ function toNakath(row: NakathRow, language: string): Nakath {
   };
 }
 
-export function getNakathStart(year: number, key: string): NakathTime | undefined {
-  const row = db
-    .select({ startsAt: nakathTable.startsAt })
-    .from(nakathTable)
-    .where(and(eq(nakathTable.year, year), eq(nakathTable.key, key)))
-    .get();
-  return row && parseNakathTime(row.startsAt);
-}
-
-export function getCountdownNakathStart(year: number): NakathTime | undefined {
-  const countdownKey = db
-    .select({ countdownKey: dataSources.countdownKey })
-    .from(dataSources)
-    .where(and(eq(dataSources.dataset, 'nakath'), eq(dataSources.year, year)))
-    .get()?.countdownKey;
-  return countdownKey ? getNakathStart(year, countdownKey) : undefined;
+export function getLitFromStart(year: number, litFromKey: string): NakathTime | undefined {
+  const avurudu = getAvurudu(year, 'en');
+  const startOf = (key: string | undefined) =>
+    avurudu.items.find((nakath) => nakath.key === key)?.starts;
+  return startOf(litFromKey) ?? startOf(avurudu.countdownKey);
 }
 
 export function hasAyaWaya(year: number): boolean {

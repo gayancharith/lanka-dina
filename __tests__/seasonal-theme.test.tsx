@@ -2,6 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 import Storage from 'expo-sqlite/kv-store';
 import type { ReactNode } from 'react';
 import { AccessibilityInfo } from 'react-native';
+import { applyDataFile } from '@/db/apply-data-file';
 
 import { getSeasonalEffect, getSeasonalTheme, pickSeasonalEffect } from '@/seasonal/seasonal-theme';
 import type { ThemeRule } from '@/seasonal/theme-rules';
@@ -77,6 +78,29 @@ describe('the Avurudu milk pot', () => {
   it("boils over from New Year day on the phone's own date in a year without nakath data", () => {
     expect(getSeasonalTheme(new Date(2026, 3, 13, 23, 59))?.lit).toBe(false);
     expect(getSeasonalTheme(new Date(2026, 3, 14, 0, 0))?.lit).toBe(true);
+  });
+
+  it('boils over at the countdown nakath in a year whose data has no hearth-lighting nakath', () => {
+    applyDataFile({
+      dataset: 'nakath',
+      year: 2026,
+      version: 1,
+      source: { en: 'Ministry of Buddhasasana, Religious and Cultural Affairs' },
+      retrievedAt: '2026-03-17',
+      countdownKey: 'dawn',
+      items: [
+        {
+          id: '2026-dawn',
+          key: 'dawn',
+          sortOrder: 1,
+          nameEn: 'Dawn',
+          startsAt: '2026-04-14T09:32',
+        },
+      ],
+    });
+
+    expect(getSeasonalTheme(at(2026, 4, 14, 9, 31))?.lit).toBe(false);
+    expect(getSeasonalTheme(at(2026, 4, 14, 9, 32))?.lit).toBe(true);
   });
 });
 
