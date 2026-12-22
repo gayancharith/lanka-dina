@@ -109,9 +109,9 @@ describe('source code', () => {
     const reference = String.raw`[\w.?\[\]]*`;
     const readsSriLankaTimeText = [
       new RegExp(
-        String.raw`${timeText}\)*\s*\.(split|slice|substr|substring|match|localeCompare|sort)\(`,
+        String.raw`${timeText}\)*\s*[?!]?\.(split|slice|substr|substring|match|localeCompare|sort)\(`,
       ),
-      new RegExp(String.raw`${timeText}\s*[<>]|(?<!=)[<>]=?\s*${reference}${timeText}`),
+      new RegExp(String.raw`${timeText}!?\s*[<>]|(?<!=)[<>]=?\s*${reference}${timeText}`),
       new RegExp(String.raw`(new Date|Date\.parse)\(\s*${reference}${timeText}`),
     ];
     const storesSriLankaText = ['utils', 'db', 'data'].map((folder) =>
