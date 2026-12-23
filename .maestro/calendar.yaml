@@ -47,7 +47,10 @@ name: Calendar and day detail render
 - extendedWaitUntil:
     visible: ${output.thisMonth}
     timeout: 5000
-- assertNotVisible: Today
+# The legend under the grid also says "Today"; a second match means the Today button is still there
+- assertNotVisible:
+    text: Today
+    index: 1
 - tapOn: .*, ${output.thisMonth} 2
 - extendedWaitUntil:
     visible: Back to calendar
