@@ -63,3 +63,18 @@ Product decisions agreed with the owner, with the reason for each. The current b
 - A PR whose CodeRabbit review was skipped gets the `needs-own-review` label from a workflow; the agent runs its own review and removes the label. The label doesn't block merging. (Dec 22, 2026)
 - Instructions live in `AGENTS.md` and decisions here, not in one AI tool's own files or memory, so the project can change tools without losing them.
 - `AGENTS.md` stays short and points to docs (`docs/screens.md`, `docs/data-model.md`, `docs/design-tokens.md`, `docs/e2e.md`) so every agent's context holds only what most tasks need. Judgement rules for reviewers live in `CODING_STANDARDS.md`. (Dec 22, 2026)
+
+## iOS App Store release (Dec 24, 2026)
+
+Planned with the owner; the work and dates are in `docs/roadmap.md` ("App Store").
+
+- Live on the App Store by Mar 31, 2027, so iPhone users get the Avurudu nakath. Submit by Mar 1 to leave time for a rejection and an appeal.
+- Enroll in the Apple Developer Program as an individual: the seller is the owner's legal name, like the Play account. An organization needs a legal entity and a D-U-N-S number.
+- Declare as an EU trader with business contact details (the Zoho email, a phone number and an address that can be public), so the app is offered in the EU without publishing a home address. Not declaring would leave out all EU countries.
+- Real ads from the first iOS release, with their own AdMob app and banner unit. The tracking prompt (AdMob's explainer, then Apple's dialog) shows at first launch inside the existing consent step, before the first ad, like the European consent message on Android.
+- iPhone and iPad. On iPad every screen keeps the phone layout in a centered column about 600 px wide, in portrait and landscape; no two-pane layout.
+- One version for both platforms: every release ships Android and iOS from the same commit and `version`, and EAS manages each platform's build number.
+- Before submitting, test a TestFlight build on a real iPhone and iPad (registered as AdMob test devices), and run the Maestro flows on an iPad simulator.
+- Screenshots come from `scripts/store-screenshots.sh`, extended to a 6.9″ iPhone and a 13″ iPad simulator. No App Preview video at launch.
+- The App Store listing reuses the Play text and its independent-app wording, and presents the app as a holiday calendar first.
+- If Apple rejects the app under guideline 4.3 (fortune telling is listed as saturated), reply that nakath are government-published cultural times for a national holiday, then appeal to the App Review Board. The iOS app keeps the Nakath tab and stays the same as Android.

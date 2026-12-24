@@ -19,11 +19,11 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 - **Tamil review.** A native speaker reviews the Tamil terms in `docs/glossary.md` and the app screenshots (`npm run screenshots:ta`). Add sourced Tamil terms for Maru direction, kala horawa and aya-waya.
 - **Accounts:**
 
-  | Account | Cost | Needed for |
-  | --- | --- | --- |
-  | Google Play developer | US$25 once | Publishing on Android |
-  | AdMob | Free | Created, with the Android app, banner unit and European consent message. The iOS tracking (IDFA) message waits for an iOS release |
-  | Apple Developer Program | US$99 a year | Only for an iOS release |
+  | Account                 | Cost         | Needed for                                                                                                                        |
+  | ----------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+  | Google Play developer   | US$25 once   | Publishing on Android                                                                                                             |
+  | AdMob                   | Free         | Created, with the Android app, banner unit and European consent message. The iOS tracking (IDFA) message waits for an iOS release |
+  | Apple Developer Program | US$99 a year | Only for an iOS release (see "App Store")                                                                                         |
 
 - **12 testers for the Play closed test** (see the deadline below).
 - **Store listing:** paste the text and form answers from `docs/store-listing.md` into the Play Console, and have the description read over. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`.
@@ -32,12 +32,34 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 
 A new personal Play account must run a closed test with at least 12 testers, opted in for 14 days in a row, before it can apply for production access. Review then usually takes up to 7 days.
 
-| By | What |
-| --- | --- |
-| January 2027 | Open the Play account and find 12 testers |
-| Mid-February 2027 | Start the closed test with a release build |
-| Early March 2027 | Apply for production access |
-| Before Apr 14, 2027 | Live in the store |
+| By                  | What                                       |
+| ------------------- | ------------------------------------------ |
+| January 2027        | Open the Play account and find 12 testers  |
+| Mid-February 2027   | Start the closed test with a release build |
+| Early March 2027    | Apply for production access                |
+| Before Apr 14, 2027 | Live in the store                          |
+
+## App Store
+
+Goal: live on the App Store by Mar 31, 2027, before Avurudu. Decisions and reasons: "iOS App Store release" in `docs/decisions.md`. Check Apple's current rules when starting each step: screenshot sizes, privacy manifests and trader status change often.
+
+| By                  | What                                                                                                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mid-January 2027    | Enroll in the Apple Developer Program (individual). Set up the business contact for EU trader status: the Zoho email, a phone number and an address that can be public |
+| End of January 2027 | Ads and config in the app; iPad layout                                                                                                                                 |
+| Mid-February 2027   | TestFlight build tested on a real iPhone and iPad; screenshots and listing ready                                                                                       |
+| Mar 1, 2027         | Submit for review (leaves time for a rejection and an appeal)                                                                                                          |
+| Mar 31, 2027        | Live on the App Store; link the app in AdMob                                                                                                                           |
+
+**Work**
+
+1. **Ads.** Create the iOS AdMob app and banner unit; put the real `iosAppId` in `app.json` (it has Google's sample one) and let `src/ads/ad-units.ts` use the real iOS unit in production builds (today it shows test ads on iOS). Add Google's `skAdNetworkItems` list, and create the IDFA tracking message in AdMob's "Privacy & messaging" so the existing consent step shows it at first launch. `userTrackingUsageDescription` and the privacy policy's iPhone text already exist.
+2. **iPad.** Turn on `supportsTablet`, and keep every screen in a centered column about 600 px wide in portrait and landscape. Run the Maestro flows on an iPad simulator.
+3. **Config.** Set `ios.config.usesNonExemptEncryption: false`. Check the generated privacy manifest (the AdMob SDK ships its own) and add `ios.privacyManifests` entries if the build reports missing API reasons.
+4. **Builds and releases.** `npx eas-cli@latest build --profile production --platform ios` (EAS creates the signing certificates), then `npx eas-cli@latest submit --platform ios`. Both platforms share one `version`; EAS manages each build number. Extend `docs/releasing.md` into one checklist for both platforms, with an iOS release smoke run (`npm run release:smoke` is Android-only).
+5. **Real devices.** Test a TestFlight build on a real iPhone and iPad, registered as AdMob test devices first: real ads and the tracking prompt, notifications on a locked phone, the open checks in `docs/decisions.md` (Sinhala and Tamil voices, the silent switch), and the iPad layout.
+6. **Listing.** Reuse the text in `docs/store-listing.md` (independent-app wording, the Central Bank as the only named source), category Productivity. Fill in the App Privacy labels (what AdMob collects, with tracking), the age rating and EU trader status. Extend `scripts/store-screenshots.sh` to a 6.9″ iPhone and a 13″ iPad simulator. No App Preview video.
+7. **If rejected under 4.3** (fortune telling): reply that nakath are government-published cultural times for a national holiday, then appeal to the App Review Board.
 
 ## Real ads
 
