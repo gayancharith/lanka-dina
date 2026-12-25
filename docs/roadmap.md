@@ -1,15 +1,15 @@
 # Roadmap
 
-Goal: Lankadina in the Google Play store before Avurudu, Apr 14, 2027.
+Lankadina is live on Google Play (December 2026). Next goal: the App Store by Mar 31, 2027, before Avurudu on Apr 14.
 
 ## Done
 
-Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, the first Android run (all Maestro flows pass on the emulator), the EAS project with build profiles and a development build on a real Android phone, the Play Store feature graphic and screenshot flow, and the real AdMob IDs in production builds.
+Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes and reminders, the Reminders screen with local notifications, Sinhala and Tamil translations (the app starts in the phone's language), data files with sources, Rahu kalaya and kala horawa from sunrise and sunset, updates from GitHub Pages without an app release, the official 2027 Avurudu nakath, the nakath share image, the development build (app ID `com.gayanwitharana.lankadina`, iOS simulator), AdMob test banners on Calendar, Upcoming and Nakath with the consent step, the app icon and splash screen (source SVGs and `render.sh` in `design/icon/`), the privacy policy page (`site/privacy.html`, linked from Settings), a "Privacy choices" row to change ad consent, the first Android run (all Maestro flows pass on the emulator), the EAS project with build profiles and a development build on a real Android phone, the Play Store feature graphic and screenshot flow, the real AdMob IDs in production builds, and the Google Play release, with the app linked in AdMob.
 
 ## Build next
 
 1. **Release prep in the app.**
-   - Privacy policy: have the wording checked before release.
+   - Privacy policy: have the wording checked.
    - Contact email: the personal Gmail for now (decided Nov 29, 2026). Later, create a Zoho Mail address on `gayanwitharana.com` (check that the free plan is still offered) and switch `site/privacy.html` and the Play listing to it.
 2. **Exact-time reminders on Android (later).** For now the app declares no exact-alarm permission, so on Android 14 and later reminders can arrive a few minutes late. Decided Nov 29, 2026 to avoid Play review risk at launch. Revisit after launch: test on a real phone how late reminders arrive, then consider `USE_EXACT_ALARM` (granted automatically; Play allows it for calendar apps, with a declaration) or `SCHEDULE_EXACT_ALARM` (the user switches it on).
 
@@ -19,25 +19,13 @@ Fonts, SQLite with Drizzle, the Nakath tab (Avurudu and Today), day detail notes
 - **Tamil review.** A native speaker reviews the Tamil terms in `docs/glossary.md` and the app screenshots (`npm run screenshots:ta`). Add sourced Tamil terms for Maru direction, kala horawa and aya-waya.
 - **Accounts:**
 
-  | Account                 | Cost         | Needed for                                                                                                                        |
-  | ----------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-  | Google Play developer   | US$25 once   | Publishing on Android                                                                                                             |
-  | AdMob                   | Free         | Created, with the Android app, banner unit and European consent message. The iOS tracking (IDFA) message waits for an iOS release |
-  | Apple Developer Program | US$99 a year | Only for an iOS release (see "App Store")                                                                                         |
+  | Account                 | Cost         | Needed for                                                                                                                          |
+  | ----------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+  | Google Play developer   | US$25 once   | Done: the app is published                                                                                                          |
+  | AdMob                   | Free         | Done for Android: the app (linked to Play), banner unit and European consent message. The iOS tracking (IDFA) message waits for iOS |
+  | Apple Developer Program | US$99 a year | Only for an iOS release (see "App Store")                                                                                           |
 
-- **12 testers for the Play closed test** (see the deadline below).
-- **Store listing:** paste the text and form answers from `docs/store-listing.md` into the Play Console, and have the description read over. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`.
-
-## Play Store deadline
-
-A new personal Play account must run a closed test with at least 12 testers, opted in for 14 days in a row, before it can apply for production access. Review then usually takes up to 7 days.
-
-| By                  | What                                       |
-| ------------------- | ------------------------------------------ |
-| January 2027        | Open the Play account and find 12 testers  |
-| Mid-February 2027   | Start the closed test with a release build |
-| Early March 2027    | Apply for production access                |
-| Before Apr 14, 2027 | Live in the store                          |
+- **Store listing:** `docs/store-listing.md` holds the Play text and form answers; when it changes, update the Play Console to match. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`.
 
 ## App Store
 
@@ -63,21 +51,20 @@ Goal: live on the App Store by Mar 31, 2027, before Avurudu. Decisions and reaso
 
 ## Real ads
 
-Production builds (EAS `production` profile) show real Android ads; every other build shows Google's test ads. Real ads need the steps below. Checked against Google's AdMob help pages on Nov 28, 2026.
+Production builds (EAS `production` profile) show real Android ads; every other build shows Google's test ads. Checked against Google's AdMob help pages on Nov 28, 2026.
 
-**Before the app is live**
+**Done for Android**
 
-1. Done: the AdMob app (Android, unpublished) and its banner ad unit.
-2. Done for Android: the real app ID in `app.json` and the banner unit in `src/ads/ad-units.ts`. iOS, if we ship there: its own AdMob app, banner unit and Google's `skAdNetworkItems` list.
-3. Done for Android: the European consent message in "Privacy & messaging". The iOS tracking (IDFA) message waits for an iOS release.
-4. Done: `app-ads.txt` is live at `https://gayanwitharana.com/app-ads.txt` (repo `gayancharith/gayanwitharana.com`), and the store listing names that website. AdMob only crawls it once the app is linked to its store listing (see below).
-5. In the Play Console, declare that the app contains ads and fill in the data safety form. The privacy policy must mention ads.
+- The AdMob app and its banner unit; the real app ID in `app.json` and the banner unit in `src/ads/ad-units.ts`.
+- The European consent message in "Privacy & messaging".
+- `app-ads.txt` is live at `https://gayanwitharana.com/app-ads.txt` (repo `gayancharith/gayanwitharana.com`), and the Play listing names that website.
+- The Play Console ads declaration and data safety form.
+- The app is linked in AdMob to its Play listing. AdMob's readiness review ("Getting ready") typically takes 2-3 days; until it's approved and `app-ads.txt` is verified (up to 24 hours), ad serving is limited.
 
-**After the app is live**
+**Still to do**
 
-1. Link the app in AdMob to its store listing. That starts AdMob's app readiness review, which typically takes 2-3 days. Until it's approved and `app-ads.txt` is verified (up to 24 hours), ad serving is limited.
-2. Add payment details. Identity and address verification start at US$10 of earnings; payouts start at US$100.
-3. Test the European consent message and the "Privacy choices" row on the emulator. On Nov 30, 2026, Google's consent service answered "not required" even with the EEA forced; the cause is unconfirmed. Check that the European message is assigned to the Android app in AdMob, and that `AdsConsent.gatherConsent()` succeeds (`src/ads/ads.ts` falls back to the saved consent on any error, which can look like "not required"; to see the error, temporarily log it in the `catch` of `gatherConsent` and watch `npx expo start` or `adb logcat`). To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
+1. Add payment details. Identity and address verification start at US$10 of earnings; payouts start at US$100.
+2. Test the European consent message and the "Privacy choices" row on the emulator. On Nov 30, 2026, Google's consent service answered "not required" even with the EEA forced; the cause is unconfirmed. Check that the European message is assigned to the Android app in AdMob, and that `AdsConsent.gatherConsent()` succeeds (`src/ads/ads.ts` falls back to the saved consent on any error, which can look like "not required"; to see the error, temporarily log it in the `catch` of `gatherConsent` and watch `npx expo start` or `adb logcat`). To test, temporarily pass `debugGeography: AdsConsentDebugGeography.EEA` and the emulator's hashed ID (`A1D616DAF90997EDEAE4D79E233BA718`) in `testDeviceIdentifiers` to `AdsConsent.gatherConsent` in `src/ads/ads.ts`, clear the app's data and relaunch.
 
 **Rules**
 
