@@ -6,7 +6,7 @@ What each screen shows and how it behaves. Mockups: the `design/*.dc.html` files
 
 Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is a stack screen pushed from Calendar/Upcoming.
 
-First launch: `/language` asks for the language (සිංහල, தமிழ், English; one tap saves it and opens Calendar). `Stack.Protected` guards in the root layout keep every other screen behind it until `languageChosen` is set; installs that saved a valid language before the picker existed count as chosen. Notifications and the ads consent form wait for the choice.
+First launch: `/language` asks for the language (සිංහල, தமிழ், English; one tap saves it and opens Calendar). `Stack.Protected` guards in the root layout keep every other screen behind it until `languageChosen` is set; installs that saved a valid language before the picker existed count as chosen. Notifications and the ads consent form wait for the choice. On iPhone the consent step also shows AdMob's tracking explainer and Apple's tracking dialog before the first ad; ads still load if tracking is declined.
 
 ## Screens
 

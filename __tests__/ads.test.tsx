@@ -1,9 +1,15 @@
 import { router, Slot } from 'expo-router';
 import Storage from 'expo-sqlite/kv-store';
+import {
+  getTrackingPermissionsAsync,
+  PermissionStatus,
+  requestTrackingPermissionsAsync,
+} from 'expo-tracking-transparency';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { act, userEvent } from '@testing-library/react-native';
 import { useEffect } from 'react';
-import { AdsConsent, BannerAd } from 'react-native-google-mobile-ads';
+import { Platform } from 'react-native';
+import mobileAds, { AdsConsent, BannerAd } from 'react-native-google-mobile-ads';
 
 import { prepareAds, resetAdsForTests } from '@/ads/ads';
 import { loadSettings, saveSettings } from '@/settings/settings-storage';
@@ -26,11 +32,16 @@ beforeEach(() => {
   resetAdsForTests();
   (Storage as unknown as { clear: () => void }).clear();
   saveSettings({ ...loadSettings(), languageChosen: true });
+  jest.mocked(AdsConsent.gatherConsent).mockClear();
+  jest.mocked(getTrackingPermissionsAsync).mockClear();
+  jest.mocked(requestTrackingPermissionsAsync).mockClear();
+  jest.mocked(mobileAds().initialize).mockClear();
   jest.useFakeTimers({ now: new Date(2026, 10, 7, 9, 0), doNotFake: ['nextTick', 'setImmediate'] });
 });
 
 afterEach(() => {
   jest.useRealTimers();
+  jest.restoreAllMocks();
 });
 
 describe('ads consent', () => {
@@ -45,6 +56,56 @@ describe('ads consent', () => {
     await user.press(screen.getByRole('button', { name: 'English' }));
 
     expect(AdsConsent.gatherConsent).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks for iOS tracking after consent and before the ads SDK starts', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const order: string[] = [];
+    jest.mocked(AdsConsent.gatherConsent).mockImplementationOnce(async () => {
+      order.push('consent');
+      return { canRequestAds: true } as never;
+    });
+    jest.mocked(requestTrackingPermissionsAsync).mockImplementationOnce(async () => {
+      order.push('tracking');
+      return {
+        status: PermissionStatus.DENIED,
+        granted: false,
+        canAskAgain: false,
+        expires: 'never',
+      };
+    });
+    jest.mocked(mobileAds().initialize).mockImplementationOnce(async () => {
+      order.push('sdk');
+      return [];
+    });
+
+    await prepareAds();
+
+    expect(order).toEqual(['consent', 'tracking', 'sdk']);
+  });
+
+  it('still starts ads when the user declines iOS tracking', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    jest.mocked(requestTrackingPermissionsAsync).mockResolvedValueOnce({
+      status: PermissionStatus.DENIED,
+      granted: false,
+      canAskAgain: false,
+      expires: 'never',
+    });
+
+    await renderWithAds('/');
+
+    expect(requestTrackingPermissionsAsync).toHaveBeenCalled();
+    expect(banner()).toBeOnTheScreen();
+  });
+
+  it('does not ask for tracking on Android', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+
+    await prepareAds();
+
+    expect(getTrackingPermissionsAsync).not.toHaveBeenCalled();
+    expect(requestTrackingPermissionsAsync).not.toHaveBeenCalled();
   });
 });
 

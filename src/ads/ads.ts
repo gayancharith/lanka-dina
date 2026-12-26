@@ -1,4 +1,10 @@
+import {
+  getTrackingPermissionsAsync,
+  PermissionStatus,
+  requestTrackingPermissionsAsync,
+} from 'expo-tracking-transparency';
 import { useSyncExternalStore } from 'react';
+import { Platform } from 'react-native';
 import mobileAds, {
   AdsConsent,
   AdsConsentPrivacyOptionsRequirementStatus,
@@ -21,9 +27,25 @@ export async function showPrivacyOptions(): Promise<void> {
   await applyConsent(await AdsConsent.getConsentInfo());
 }
 
-function gatherConsent(): Promise<AdsConsentInfo> {
+async function gatherConsent(): Promise<AdsConsentInfo> {
   // Google's guidance: after a consent error, still request ads with the previous session's consent.
-  return AdsConsent.gatherConsent().catch(() => AdsConsent.getConsentInfo());
+  const consent = await AdsConsent.gatherConsent().catch(() => AdsConsent.getConsentInfo());
+  // UMP shows AdMob's IDFA explainer and Apple's ATT dialog when the IDFA message applies.
+  // If ATT is still undetermined (for example after the European regulations form), ask now.
+  await requestTrackingIfNeeded();
+  return consent;
+}
+
+async function requestTrackingIfNeeded(): Promise<void> {
+  if (Platform.OS !== 'ios') return;
+  try {
+    const { status } = await getTrackingPermissionsAsync();
+    if (status === PermissionStatus.UNDETERMINED) {
+      await requestTrackingPermissionsAsync();
+    }
+  } catch {
+    // Ads still load without the IDFA when the tracking prompt cannot be shown.
+  }
 }
 
 async function applyConsent(consent: AdsConsentInfo): Promise<void> {
