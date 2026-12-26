@@ -156,6 +156,10 @@ describe('app config', () => {
     expect(expo.orientation).toBe('default');
   });
 
+  it('declares that the iOS app uses only exempt encryption', () => {
+    expect(expo.ios.config.usesNonExemptEncryption).toBe(false);
+  });
+
   it('blocks Android permissions the app never uses', () => {
     expect(expo.android.blockedPermissions).toEqual(
       expect.arrayContaining([
