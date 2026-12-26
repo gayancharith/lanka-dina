@@ -12,7 +12,10 @@
       "android"
     ],
     "ios": {
-      "bundleIdentifier": "com.gayanwitharana.lankadina"
+      "bundleIdentifier": "com.gayanwitharana.lankadina",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.gayanwitharana.lankadina",
