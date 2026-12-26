@@ -193,7 +193,11 @@ describe('app config', () => {
       expect.arrayContaining(['cstr6suwn9.skadnetwork', '3qcr597p9d.skadnetwork']),
     );
     expect(adsPlugin[1].skAdNetworkItems).toHaveLength(50);
-    expect(expo.plugins).not.toContain('expo-tracking-transparency');
+    expect(
+      expo.plugins.map((plugin: string | [string, unknown]) =>
+        Array.isArray(plugin) ? plugin[0] : plugin,
+      ),
+    ).not.toContain('expo-tracking-transparency');
   });
 
   it('shows the ad banner only on Calendar, Upcoming and Nakath', () => {

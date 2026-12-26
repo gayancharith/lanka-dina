@@ -188,6 +188,20 @@ describe('privacy choices', () => {
     await act(async () => router.navigate('/'));
     expect(banner()).not.toBeOnTheScreen();
   });
+
+  it('asks for iOS tracking before ads start when the user consents later', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    jest.mocked(AdsConsent.gatherConsent).mockResolvedValueOnce(consent(false));
+    jest.mocked(AdsConsent.getConsentInfo).mockResolvedValueOnce(consent(true));
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await renderWithAds('/settings');
+    expect(requestTrackingPermissionsAsync).not.toHaveBeenCalled();
+
+    await user.press(privacyChoices()!);
+
+    expect(requestTrackingPermissionsAsync).toHaveBeenCalled();
+    expect(mobileAds().initialize).toHaveBeenCalled();
+  });
 });
 
 describe('store screenshot builds', () => {

@@ -29,12 +29,7 @@ export async function showPrivacyOptions(): Promise<void> {
 
 async function gatherConsent(): Promise<AdsConsentInfo> {
   // Google's guidance: after a consent error, still request ads with the previous session's consent.
-  const consent = await AdsConsent.gatherConsent().catch(() => AdsConsent.getConsentInfo());
-  // UMP shows AdMob's IDFA explainer and Apple's ATT dialog when the IDFA message applies.
-  // If ATT is still undetermined (for example after the European regulations form), ask now,
-  // but only when ads can run: no point asking about tracking for ads that won't load.
-  if (consent.canRequestAds) await requestTrackingIfNeeded();
-  return consent;
+  return AdsConsent.gatherConsent().catch(() => AdsConsent.getConsentInfo());
 }
 
 async function requestTrackingIfNeeded(): Promise<void> {
@@ -53,6 +48,9 @@ async function applyConsent(consent: AdsConsentInfo): Promise<void> {
   privacyOptionsRequired =
     consent.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
   if (consent.canRequestAds && !sdkStarted) {
+    // UMP shows AdMob's IDFA explainer and Apple's ATT dialog when the IDFA message applies.
+    // If ATT is still undetermined (for example after the European regulations form), ask now.
+    await requestTrackingIfNeeded();
     await mobileAds().initialize();
     sdkStarted = true;
   }
