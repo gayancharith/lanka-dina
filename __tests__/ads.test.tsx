@@ -99,6 +99,15 @@ describe('ads consent', () => {
     expect(banner()).toBeOnTheScreen();
   });
 
+  it('does not ask for iOS tracking when consent does not allow ads', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    jest.mocked(AdsConsent.gatherConsent).mockResolvedValueOnce({ canRequestAds: false } as never);
+
+    await prepareAds();
+
+    expect(requestTrackingPermissionsAsync).not.toHaveBeenCalled();
+  });
+
   it('does not ask for tracking on Android', async () => {
     jest.replaceProperty(Platform, 'OS', 'android');
 
