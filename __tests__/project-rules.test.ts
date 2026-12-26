@@ -151,6 +151,10 @@ describe('app config', () => {
     expect(expo.ios.bundleIdentifier).toBe('com.gayanwitharana.lankadina');
   });
 
+  it('declares that the iOS app uses only exempt encryption', () => {
+    expect(expo.ios.config.usesNonExemptEncryption).toBe(false);
+  });
+
   it('blocks Android permissions the app never uses', () => {
     expect(expo.android.blockedPermissions).toEqual(
       expect.arrayContaining([
