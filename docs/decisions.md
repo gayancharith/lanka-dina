@@ -78,3 +78,8 @@ Planned with the owner; the work and dates are in `docs/roadmap.md` ("App Store"
 - Screenshots come from `scripts/store-screenshots.sh`, extended to a 6.9″ iPhone and a 13″ iPad simulator. No App Preview video at launch.
 - The App Store listing reuses the Play text and its independent-app wording, and presents the app as a holiday calendar first.
 - If Apple rejects the app under guideline 4.3 (fortune telling is listed as saturated), reply that nakath are government-published cultural times for a national holiday, then appeal to the App Review Board. The iOS app keeps the Nakath tab and stays the same as Android.
+
+## Contact email (Nov 29, 2026)
+
+- The privacy policy and Play listing used the owner's personal Gmail (`vgayancharith@gmail.com`) as a stopgap, because a dedicated address was not ready before the Android launch.
+- Switch to `lankadina@gayanwitharana.com` on Zoho Mail Free, with DNS verified on `gayanwitharana.com`. The privacy policy, Play listing and Apple EU trader contact use this address. (Dec 26, 2026)

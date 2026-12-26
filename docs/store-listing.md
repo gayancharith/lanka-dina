@@ -60,7 +60,7 @@ Lankadina is an independent app. It does not represent the Government of Sri Lan
 
 **App category:** Productivity. **Tags:** Calendar.
 
-**Contact details:** email vgayancharith@gmail.com (switch to the Zoho address later, see the roadmap), website https://gayanwitharana.com, privacy policy https://lankadina.gayanwitharana.com/privacy.html.
+**Contact details:** email lankadina@gayanwitharana.com, website https://gayanwitharana.com, privacy policy https://lankadina.gayanwitharana.com/privacy.html.
 
 **Graphics:** `design/store/icon-512.png`, `design/store/feature-graphic.png`, and phone screenshots from `npm run screenshots:store`, uploaded in their numbered order (Calendar first).
 
