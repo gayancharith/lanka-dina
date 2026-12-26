@@ -2,6 +2,7 @@ const plugin = require('tailwindcss/plugin');
 
 const { light, dark } = require('./src/constants/colors');
 const { fontFamilies } = require('./src/constants/fonts');
+const { layout } = require('./src/constants/layout');
 
 const colorNames = Object.keys(light);
 
@@ -38,6 +39,9 @@ module.exports = {
       },
       minWidth: {
         touch: '44px',
+      },
+      maxWidth: {
+        column: `${layout.columnMaxWidth}px`,
       },
       fontSize: {
         label: ['13px', { fontWeight: '600', letterSpacing: '0.06em' }],

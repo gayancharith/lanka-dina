@@ -10,6 +10,7 @@ import { Dimensions, Linking, Share } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { MONTHS_EACH_WAY } from '@/components/calendar/month-pager';
+import { layout } from '@/constants/layout';
 import { lagnas } from '@/constants/lagnas';
 import { notifyDataUpdated } from '@/data/data-updates';
 import i18n from '@/i18n';
@@ -187,7 +188,7 @@ describe('Calendar screen', () => {
 });
 
 async function swipeToMonth(monthsFromToday: number) {
-  const pageWidth = Dimensions.get('window').width;
+  const pageWidth = Math.min(Dimensions.get('window').width, layout.columnMaxWidth);
   await act(async () => {
     fireEvent(screen.getByLabelText('Months'), 'momentumScrollEnd', {
       nativeEvent: { contentOffset: { x: (MONTHS_EACH_WAY + monthsFromToday) * pageWidth, y: 0 } },

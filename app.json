@@ -12,7 +12,8 @@
       "android"
     ],
     "ios": {
-      "bundleIdentifier": "com.gayanwitharana.lankadina"
+      "bundleIdentifier": "com.gayanwitharana.lankadina",
+      "supportsTablet": true
     },
     "android": {
       "package": "com.gayanwitharana.lankadina",
