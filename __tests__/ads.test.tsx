@@ -66,7 +66,8 @@ describe('ads consent', () => {
       return { canRequestAds: true } as never;
     });
     jest.mocked(requestTrackingPermissionsAsync).mockImplementationOnce(async () => {
-      order.push('tracking');
+      await new Promise((answered) => setImmediate(answered));
+      order.push('tracking answered');
       return {
         status: PermissionStatus.DENIED,
         granted: false,
@@ -81,7 +82,7 @@ describe('ads consent', () => {
 
     await prepareAds();
 
-    expect(order).toEqual(['consent', 'tracking', 'sdk']);
+    expect(order).toEqual(['consent', 'tracking answered', 'sdk']);
   });
 
   it('still starts ads when the user declines iOS tracking', async () => {
@@ -196,11 +197,25 @@ describe('privacy choices', () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     await renderWithAds('/settings');
     expect(requestTrackingPermissionsAsync).not.toHaveBeenCalled();
+    const order: string[] = [];
+    jest.mocked(requestTrackingPermissionsAsync).mockImplementationOnce(async () => {
+      await new Promise((answered) => setImmediate(answered));
+      order.push('tracking answered');
+      return {
+        status: PermissionStatus.DENIED,
+        granted: false,
+        canAskAgain: false,
+        expires: 'never',
+      };
+    });
+    jest.mocked(mobileAds().initialize).mockImplementationOnce(async () => {
+      order.push('sdk');
+      return [];
+    });
 
     await user.press(privacyChoices()!);
 
-    expect(requestTrackingPermissionsAsync).toHaveBeenCalled();
-    expect(mobileAds().initialize).toHaveBeenCalled();
+    expect(order).toEqual(['tracking answered', 'sdk']);
   });
 });
 
