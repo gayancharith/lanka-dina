@@ -12,7 +12,7 @@ Reference mockups: the `design/*.dc.html` files (HTML mockups, 390×844). Match 
 - Before changing the database schema: `docs/data-model.md`.
 - Before writing or running Maestro flows or translation screenshots: `docs/e2e.md`.
 - What reviewers check beyond the tests: `CODING_STANDARDS.md`.
-- Remaining work: `docs/roadmap.md`. Store releases and version numbers: `docs/releasing.md`.
+- Remaining work: `docs/roadmap.md` and the GitHub epics it links (#102 App Store, #103 Android, #104 data); each sub-issue holds the steps. Store releases and version numbers: `docs/releasing.md`.
 
 ## Planning
 
