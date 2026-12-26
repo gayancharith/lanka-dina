@@ -151,6 +151,15 @@ describe('app config', () => {
     expect(expo.ios.bundleIdentifier).toBe('com.gayanwitharana.lankadina');
   });
 
+  it('supports iPad, with rotation already allowed', () => {
+    expect(expo.ios.supportsTablet).toBe(true);
+    expect(expo.orientation).toBe('default');
+  });
+
+  it('declares that the iOS app uses only exempt encryption', () => {
+    expect(expo.ios.config.usesNonExemptEncryption).toBe(false);
+  });
+
   it('blocks Android permissions the app never uses', () => {
     expect(expo.android.blockedPermissions).toEqual(
       expect.arrayContaining([
@@ -198,6 +207,23 @@ describe('app config', () => {
         Array.isArray(plugin) ? plugin[0] : plugin,
       ),
     ).not.toContain('expo-tracking-transparency');
+  });
+
+  it('keeps every screen in the shared centered column', () => {
+    const screens = componentFiles
+      .filter((file) => file.includes(`${path.sep}app${path.sep}`))
+      .filter((file) => !file.endsWith('_layout.tsx'));
+    const missingColumn = screens
+      .filter((file) => !fs.readFileSync(file, 'utf8').includes('ScreenScrollView'))
+      .map((file) => path.relative(path.join(sourceDirectory, 'app'), file));
+    expect(missingColumn).toEqual([]);
+
+    const screenScrollView = fs.readFileSync(
+      path.join(sourceDirectory, 'components', 'screen-scroll-view.tsx'),
+      'utf8',
+    );
+    expect(screenScrollView).toContain('max-w-column');
+    expect(screenScrollView).not.toMatch(/max-w-\[600px\]/);
   });
 
   it('shows the ad banner only on Calendar, Upcoming and Nakath', () => {

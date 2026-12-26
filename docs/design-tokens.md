@@ -8,3 +8,4 @@
 - Font: Inter; Noto Sans Sinhala and Noto Sans Tamil for those languages (load via expo-font)
 - Radius: cards 14, pills 999, buttons 14. Touch targets ≥ 44
 - Section labels: 13px, 600, uppercase, letter-spacing 0.06em, muted
+- Screen column: max width 600 (`max-w-column`, `src/constants/layout.js`). On a wider window every screen, including the ad banner footer, sits in that centered column; phones stay full width

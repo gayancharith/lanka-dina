@@ -8,7 +8,12 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 
+import { layout } from '@/constants/layout';
 import { monthsBetween, shiftMonth, type YearMonth } from '@/utils/calendar';
+
+function pageWidthForWindow(windowWidth: number) {
+  return Math.min(windowWidth, layout.columnMaxWidth);
+}
 
 export const MONTHS_EACH_WAY = 120;
 
@@ -25,7 +30,7 @@ export function MonthPager({ month, height, onMonthChange, renderMonth }: MonthP
   const [months] = useState(() =>
     Array.from({ length: MONTHS_EACH_WAY * 2 + 1 }, (_, index) => shiftMonth(firstMonth, index)),
   );
-  const [width, setWidth] = useState(useWindowDimensions().width);
+  const [width, setWidth] = useState(pageWidthForWindow(useWindowDimensions().width));
   const list = useRef<FlatList<YearMonth>>(null);
   const shownIndex = useRef(monthsBetween(firstMonth, month));
   const monthIndex = monthsBetween(firstMonth, month);
