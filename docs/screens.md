@@ -8,7 +8,7 @@ Bottom tabs (5): Calendar, Upcoming, Nakath, Reminders, Settings. Day detail is 
 
 iPhone and iPad: every screen keeps the phone layout. On a window wider than 600 px (iPad portrait and landscape, and large foldables) the content and the ad banner footer sit in a centered 600 px column; there is no two-pane layout.
 
-First launch: `/language` asks for the language (සිංහල, தமிழ், English; one tap saves it and opens Calendar). `Stack.Protected` guards in the root layout keep every other screen behind it until `languageChosen` is set; installs that saved a valid language before the picker existed count as chosen. Notifications and the ads consent form wait for the choice.
+First launch: `/language` asks for the language (සිංහල, தமிழ், English; one tap saves it and opens Calendar). `Stack.Protected` guards in the root layout keep every other screen behind it until `languageChosen` is set; installs that saved a valid language before the picker existed count as chosen. Notifications and the ads consent form wait for the choice. On iPhone and iPad the consent step also shows AdMob's tracking explainer and Apple's tracking dialog before the first ad, also when consent is given later from Privacy choices; ads still load if tracking is declined.
 
 ## Screens
 

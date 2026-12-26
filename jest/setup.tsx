@@ -10,11 +10,32 @@ jest.mock('expo-sqlite/kv-store', () => {
   };
 });
 
+jest.mock('expo-tracking-transparency', () => ({
+  getTrackingPermissionsAsync: jest.fn(async () => ({
+    status: 'undetermined',
+    granted: false,
+    canAskAgain: true,
+    expires: 'never',
+  })),
+  requestTrackingPermissionsAsync: jest.fn(async () => ({
+    status: 'granted',
+    granted: true,
+    canAskAgain: true,
+    expires: 'never',
+  })),
+  PermissionStatus: {
+    UNDETERMINED: 'undetermined',
+    GRANTED: 'granted',
+    DENIED: 'denied',
+  },
+}));
+
 jest.mock('react-native-google-mobile-ads', () => {
   const { Text } = require('react-native');
+  const initialize = jest.fn(async () => []);
   return {
     __esModule: true,
-    default: () => ({ initialize: jest.fn(async () => []) }),
+    default: () => ({ initialize }),
     AdsConsent: {
       gatherConsent: jest.fn(async () => ({ canRequestAds: true })),
       getConsentInfo: jest.fn(async () => ({ canRequestAds: true })),

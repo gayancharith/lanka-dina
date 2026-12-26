@@ -181,6 +181,32 @@ describe('app config', () => {
       )
       .map(([name]) => name);
     expect(profilesWithRealAds).toEqual(['production']);
+
+    const adsPlugin = expo.plugins.find(
+      (plugin: unknown) => Array.isArray(plugin) && plugin[0] === 'react-native-google-mobile-ads',
+    ) as [
+      string,
+      {
+        androidAppId: string;
+        iosAppId: string;
+        userTrackingUsageDescription: string;
+        skAdNetworkItems: string[];
+      },
+    ];
+    expect(adsPlugin[1].androidAppId).toBe('ca-app-pub-9914981998674958~5167593318');
+    expect(adsPlugin[1].iosAppId).toBe('ca-app-pub-9914981998674958~9954390253');
+    expect(adsPlugin[1].userTrackingUsageDescription).toBe(
+      'This lets Lankadina show ads that are more relevant to you.',
+    );
+    expect(adsPlugin[1].skAdNetworkItems).toEqual(
+      expect.arrayContaining(['cstr6suwn9.skadnetwork', '3qcr597p9d.skadnetwork']),
+    );
+    expect(adsPlugin[1].skAdNetworkItems).toHaveLength(50);
+    expect(
+      expo.plugins.map((plugin: string | [string, unknown]) =>
+        Array.isArray(plugin) ? plugin[0] : plugin,
+      ),
+    ).not.toContain('expo-tracking-transparency');
   });
 
   it('keeps every screen in the shared centered column', () => {

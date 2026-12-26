@@ -19,7 +19,7 @@ Epic [#103](https://github.com/gayancharith/lanka-dina/issues/103): AdMob paymen
   | Account                 | Cost         | Needed for                                                                                                                          |
   | ----------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
   | Google Play developer   | US$25 once   | Done: the app is published                                                                                                          |
-  | AdMob                   | Free         | Done for Android: the app (linked to Play), banner unit and European consent message. The iOS tracking (IDFA) message waits for iOS |
+  | AdMob                   | Free         | Done for Android: the app (linked to Play), banner unit and European consent message. iOS: the AdMob app, banner unit, IDFA explainer and European consent message |
   | Apple Developer Program | US$99 a year | Only for an iOS release (see "App Store")                                                                                           |
 
 - **Store listing:** `docs/store-listing.md` holds the Play text and form answers; when it changes, update the Play Console to match. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`.
@@ -40,7 +40,7 @@ Epic [#102](https://github.com/gayancharith/lanka-dina/issues/102) has one sub-i
 
 ## Real ads
 
-Production builds (EAS `production` profile) show real Android ads; every other build shows Google's test ads. Checked against Google's AdMob help pages on Nov 28, 2026.
+Production builds (EAS `production` profile) show real Android and iOS ads; every other build shows Google's test ads. Checked against Google's AdMob help pages on Nov 28, 2026, and the iOS SKAdNetwork list on Dec 26, 2026.
 
 **Done for Android**
 
@@ -49,6 +49,13 @@ Production builds (EAS `production` profile) show real Android ads; every other 
 - `app-ads.txt` is live at `https://gayanwitharana.com/app-ads.txt` (repo `gayancharith/gayanwitharana.com`), and the Play listing names that website.
 - The Play Console ads declaration and data safety form.
 - The app is linked in AdMob to its Play listing. AdMob's readiness review ("Getting ready") typically takes 2-3 days; until it's approved and `app-ads.txt` is verified (up to 24 hours), ad serving is limited.
+
+**Done for iOS**
+
+- The AdMob iOS app and its banner unit; the real iOS app ID in `app.json` and the banner unit in `src/ads/ad-units.ts`.
+- Google's `skAdNetworkItems` list in `app.json`.
+- The IDFA explainer message and the European consent message in "Privacy & messaging".
+- `prepareAds` shows the tracking prompt before the SDK starts; ads still load if tracking is declined.
 
 **Still to do:** payment details ([#114](https://github.com/gayancharith/lanka-dina/issues/114)) and the European consent message ([#115](https://github.com/gayancharith/lanka-dina/issues/115)), in epic [#103](https://github.com/gayancharith/lanka-dina/issues/103).
 
