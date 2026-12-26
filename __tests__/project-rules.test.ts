@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -233,13 +234,20 @@ describe('scripts', () => {
       .filter((file) => (fs.statSync(path.join(scriptsDirectory, file)).mode & 0o111) === 0);
     expect(notExecutable).toEqual([]);
   });
+
+  it('parses every shell script with bash -n', () => {
+    const scriptsDirectory = path.join(rootDirectory, 'scripts');
+    for (const file of fs.readdirSync(scriptsDirectory).filter((name) => name.endsWith('.sh'))) {
+      execFileSync('bash', ['-n', path.join(scriptsDirectory, file)]);
+    }
+  });
 });
 
 describe('Play Store listings', () => {
   const listingDoc = fs.readFileSync(path.join(rootDirectory, 'docs', 'store-listing.md'), 'utf8');
   const listings = listingDoc
     .split(/^## /m)
-    .filter((section) => /^(Main store listing|\w+ listing) \(/.test(section))
+    .filter((section) => /^(Main store listing|Sinhala listing|Tamil listing) \(/.test(section))
     .map((section) => {
       const [name, shortDescription, fullDescription] = [
         ...section.matchAll(/```\n([\s\S]*?)\n```/g),
@@ -284,6 +292,93 @@ describe('Play Store listings', () => {
 
   it('never calls the English listing official', () => {
     expect(listings[0].fullDescription).not.toMatch(/official/i);
+  });
+});
+
+describe('App Store listings', () => {
+  const listingDoc = fs.readFileSync(path.join(rootDirectory, 'docs', 'store-listing.md'), 'utf8');
+  const listings = listingDoc
+    .split(/^## /m)
+    .filter((section) => /^App Store (listing|Sinhala listing|Tamil listing) \(/.test(section))
+    .map((section) => {
+      const [name, subtitle, promotionalText, keywords, description] = [
+        ...section.matchAll(/```\n([\s\S]*?)\n```/g),
+      ].map(([, text]) => text);
+      return {
+        title: section.split('\n')[0],
+        name,
+        subtitle,
+        promotionalText,
+        keywords,
+        description,
+      };
+    });
+  const playListings = listingDoc
+    .split(/^## /m)
+    .filter((section) => /^(Main store listing|Sinhala listing|Tamil listing) \(/.test(section))
+    .map((section) => {
+      const [, , fullDescription] = [...section.matchAll(/```\n([\s\S]*?)\n```/g)].map(
+        ([, text]) => text,
+      );
+      return fullDescription;
+    });
+  const holidaySourceUrls = fs
+    .readdirSync(path.join(rootDirectory, 'data'))
+    .filter((file) => file.startsWith('holidays-'))
+    .map((file) => readJson(path.join('data', file)).sourceUrl as string);
+
+  it('has the English, Sinhala and Tamil listings', () => {
+    expect(listings.map(({ title }) => title.split(' (')[0])).toEqual([
+      'App Store listing',
+      'App Store Sinhala listing',
+      'App Store Tamil listing',
+    ]);
+  });
+
+  it.each(listings.map((listing) => [listing.title, listing]))(
+    '%s fits within App Store limits',
+    (_, { name, subtitle, promotionalText, keywords, description }) => {
+      expect(name.length).toBeLessThanOrEqual(30);
+      expect(subtitle.length).toBeLessThanOrEqual(30);
+      expect(promotionalText.length).toBeLessThanOrEqual(170);
+      expect(Buffer.byteLength(keywords, 'utf8')).toBeLessThanOrEqual(100);
+      expect(description.length).toBeLessThanOrEqual(4000);
+      expect(keywords).not.toMatch(/,\s/);
+      for (const keyword of keywords.split(',')) {
+        expect(keyword.length).toBeGreaterThan(2);
+      }
+    },
+  );
+
+  it.each(listings.map((listing, index) => [listing.title, listing, playListings[index]]))(
+    '%s reuses the Play description, links every holiday year and closes with the independence statement',
+    (_, { description }, playDescription) => {
+      expect(description).toBe(playDescription);
+      const missingSources = holidaySourceUrls.filter((url) => !description.includes(url));
+      expect(missingSources).toEqual([]);
+      const lastParagraph =
+        description
+          .trim()
+          .split(/\n\s*\n/)
+          .at(-1) ?? '';
+      expect(lastParagraph).toMatch(/^Lankadina /);
+      expect(description).not.toMatch(/Ministry|mbs\.gov\.lk/i);
+    },
+  );
+
+  it('never calls the English listing official', () => {
+    expect(listings[0].description).not.toMatch(/official/i);
+    expect(listings[0].subtitle).not.toMatch(/official/i);
+    expect(listings[0].promotionalText).not.toMatch(/official/i);
+    expect(listings[0].keywords).not.toMatch(/official/i);
+  });
+
+  it('uses the marketing site for support and AdMob, and Productivity as the category', () => {
+    const appStoreSection = listingDoc.split(/^# App Store listing$/m)[1] ?? '';
+    expect(appStoreSection).toContain('https://gayanwitharana.com');
+    expect(appStoreSection).toMatch(/\*\*Primary category:\*\* Productivity/);
+    expect(appStoreSection).toMatch(/No App Preview video/);
+    expect(appStoreSection).toContain('lankadina@gayanwitharana.com');
   });
 });
 
