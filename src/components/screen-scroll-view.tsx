@@ -23,9 +23,27 @@ export function ScreenScrollView({ children, footer }: ScreenScrollViewProps) {
           paddingBottom: (footer ? 0 : insets.bottom) + CONTENT_BOTTOM_SPACING,
         }}
       >
-        <View className="w-full max-w-[600px] flex-1 self-center">{children}</View>
+        <ScreenColumn className="flex-1">{children}</ScreenColumn>
       </ScrollView>
-      {footer && <View style={{ paddingBottom: footerBottomInset }}>{footer}</View>}
+      {footer && (
+        <View className="w-full items-center" style={{ paddingBottom: footerBottomInset }}>
+          <ScreenColumn>{footer}</ScreenColumn>
+        </View>
+      )}
+    </View>
+  );
+}
+
+function ScreenColumn({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <View
+      className={
+        className
+          ? `w-full max-w-column self-center ${className}`
+          : 'w-full max-w-column self-center'
+      }
+    >
+      {children}
     </View>
   );
 }
