@@ -22,7 +22,7 @@ Epic [#103](https://github.com/gayancharith/lanka-dina/issues/103): AdMob paymen
   | AdMob                   | Free         | Done for Android: the app (linked to Play), banner unit and European consent message. The iOS tracking (IDFA) message waits for iOS |
   | Apple Developer Program | US$99 a year | Only for an iOS release (see "App Store")                                                                                           |
 
-- **Store listing:** `docs/store-listing.md` holds the Play text and form answers; when it changes, update the Play Console to match. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the phone screenshots on the Android emulator into `.maestro/output/store/`.
+- **Store listing:** `docs/store-listing.md` holds the Play and App Store text and form answers; when it changes, update the matching console. The feature graphic and 512 px icon are in `design/store/` (`render.sh` redraws them). `npm run screenshots:store` takes the Play phone screenshots on the Android emulator into `.maestro/output/store/`. `scripts/store-screenshots.sh ios` takes the 6.9″ iPhone and 13″ iPad screenshots, in English, Sinhala and Tamil, into `.maestro/output/store/ios/`.
 
 ## App Store
 

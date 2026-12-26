@@ -1,0 +1,57 @@
+appId: com.gayanwitharana.lankadina
+name: Screenshots for the App Store listing (${LANGUAGE}, ${SCHEME})
+---
+- runFlow:
+    file: ../subflows/open-route.yaml
+    env:
+      ROUTE: settings
+- extendedWaitUntil:
+    visible: English
+    timeout: 30000
+- tapOn: ${LANGUAGE}
+- extendedWaitUntil:
+    visible: ${SCHEME_LABEL}
+    timeout: 10000
+- tapOn: ${SCHEME_LABEL}
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://?now=2026-12-15T09:00"
+      NAME: ${PREFIX}-1-calendar-snow
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://?now=2027-04-14T19:00"
+      NAME: ${PREFIX}-2-calendar-avurudu
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://?now=2027-05-19T09:00"
+      NAME: ${PREFIX}-3-calendar-vesak
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://nakath?view=avurudu&now=off"
+      NAME: ${PREFIX}-4-nakath-avurudu
+- assertNotVisible: ${SOURCE_HIDDEN}
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://nakath?view=today"
+      NAME: ${PREFIX}-5-nakath-today
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://upcoming"
+      NAME: ${PREFIX}-6-upcoming
+- runFlow:
+    file: screenshot.yaml
+    env:
+      LINK: "lankadina://day/2026-12-23"
+      NAME: ${PREFIX}-7-day-poya
+- runFlow:
+    file: ../subflows/open-link.yaml
+    env:
+      LINK: "lankadina://settings"
+- tapOn: ${SYSTEM_LABEL}
+- tapOn: English
