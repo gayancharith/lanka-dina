@@ -433,7 +433,7 @@ Lankadina ஒரு சுயாதீன செயலி. இது இலங�
 
 **Support URL** and **Marketing URL:** `https://gayanwitharana.com` (so AdMob can find `app-ads.txt`). **Privacy Policy URL:** `https://lankadina.gayanwitharana.com/privacy.html`. **Contact email:** `lankadina@gayanwitharana.com`. **Copyright:** `2026 Gayan Witharana`.
 
-**Screenshots:** from `scripts/store-screenshots.sh ios`, on a 6.9″ iPhone simulator and a 13″ iPad simulator, in English, Sinhala and Tamil, light and dark. Apple's current 6.9″ portrait sizes are 1320×2868, 1290×2796 or 1260×2736; 13″ iPad portrait sizes are 2064×2752 or 2048×2732. Upload at most 10 screenshots per device size, Calendar first, and include at least one dark shot. No App Preview video.
+**Screenshots:** from `scripts/store-screenshots.sh ios`, on a 6.9″ iPhone simulator and a 13″ iPad simulator, in English, Sinhala and Tamil, light and dark. Install the development build on both simulators first. Apple's current 6.9″ portrait sizes are 1320×2868, 1290×2796 or 1260×2736; 13″ iPad portrait sizes are 2064×2752 or 2048×2732. Upload at most 10 screenshots per device size, Calendar first, and include at least one dark shot. No App Preview video.
 
 **What's New:** not used on the first version.
 

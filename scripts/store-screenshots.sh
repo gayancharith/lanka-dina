@@ -118,13 +118,24 @@ ensure_device() {
   exit 1
 }
 
+require_development_build() {
+  local udid="$1"
+  if ! xcrun simctl get_app_container "$udid" com.gayanwitharana.lankadina >/dev/null 2>&1; then
+    echo "Install the development build on simulator $udid first." >&2
+    echo "Boot that simulator, then run npm run ios." >&2
+    exit 1
+  fi
+}
+
 boot_device() {
   local udid="$1"
   xcrun simctl boot "$udid" >/dev/null 2>&1 || true
   xcrun simctl bootstatus "$udid" -b
+  require_development_build "$udid"
   xcrun simctl status_bar "$udid" override \
     --time "9:41" \
     --dataNetwork wifi \
+    --wifiMode active \
     --wifiBars 3 \
     --cellularMode active \
     --cellularBars 4 \
@@ -195,7 +206,9 @@ ios_screenshots() {
   iphone_udid="$(ensure_device \
     "Lankadina Store iPhone 6.9" \
     "iPhone (1[6-9] Pro Max|1[6-9] Plus|Air)" \
+    "iPhone 18 Pro Max" \
     "iPhone 17 Pro Max" \
+    "iPhone Air" \
     "iPhone 16 Pro Max" \
     "iPhone 16 Plus")"
   ipad_udid="$(ensure_device \
@@ -203,6 +216,7 @@ ios_screenshots() {
     "iPad Pro 13-inch|iPad Air 13-inch" \
     "iPad Pro 13-inch (M5)" \
     "iPad Pro 13-inch (M4)" \
+    "iPad Air 13-inch (M4)" \
     "iPad Air 13-inch (M3)")"
 
   restore_ios() {

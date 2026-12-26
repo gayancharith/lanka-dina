@@ -9,6 +9,9 @@ name: Screenshots for the App Store listing (${LANGUAGE}, ${SCHEME})
     visible: English
     timeout: 30000
 - tapOn: ${LANGUAGE}
+- extendedWaitUntil:
+    visible: ${SCHEME_LABEL}
+    timeout: 10000
 - tapOn: ${SCHEME_LABEL}
 - runFlow:
     file: screenshot.yaml
